@@ -1,0 +1,34 @@
+Comprado,Categoria,Item,Qtd,Preço Estimado,Preço Pago,Loja,Link,Observação
+,Ferramentas,Ferro de Solda 60W,1,21.30,,,, 
+,Ferramentas,Multímetro Digital c/ bateria,1,24.00,,,, 
+,Ferramentas,Alicate de Corte Rente,1,13.01,,,, 
+,Ferramentas,Pistola de Cola Quente,1,10.00,,,, 
+,Ferramentas,Kit Chaves de Precisão,1,12.50,,,, 
+,Ferramentas,Cabo Micro-USB (DADOS),1,7.50,,,,⚠️ Verificar se transfere dados!
+,Ferramentas,Estilete/Lixa,1,3.50,,,,Já tem em casa?
+,Componentes,ESP32 DevKit V1,1,35.00,,,, 
+,Componentes,Módulo MT3608 (Step Up),1,18.99,,,,⚠️ Ajustar 12V antes de soldar!
+,Componentes,Op-Amp MCP6002 DIP-8,1,9.47,,,,Rail-to-Rail
+,Componentes,Soquete DIP-8,2,1.50,,,,🔴 CRÍTICO - Protege o Op-Amp
+,Componentes,Kit Resistores (1k/10k/100k),1,13.60,,,, 
+,Componentes,Trimpot 1MΩ Multivoltas,2,2.80,,,,🔴 CRÍTICO - Ajuste sensibilidade
+,Componentes,Capacitor 100nF Kit,1,12.50,,,, 
+,Componentes,Capacitor 10µF Kit,1,8.27,,,, 
+,Componentes,Capacitor 100µF Kit,1,8.27,,,, 
+,Componentes,Transistor BC547,5,7.50,,,, 
+,Componentes,Transistor TIP122,2,2.50,,,, 
+,Componentes,Diodo 1N4007,5,8.72,,,,Proteção da bobina
+,Componentes,Placa Ilhada 5x7cm,1,4.61,,,, 
+,Componentes,Barra de Pinos Fêmea,1,17.90,,,,Para encaixar ESP32
+,Componentes,Protoboard 400/830 pontos,1,15.00,,,, 
+,Componentes,Kit de Jumpers,1,10.00,,,, 
+,Estrutura,Fio Cobre Esmaltado AWG 28,1,30.00,,,,~100g / 140 metros
+,Estrutura,Caixa Alumínio 120x80x35mm,1,50.00,,,,⚠️ Precisará furar!
+,Estrutura,Espaçadores de Nylon Kit,1,10.00,,,,🔴 CRÍTICO - Evita curto!
+,Estrutura,Fita Isolante/Kapton,1,5.50,,,, 
+,Energia,Bateria 18650 Li-Ion,1,20.00,,,, 
+,Energia,Suporte para Bateria 18650,1,14.00,,,, 
+,Energia,Módulo Carregador TP4056,1,12.95,,,, 
+,Energia,Chave Gangorra Liga/Desliga,1,4.79,,,, 
+,Consumíveis,Tubo de Solda (Estanho),1,15.00,,,, 
+,Consumíveis,Fio Cabinho Vermelho/Preto,1,10.00,,,, 
