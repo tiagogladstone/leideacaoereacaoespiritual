@@ -1,4 +1,4 @@
-# 📄 Listener Reports of Global REG Music Event
+# 📄 Global REG Music Event: Listener Reports and Analysis
 
 ## Dados do Artigo
 
@@ -6,44 +6,174 @@
 |-------|------------|
 | **Título Original** | Listener Reports of Global REG Music Event |
 | **Fonte** | ICRL |
-| **Link** | https://icrl.org/papers/listener-reports-of-global-reg-music-event |
+| **Categoria** | FieldREG / Consciência Coletiva |
+| **Contexto** | Experimento relacionado ao Global Consciousness Project |
+| **Link** | https://icrl.org/papers/global-reg-music-event |
 
 ---
 
 ## ⭐ Relevância para o Projeto
 
-**NÍVEL: ⭐⭐ INTERESSANTE**
+**NÍVEL: ⭐⭐ RELEVANTE**
 
-Este artigo documenta um **evento musical global** monitorado por REGs — mostra efeitos de consciência coletiva!
-
----
-
-## 📝 O Que o Estudo Investigou
-
-- Evento musical com participantes globais
-- REGs monitorando durante o evento
-- Relatos subjetivos dos ouvintes
-- Correlação entre experiência e dados do REG
+Este artigo documenta um **evento musical global** monitorado por REGs:
+- Demonstra efeitos de **consciência coletiva sincronizada**
+- Música como **catalisador** de estados emocionais compartilhados
+- Correlação entre **experiência subjetiva** e dados objetivos do REG
 
 ---
 
-## 🔗 Conexão com Nosso Projeto
+## 🎵 O Experimento
 
-| Aspecto | Evento Musical | Nosso Projeto |
-|---------|----------------|---------------|
-| Emoção coletiva | Música | Intenção direcionada |
-| Monitoramento | REGs globais | TRNG local |
-| Correlação | Relatos + dados | Protocolo + dados |
+### Design
+
+| Elemento | Descrição |
+|----------|-----------|
+| **Evento** | Apresentação musical transmitida globalmente |
+| **Participantes** | Ouvintes em múltiplas localidades |
+| **Monitoramento** | REGs em funcionamento durante o evento |
+| **Dados coletados** | Output do REG + Relatos subjetivos |
+
+### Objetivo
+Investigar se **emoção coletiva sincronizada** (via música) produz desvios mensuráveis em REGs.
 
 ---
 
-## 💭 Reflexão
+## 🧠 Por Que Música?
 
-A música é uma forma poderosa de gerar **emoção coletiva sincronizada**. Se isso afeta REGs, então:
+### Propriedades Únicas da Música
 
-1. **Emoção coletiva** pode ser mais potente que individual
-2. **Sincronização** parece importante
-3. **Estados emocionais específicos** podem gerar efeitos específicos
+| Propriedade | Relevância para REG |
+|-------------|---------------------|
+| **Sincronização temporal** | Todos ouvem o mesmo momento |
+| **Ressonância emocional** | Estados emocionais compartilhados |
+| **Estados alterados** | Música induz transe/flow |
+| **Coerência grupal** | Audiência "vibra" junto |
+
+### Paralelo com FieldREG
+
+| FieldREG Típico | Evento Musical |
+|-----------------|----------------|
+| Ritual religioso | ✓ Ritual secular/artístico |
+| Conferência engajada | ✓ Audiência atenta |
+| Grupo meditação | ✓ Estados alterados via música |
+| Coesão emocional | ✓ Emoção compartilhada |
+
+---
+
+## 📊 Análise Esperada
+
+### Hipóteses
+
+1. **Momentos de maior intensidade emocional** → maiores desvios REG
+2. **Sincronização da audiência** → correlação temporal nos dados
+3. **Relatos subjetivos intensos** → correlação com anomalias REG
+
+### Métricas
+
+| Métrica | Como Medir |
+|---------|------------|
+| **Desvio cumulativo** | Z-score ao longo do evento |
+| **Variância** | χ² entre segmentos |
+| **Correlação temporal** | Picos REG vs momentos musicais |
+| **Correlação subjetiva** | Relatos vs dados |
+
+---
+
+## 🔗 Conexão com Global Consciousness Project
+
+### O GCP
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **Fundação** | 1998, Roger Nelson |
+| **Método** | Rede de ~70 REGs global |
+| **Objetivo** | Detectar "consciência global" |
+| **Eventos** | 11/9, Copas do Mundo, Ano Novo |
+
+### Resultados GCP
+
+| Evento | Resultado |
+|--------|-----------|
+| **11 de Setembro 2001** | Desvio significativo (z > 6) |
+| **Tsunami 2004** | Anomalia pré-evento? |
+| **Meditações globais** | Desvios moderados |
+| **Eventos musicais** | Variável |
+
+---
+
+## 🎶 Implicações para T.R.I.
+
+### Música como Facilitador
+
+| Uso | Aplicação |
+|-----|-----------|
+| **Antes da sessão** | Induzir estado emocional apropriado |
+| **Durante** | Manter coesão se grupo |
+| **Tipo específico** | Testar diferentes gêneros |
+
+### Protocolo Experimental Sugerido
+
+1. **Sessão T.R.I. com música ambiente** vs. silêncio
+2. **Música específica** (ex: 432Hz, Schumann-related)
+3. **Grupo ouvindo mesma música** remotamente
+4. **Correlação com momentos da música**
+
+---
+
+## 💬 Reflexões
+
+### Música e Estados de Consciência
+
+> "A música é uma forma de consciência coletiva — quando muitas pessoas ouvem a mesma coisa simultaneamente, algo emerge que é maior que a soma das partes."
+
+### Sincronização Neural
+
+Pesquisas mostram que ouvintes sincronizam **ondas cerebrais** quando ouvem a mesma música:
+- **Theta/Alpha** em momentos emocionais
+- **Coerência inter-hemisférica** aumenta
+- **Ritmo cardíaco** sincroniza com tempo musical
+
+### Implicação
+Se ondas cerebrais sincronizam, talvez a **interação com REG também amplifique** quando há coerência grupal.
+
+---
+
+## 📝 Anotações
+
+### Conexão com Schumann
+
+| Aspecto | Música | Schumann |
+|---------|--------|----------|
+| **Frequência** | Variável | 7.83 Hz |
+| **Sincronização** | Via audição | Via ressonância EM |
+| **Efeito** | Estados alterados | Estados alterados? |
+
+### Perguntas de Pesquisa
+- [ ] Música a 7.83Hz (batida) amplifica efeitos?
+- [ ] Cânticos religiosos são mais eficazes?
+- [ ] Audiências de concertos ao vivo vs. gravado?
+
+### Experimento T.R.I. Proposto
+
+**"Sessão Musical T.R.I."**
+1. Grupo de 5-10 pessoas
+2. Música meditativa/espiritual
+3. REG monitorando durante toda música
+4. Correlacionar momentos de "pico emocional" com REG
+5. Coletar relatos subjetivos
+
+---
+
+## 🎵 Músicas Sugeridas para Testar
+
+| Gênero | Exemplo | Característica |
+|--------|---------|----------------|
+| **Meditativa** | Gregoriano | Ressonância acústica |
+| **Espiritual** | Hinos/Mantras | Significado pessoal |
+| **432Hz** | New Age | Frequência "natural" |
+| **Binaural** | Beats | Indução de ondas cerebrais |
+| **Clássica** | Adagio/Largo | Estados contemplativos |
 
 ---
 
@@ -55,16 +185,4 @@ A música é uma forma poderosa de gerar **emoção coletiva sincronizada**. Se 
 
 ---
 
-## 📝 Minhas Anotações
-
-### Resultados do Evento
-- 
-- 
-
-### Implicações
-- 
-- 
-
----
-
-*Referência catalogada em 7 de dezembro de 2025*
+*Referência atualizada em 22 de janeiro de 2026*

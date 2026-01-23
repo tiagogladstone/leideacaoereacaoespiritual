@@ -1,6 +1,6 @@
 # 📚 Referências Científicas
 
-Esta pasta contém material de estudo e referências acadêmicas que embasam o projeto "Lei de Ação e Reação Espiritual".
+Esta pasta contém material de estudo e referências acadêmicas que embasam o projeto "Lei de Ação e Reação Espiritual" / T.R.I. (Teoria da Ressonância Intencional).
 
 ---
 
@@ -11,20 +11,23 @@ Esta pasta contém material de estudo e referências acadêmicas que embasam o p
 ├── README.md                    ← Você está aqui
 ├── 1 - PEAR (Princeton).md      ← Visão geral do PEAR
 └── Artigos/                     ← Artigos individuais
+    ├── 00 - PEAR 12-Year Review (CRÍTICO).md ⭐⭐⭐ NOVO!
     ├── 01 - Construction and Use of REGs.md ⭐⭐⭐
     ├── 02 - REG Qualification Calibration Analysis.md ⭐⭐⭐
     ├── 03 - Evidence for Consciousness-related Anomalies.md ⭐⭐⭐
     ├── 04 - The Ordering of Random Events by Emotional Expression.md ⭐⭐⭐
-    ├── 05 - FieldREG Applications in a Classroom.md ⭐⭐
-    ├── 06 - Consciousness Telekinesis and AI.md ⭐⭐
-    ├── 07 - AI and the Mysterious.md ⭐
+    ├── 05 - FieldREG Anomalies in Group Situations.md ⭐⭐⭐ RENOMEADO
+    ├── 06 - The PEAR Proposition.md ⭐⭐⭐ RENOMEADO
+    ├── 07 - Modular Model M5.md ⭐⭐⭐ RENOMEADO
     ├── 08 - Random Robot Redux.md ⭐⭐
-    ├── 09 - Imagination and Reality.md ⭐
-    ├── 10 - Effects of C. elegans on REG.md ⭐⭐
-    ├── 11 - Laying on of Hands Study.md ⭐⭐
-    ├── 12 - Acoustical Resonances of Archaeological Sites.md ⭐
+    ├── 09 - Imagination and Reality.md ⭐⭐
+    ├── 10 - Effects of C. elegans on REG.md ⭐⭐⭐
+    ├── 11 - Physical Basis of Intentional Healing.md ⭐⭐⭐ RENOMEADO
+    ├── 12 - Acoustical Resonances of Ancient Structures.md ⭐⭐ RENOMEADO
     ├── 13 - Global REG Music Event.md ⭐⭐
-    └── 14 - Scientific Anomalies and the Mind.md ⭐⭐
+    ├── 14 - Scientific Anomalies and the Mind.md ⭐⭐⭐
+    ├── pdfs/                    ← PDFs originais
+    └── txts/                    ← Transcrições dos PDFs
 ```
 
 **Legenda:** ⭐⭐⭐ Fundamental | ⭐⭐ Importante | ⭐ Contexto
@@ -33,51 +36,82 @@ Esta pasta contém material de estudo e referências acadêmicas que embasam o p
 
 ## 🎯 Ordem de Leitura Recomendada
 
-### Fase 1: Antes de Comprar/Montar
-1. [1 - PEAR (Princeton).md](1%20-%20PEAR%20(Princeton).md) — Visão geral
-2. [01 - Construction and Use of REGs](Artigos/01%20-%20Construction%20and%20Use%20of%20REGs.md) — Como construir
-3. [02 - REG Qualification](Artigos/02%20-%20REG%20Qualification%20Calibration%20Analysis.md) — Como calibrar
+### Fase 1: Fundamentos (OBRIGATÓRIO)
+1. [00 - PEAR 12-Year Review (CRÍTICO)](Artigos/00%20-%20PEAR%2012-Year%20Review%20(CRÍTICO).md) — **O artigo mais importante!**
+2. [1 - PEAR (Princeton).md](1%20-%20PEAR%20(Princeton).md) — Visão geral do laboratório
+3. [06 - The PEAR Proposition](Artigos/06%20-%20The%20PEAR%20Proposition.md) — Síntese de 25+ anos de pesquisa
 
-### Fase 2: Entender a Teoria
-4. [03 - Evidence for Anomalies](Artigos/03%20-%20Evidence%20for%20Consciousness-related%20Anomalies.md) — As evidências
-5. [04 - Emotional Expression](Artigos/04%20-%20The%20Ordering%20of%20Random%20Events%20by%20Emotional%20Expression.md) — Conexão com T.R.I.!
-6. [14 - Scientific Anomalies](Artigos/14%20-%20Scientific%20Anomalies%20and%20the%20Mind.md) — Como lidar com ceticismo
+### Fase 2: Hardware e Calibração
+4. [01 - Construction and Use of REGs](Artigos/01%20-%20Construction%20and%20Use%20of%20REGs.md) — Como construir
+5. [02 - REG Qualification](Artigos/02%20-%20REG%20Qualification%20Calibration%20Analysis.md) — Como calibrar
+6. [05 - FieldREG Anomalies](Artigos/05%20-%20FieldREG%20Anomalies%20in%20Group%20Situations.md) — REG portátil
 
-### Fase 3: Expandir Conhecimento
-7. Os demais artigos conforme interesse
+### Fase 3: Teoria e Framework
+7. [07 - Modular Model M5](Artigos/07%20-%20Modular%20Model%20M5.md) — Framework teórico
+8. [03 - Evidence for Anomalies](Artigos/03%20-%20Evidence%20for%20Consciousness-related%20Anomalies.md) — As evidências
+9. [04 - Emotional Expression](Artigos/04%20-%20The%20Ordering%20of%20Random%20Events%20by%20Emotional%20Expression.md) — Emoção + REG
+
+### Fase 4: Aplicações e Expansões
+10. [11 - Physical Basis of Intentional Healing](Artigos/11%20-%20Physical%20Basis%20of%20Intentional%20Healing.md) — Cura intencional
+11. [10 - C. elegans](Artigos/10%20-%20Effects%20of%20C.%20elegans%20on%20REG.md) — Organismos simples
+12. [12 - Acoustical Resonances](Artigos/12%20-%20Acoustical%20Resonances%20of%20Ancient%20Structures.md) — Ressonância acústica
+
+### Fase 5: Contexto e Preparação
+13. [14 - Scientific Anomalies](Artigos/14%20-%20Scientific%20Anomalies%20and%20the%20Mind.md) — Lidar com ceticismo
+14. Os demais conforme interesse
 
 ---
 
-## 📖 Catálogo de Artigos
+## 📖 Catálogo Completo de Artigos
 
 ### 🔴 Fundamentais (Ler Primeiro!)
 
-| # | Artigo | Por Que Ler |
-|---|--------|-------------|
-| 01 | Construction and Use of REGs | Como construir um REG — base do nosso hardware |
-| 02 | REG Qualification, Calibration, Analysis | Como validar e calibrar — essencial! |
-| 03 | Evidence for Consciousness-related Anomalies | Resumo das evidências de 28 anos |
-| 04 | Ordering of Random Events by Emotional Expression | **Conecta emoção com REG — valida a T.R.I.!** |
+| # | Artigo | Conteúdo Principal | Status |
+|---|--------|-------------------|--------|
+| **00** | **PEAR 12-Year Review** | 2.5M trials, z=3.809, p=6.99×10⁻⁵ | ✅ Completo |
+| 01 | Construction and Use of REGs | Hardware: diodo ruído, XOR, 1000Hz | ✅ Completo |
+| 02 | REG Qualification, Calibration | 16 critérios de qualidade, NIST | ✅ Completo |
+| 03 | Evidence for Anomalies | Resumo 28 anos, 91 operadores | ✅ Completo |
+| 04 | Emotional Expression | Emoção afeta REG, base da T.R.I. | ✅ Completo |
+| **05** | **FieldREG Anomalies** | p=2×10⁻⁴, grupos ressonantes | ✅ Completo |
+| **06** | **The PEAR Proposition** | p~10⁻¹², bonded pairs 7× | ✅ Completo |
+| **07** | **Modular Model M5** | C↔U↔I↔T, framework teórico | ✅ Completo |
 
 ### 🟡 Importantes
 
-| # | Artigo | Por Que Ler |
-|---|--------|-------------|
-| 05 | FieldREG Applications | REG portátil como o nosso |
-| 06 | Consciousness, Telekinesis and AI | Discussão moderna sobre o tema |
-| 08 | Random Robot Redux | Sobre replicação de experimentos |
-| 10 | Effects of C. elegans on REG | Organismos simples afetam REG! |
-| 11 | Laying on of Hands | Imposição de mãos — conecta com passe |
-| 13 | Global REG Music Event | Consciência coletiva |
-| 14 | Scientific Anomalies and the Mind | Como lidar com resistência científica |
+| # | Artigo | Conteúdo Principal | Status |
+|---|--------|-------------------|--------|
+| 08 | Random Robot Redux | Replicação Peoc'h, pintinhos | ✅ Completo |
+| 09 | Imagination and Reality | "Mar Quântico", filosofia | ✅ Completo |
+| **10** | **C. elegans** | Vermes afetam REG? Campo vital | ✅ Completo |
+| **11** | **Intentional Healing** | Cura, bio-campos, não-localidade | ✅ Completo |
+| 12 | Acoustical Resonances | 95-120Hz em estruturas antigas | ✅ Completo |
+| 13 | Global REG Music | Consciência coletiva + música | ✅ Completo |
+| **14** | **Scientific Anomalies** | Resistência científica, estratégias | ✅ Completo |
 
-### 🟢 Contexto Filosófico
+---
 
-| # | Artigo | Por Que Ler |
-|---|--------|-------------|
-| 07 | AI and the Mysterious | IA e experiências misteriosas (2025) |
-| 09 | Imagination and Reality | Framework quântico/filosófico |
-| 12 | Acoustical Resonances | Ressonância em locais antigos |
+## 📊 Estatísticas-Chave para Referência Rápida
+
+### PEAR 12-Year Benchmark
+
+| Métrica | Valor |
+|---------|-------|
+| **Trials totais** | 2,497,200 |
+| **Operadores** | 91 |
+| **Z-score (HI-LO)** | 3.809 |
+| **P-value** | 6.99 × 10⁻⁵ |
+| **Effect size** | ~10⁻⁴ bits/bit |
+
+### Descobertas Críticas
+
+| Descoberta | Referência |
+|------------|------------|
+| **Bonded pairs = 7× efeito** | PEAR Proposition |
+| **Pseudorandom = ZERO efeito** | 12-Year Review |
+| **FieldREG ressonante: p=3.2×10⁻¹⁰** | PEAR Proposition |
+| **Não-localidade confirmada** | Intentional Healing |
+| **Vermes podem afetar REG** | C. elegans study |
 
 ---
 
@@ -91,12 +125,20 @@ Esta pasta contém material de estudo e referências acadêmicas que embasam o p
 
 ---
 
-## 🔬 Pesquisas Relacionadas (Futuro)
+## 🔬 Conexões com Espiritismo
 
-- [ ] **Global Consciousness Project (GCP)** — Rede mundial de REGs
-- [ ] **Institute of Noetic Sciences (IONS)** — Pesquisas de Dean Radin
-- [ ] **Ressonância de Schumann** — Base científica da frequência 7.83Hz
-- [ ] **Efeito Avalanche em Semicondutores** — Física por trás do TRNG
+| Conceito PEAR | Paralelo Espírita |
+|---------------|-------------------|
+| **Intangible (I)** | Fluido Cósmico Universal |
+| **Unconscious (U)** | Perispírito? |
+| **Bonded pairs** | Sintonia/afinidade |
+| **Intentional healing** | Passes/cura espiritual |
+| **Campo vital** (C. elegans) | Princípio vital |
+| **Ressonância** | Vibração/sintonia |
+
+---
+
+*Última atualização: 22 de janeiro de 2026*
 
 ---
 
