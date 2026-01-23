@@ -1,246 +1,297 @@
-# 🔬 Projeto: Lei de Ação e Reação Espiritual
-## Detector T.R.I. (Teoria da Ressonância Intencional)
+<p align="center">
+  <img src="https://img.shields.io/badge/🔬_Projeto-T.R.I._Detector-8B5CF6?style=for-the-badge" alt="T.R.I. Detector"/>
+</p>
 
-[![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)]()
-[![Fase](https://img.shields.io/badge/Fase-Pesquisa%20%26%20Hardware-blue)]()
-[![Base Científica](https://img.shields.io/badge/Base-PEAR%20Princeton-green)]()
+<h1 align="center">
+  🧠 A Consciência Afeta a Matéria?
+</h1>
+
+<h3 align="center">
+  <em>Um projeto open-source para investigar cientificamente a interação mente-matéria</em>
+</h3>
+
+<p align="center">
+  <a href="#-o-que-é-este-projeto">O que é</a> •
+  <a href="#-por-que-isso-importa">Por que importa</a> •
+  <a href="#-a-ciência-por-trás">A ciência</a> •
+  <a href="#-como-funciona">Como funciona</a> •
+  <a href="#-como-participar">Participe</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Base_Científica-PEAR_Princeton-green?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Dados-2.5M+_trials-blue?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Significância-7σ_(p≈10⁻¹³)-orange?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow?style=flat-square"/>
+</p>
 
 ---
 
-## 📖 Visão Geral
+## 🎯 O Que É Este Projeto?
 
-Este projeto propõe a construção de um **detector de interação consciência-matéria** baseado na **Teoria da Ressonância Intencional (T.R.I.)**, fundamentado em 30 anos de pesquisa do laboratório **PEAR (Princeton Engineering Anomalies Research)**.
+**Este projeto constrói um detector experimental para investigar se a consciência humana pode influenciar sistemas físicos aleatórios.**
 
-**Objetivo:** Criar um dispositivo experimental que detecte correlações estatísticas entre intenção humana (ou outras fontes de "vontade") e o comportamento de um gerador de números verdadeiramente aleatórios (TRNG).
+Não é misticismo. Não é pseudociência. É a **replicação rigorosa** de 28 anos de experimentos do **PEAR Lab da Universidade de Princeton**, que encontrou evidências estatísticas de que a mente pode afetar geradores de números aleatórios.
+
+> *"Correlações fortes entre a saída de processos binários aleatórios e as intenções pré-declaradas de operadores humanos foram estabelecidas ao longo de um programa experimental de 12 anos."*  
+> — Jahn et al., Journal of Scientific Exploration, 1997
 
 ---
 
-## 🎯 A Teoria em Uma Frase
+## ❓ Por Que Isso Importa?
 
-> *"A consciência não é produto do cérebro — é um campo fundamental que pode interagir com sistemas físicos através de modulação de probabilidades quânticas."*
+### Se for verdade, muda tudo:
 
-### A Fórmula T.R.I.
+| Campo | Implicação |
+|-------|------------|
+| **Física** | A consciência pode ser uma variável fundamental, não emergente |
+| **Neurociência** | O cérebro pode ser um receptor, não apenas um gerador |
+| **Medicina** | Efeito placebo e intenção terapêutica ganham base física |
+| **Tecnologia** | Interfaces mente-máquina além do neurológico |
+| **Filosofia** | Materialismo estrito precisa de revisão |
+
+### O problema atual:
+
+A ciência mainstream **ignora** esses dados porque:
+- O efeito é muito pequeno (~0.01%)
+- Parece violar a física clássica
+- Não há teoria aceita que explique
+
+**Mas os dados existem.** E este projeto visa replicá-los de forma independente.
+
+---
+
+## 📊 A Ciência Por Trás
+
+### PEAR Lab — Princeton Engineering Anomalies Research (1979-2007)
+
+O laboratório PEAR, fundado pelo **Prof. Robert Jahn** (ex-Reitor de Engenharia de Princeton), conduziu um dos programas de pesquisa mais rigorosos sobre interação mente-matéria:
+
+| Métrica | Valor |
+|---------|-------|
+| **Duração** | 28 anos |
+| **Trials coletados** | 2.497.200+ |
+| **Operadores** | 91 indivíduos |
+| **Pesquisadores independentes** | 68 |
+| **Estudos na meta-análise** | 832 |
+| **Significância estatística** | z = 7.0σ |
+| **Probabilidade de ser acaso** | p ≈ 3.5 × 10⁻¹³ |
+
+### O que eles descobriram:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│   OPERADOR HUMANO                    GERADOR ALEATÓRIO          │
+│                                                                 │
+│   "Aumente os números"  ───────────▶  Média: 100.026           │
+│                                       (esperado: 100.000)       │
+│                                                                 │
+│   "Diminua os números"  ───────────▶  Média: 99.984            │
+│                                       (esperado: 100.000)       │
+│                                                                 │
+│   Sem intenção (controle) ─────────▶  Média: 100.002           │
+│                                       ✓ Normal                  │
+│                                                                 │
+│   DIFERENÇA HI-LO: 0.042 bits                                   │
+│   Z-SCORE: 3.809 (p = 0.00007)                                  │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### ⚠️ Descoberta Crítica:
+
+> **Fontes pseudoaleatórias (algoritmos) produzem ZERO efeito.**  
+> Apenas geradores com fonte física verdadeiramente aleatória funcionam.
+
+Isso sugere que o fenômeno interage com a **indeterminação quântica**, não com processamento de informação.
+
+---
+
+## 🔬 Como Funciona o Detector T.R.I.
+
+### Teoria da Ressonância Intencional
 
 ```
 I = V × F
 
 Onde:
-- I = Interação mensurável (desvio estatístico)
-- V = Vontade/Intenção aplicada  
-- F = Permeabilidade do meio (Fator de Fabilidade)
+• I = Interação mensurável (desvio estatístico)
+• V = Vontade/Intenção aplicada
+• F = Permeabilidade do sistema (quão "aberto" ao efeito)
 ```
 
-**Refinamento baseado em PEAR:**
-```
-I = (Vc × Ui × R) × Fp × T
+### O Hardware
 
-- Vc = Vontade consciente
-- Ui = Processamento inconsciente
-- R  = Ressonância (operador-contexto)
-- Fp = Permeabilidade (fonte aleatória)
-- T  = Acumulação temporal
 ```
+┌──────────────────────────────────────────────────────────┐
+│                  GAIOLA DE FARADAY                       │
+│                                                          │
+│   ┌──────────┐    ┌──────────┐    ┌──────────┐          │
+│   │ TRANSISTOR│───▶│AMPLIFICADOR│───▶│  ESP32   │          │
+│   │  BC547    │    │  OP-AMP   │    │ 1000 Hz  │          │
+│   │ (AVALANCHE)│    │           │    │          │          │
+│   └──────────┘    └──────────┘    └────┬─────┘          │
+│                                         │                │
+│   ◎ Bobina Schumann 7.83 Hz            │                │
+│                                         ▼                │
+│                                    WiFi/SD Card          │
+└──────────────────────────────────────────────────────────┘
+```
+
+**Princípio:** O transistor BC547 em modo avalanche gera ruído quântico verdadeiro (elétrons tunelando pela junção). Esse ruído é convertido em bits aleatórios a 1000 Hz. A análise estatística de milhões de bits revela desvios correlacionados com intenção.
+
+### Custo Total: ~R$ 460
+
+| Componente | Preço |
+|------------|-------|
+| ESP32 DevKit | R$ 50 |
+| Eletrônicos | R$ 80 |
+| Caixa metálica (Faraday) | R$ 80 |
+| Bobina Schumann | R$ 50 |
+| Diversos | R$ 200 |
 
 ---
 
-## 📊 Base Científica
-
-### PEAR Lab (Princeton, 1979-2007)
-- **2.5+ milhões de trials** experimentais
-- **Effect size:** ~10⁻⁴ (consistente e replicável)
-- **Significância estatística:** Z > 7σ (p ≈ 3.5 × 10⁻¹³)
-- **Meta-análise:** 832 estudos por 68 pesquisadores independentes
-
-### Descobertas Principais PEAR Relevantes:
-| Descoberta | Implicação para o Projeto |
-|------------|---------------------------|
-| Fontes pseudoaleatórias = zero efeito | TRNG quântico/térmico é **obrigatório** |
-| Efeito não diminui com distância | Não-localidade confirmada |
-| Casais "bonded" = 7× mais efeito | Ressonância é multiplicador crítico |
-| Emoção > Intenção pura | Estado emocional importa mais que foco |
-| Inconsciente > Consciente | O "caminho" do efeito é subliminar |
-
----
-
-## 🛠️ Hardware do Projeto
-
-### Componentes Principais
-
-| Componente | Função | Status |
-|------------|--------|--------|
-| ESP32 DevKit V1 | Microcontrolador dual-core | ✅ Definido |
-| BC547 (×2) | TRNG por avalanche de elétrons | ✅ Definido |
-| LM358/LM386 | Amplificação do sinal | ✅ Definido |
-| Caixa metálica | Gaiola de Faraday | ✅ Definido |
-| Bobina 7.83Hz | Ressonância Schumann | ✅ Definido |
-
-### Arquitetura do Sistema
+## 📁 O Que Você Encontra Aqui
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    GAIOLA DE FARADAY                     │
-│  ┌─────────────────────────────────────────────────┐    │
-│  │                                                  │    │
-│  │   ┌──────────┐     ┌──────────┐    ┌────────┐  │    │
-│  │   │  BC547   │────▶│  LM358   │───▶│ ESP32  │  │    │
-│  │   │  TRNG    │     │   AMP    │    │        │  │    │
-│  │   └──────────┘     └──────────┘    └────┬───┘  │    │
-│  │                                          │      │    │
-│  │   ┌──────────────────────────────────────┘      │    │
-│  │   │                                             │    │
-│  │   ▼                                             │    │
-│  │  WiFi ──────────────────────────────────────────┼────┼──▶ Servidor
-│  │                                                  │    │
-│  │   ◎ Bobina Schumann (7.83 Hz)                   │    │
-│  │                                                  │    │
-│  └─────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────┘
+📂 docs/
+├── 📄 1-3  — Fundamentos teóricos e a T.R.I.
+├── 📄 4    — Protocolos experimentais detalhados
+├── 📄 5-6  — Especificações técnicas e montagem
+├── 📂 7    — Base científica PEAR (15 artigos analisados)
+├── 📄 8    — Análise cruzada T.R.I. × dados PEAR
+└── 📄 9    — Roadmap e revisão estratégica
+
+📂 docs/6 - Projeto Tecnico/
+├── 🔧 Hardware.md — Esquemas de circuito
+├── 💻 Software.md — Firmware ESP32 (v2.0)
+├── 📋 Manual de montagem.md
+└── 🐍 scripts/ — Python para análise
+
+📂 docs/7 - Referências Científicas/
+├── 📚 15 artigos PEAR catalogados
+├── 📄 PDFs originais
+└── 📄 Conteúdo extraído (7.749 linhas)
 ```
-
-### Orçamento Estimado
-- **Total:** ~R$ 460
-- Componentes principais: ~R$ 250
-- Estrutura e blindagem: ~R$ 150
-- Ferramentas e diversos: ~R$ 60
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-docs/
-├── 1 - Reflexao.md                    # Origem filosófica do projeto
-├── 2 - Lei de Ação e Reação.md        # Fundamentos teóricos
-├── 2.1 - Melhoria.md                  # Refinamentos da teoria
-├── 3 - Teoria da Ressonância Intencional.md  # T.R.I. completa
-├── 4 - Experimento.md                 # Protocolos experimentais
-├── 5 - Equipamento.md                 # Design de engenharia
-├── 6 - Projeto Tecnico/               # Especificações técnicas
-│   ├── README.md
-│   ├── V1 - Hardware.md
-│   ├── V1 - Software.md
-│   ├── V1 - Setup.md
-│   ├── Manual de montagem.md
-│   ├── Troubleshooting.md
-│   ├── Lista de Equipamentos.md
-│   ├── Controle de Compras.csv
-│   └── scripts/
-│       ├── analise_dados.py
-│       ├── gerar_prova.py
-│       └── reg_server.py
-├── 7 - Referências Científicas/       # Base PEAR (30 anos de dados)
-│   ├── 1 - PEAR (Princeton).md
-│   ├── README.md
-│   └── Artigos/
-│       ├── pdfs/                      # 10 PDFs originais
-│       └── txts/                      # Conteúdo extraído (7.749 linhas)
-├── 8 - Análise Cruzada T.R.I. x PEAR.md  # Validação científica
-└── 9 - Revisão Estratégica do Projeto.md # Ajustes pós-pesquisa PEAR
-```
-
----
-
-## 🧪 Experimentos Planejados
-
-### Experimento 1: Testando V (Vontade)
-- **Objetivo:** Correlacionar desvio estatístico com presença de intenção
-- **Método:** Comparar TRNG com/sem operador focado
-- **Métrica:** Desvio da média 50/50
-
-### Experimento 2: Testando F (Permeabilidade)
-- **Objetivo:** Verificar se ambiente preparado aumenta efeito
-- **Variáveis:** Gaiola de Faraday, Schumann, estado meditativo
-- **Controle:** Mesmo operador, diferentes condições
-
-### Experimento 3: Curva de Decaimento
-- **Objetivo:** Medir "custo entrópico" da interação
-- **Hipótese:** Efeito diminui com tempo (fadiga da fonte)
-- **Análise:** Plotar curva de decaimento energético
-
----
-
-## 📈 Métricas e Expectativas
-
-Baseado nos dados PEAR (28 anos):
-
-| Métrica | Valor Esperado |
-|---------|----------------|
-| Effect size | ~10⁻⁴ bits/bit |
-| Trials para significância | >100.000 |
-| Tempo para resultados | Semanas a meses |
-| % sessões "positivas" | 52-57% (vs 50% chance) |
-
-**Importante:** Resultados individuais são tipicamente indistinguíveis de ruído. A significância emerge da **acumulação estatística**.
 
 ---
 
 ## 🚀 Roadmap
 
-- [x] Pesquisa teórica inicial
-- [x] Formulação da T.R.I.
-- [x] Levantamento de literatura PEAR (30 anos, 7.749 linhas)
-- [x] Análise cruzada T.R.I. × PEAR
-- [x] **Revisão estratégica do projeto** *(novo)*
-- [ ] Ajustes de hardware (1000 Hz, RTC, SD Card)
-- [ ] Aquisição de componentes
-- [ ] Montagem do hardware V1
-- [ ] Calibração do TRNG (1M+ bits)
-- [ ] Experimentos piloto (sala vazia, Schumann on/off)
-- [ ] Coleta formal (3-6 meses contínuos)
-- [ ] Análise estatística
-- [ ] Publicação de resultados
-
-### ⚠️ Mudanças Críticas Identificadas (Dez/2025)
-
-| Mudança | Antes | Depois |
-|---------|-------|--------|
-| Taxa de amostragem | 100 Hz | **1000 Hz** |
-| Modo de operação | Sessões isoladas | **Coleta 24/7** |
-| Expectativa temporal | Horas | **Semanas/Meses** |
-| Feedback ao operador | Tempo real | **Pós-sessão (cego)** |
-| Diferencial do projeto | Replicar PEAR | **"Sala vazia" + comunicação** |
-
-> Ver documento completo: `docs/9 - Revisão Estratégica do Projeto.md`
+- [x] ✅ Pesquisa teórica e formulação da T.R.I.
+- [x] ✅ Análise completa da literatura PEAR (28 anos)
+- [x] ✅ Design de hardware v2.0 (1000 Hz, RTC, SD Card)
+- [x] ✅ Firmware ESP32 otimizado
+- [ ] 🔄 Aquisição de componentes
+- [ ] ⏳ Montagem e calibração
+- [ ] ⏳ Experimentos piloto (sala vazia, Schumann on/off)
+- [ ] ⏳ Coleta formal (3-6 meses contínuos)
+- [ ] ⏳ Publicação de resultados
 
 ---
 
-## 📚 Referências Principais
+## 🤝 Como Participar
 
-1. **Jahn, R.G. & Dunne, B.J.** (1987). *Margins of Reality: The Role of Consciousness in the Physical World*
-2. **PEAR Lab** (1997). *Correlations of Random Binary Sequences with Pre-Stated Operator Intention: A Review of a 12-Year Program*
-3. **Nelson, R.D. et al.** (1996). *FieldREG Anomalies in Group Situations*
-4. **Radin, D.I. & Nelson, R.D.** (1989). *Evidence for Consciousness-Related Anomalies in Random Physical Systems*
-5. **Dunne, B.J.** (2004). *A Modular Model of Mind/Matter Manifestations (M5)*
+### 👨‍🔬 Pesquisadores
+- Revise a metodologia em `docs/4 - Experimento.md`
+- Sugira melhorias nos protocolos
+- Replique o experimento independentemente
 
----
+### 🔧 Makers/Engenheiros
+- Construa seu próprio detector
+- Melhore o design de hardware
+- Contribua com código
 
-## ⚠️ Disclaimer
+### 💰 Apoiadores
+- Financie componentes
+- Ajude a divulgar o projeto
 
-Este é um projeto **experimental e exploratório**. Os fenômenos investigados são controversos na ciência mainstream. O objetivo é aplicar metodologia rigorosa a questões tradicionalmente relegadas ao misticismo.
-
-**Não prometemos:**
-- Comunicação com entidades
-- Resultados garantidos
-- Prova definitiva de fenômenos paranormais
-
-**Prometemos:**
-- Metodologia científica rigorosa
-- Transparência nos dados
-- Análise estatística honesta
+### 📧 Entre em Contato
+**Tiago Gladstone**  
+[Abrir Issue](../../issues) | [Discussões](../../discussions)
 
 ---
 
-## 👤 Autor
+## 📚 Referências Científicas Principais
 
-**Tiago Gladstone**
+1. **Jahn & Dunne** (1987). *Margins of Reality: The Role of Consciousness in the Physical World*
+2. **PEAR Lab** (1997). *Correlations of Random Binary Sequences: A 12-Year Program Review*
+3. **Radin & Nelson** (1989). *Evidence for Consciousness-Related Anomalies in Random Physical Systems*
+4. **Nelson et al.** (1996). *FieldREG Anomalies in Group Situations*
+
+> 📖 Veja todos os 15 artigos catalogados em `docs/7 - Referências Científicas/`
 
 ---
 
-## 📄 Licença
+## ⚠️ Nota Importante
 
-Este projeto é de natureza educacional e experimental. Documentação disponível para estudo e replicação.
+Este é um projeto **experimental e exploratório**. Os fenômenos investigados são controversos.
+
+**O que este projeto NÃO é:**
+- ❌ Promessa de comunicação com entidades
+- ❌ Prova de fenômenos paranormais
+- ❌ Pseudociência ou misticismo
+
+**O que este projeto É:**
+- ✅ Replicação científica de experimentos publicados
+- ✅ Metodologia rigorosa e transparente
+- ✅ Dados abertos para verificação independente
+- ✅ Investigação honesta de uma questão legítima
 
 ---
 
-*"O universo começa a parecer mais com um grande pensamento do que com uma grande máquina."*  
-— James Jeans, físico
+<p align="center">
+  <em>"O universo começa a parecer mais com um grande pensamento do que com uma grande máquina."</em><br/>
+  — Sir James Jeans, Físico (1930)
+</p>
+
+<p align="center">
+  <strong>⭐ Se este projeto te interessa, deixe uma estrela!</strong>
+</p>
+
+---
+
+<details>
+<summary><strong>📊 Detalhes Técnicos Completos</strong></summary>
+
+### Especificações do Detector T.R.I. v2.0
+
+| Parâmetro | Valor | Justificativa |
+|-----------|-------|---------------|
+| Taxa de amostragem | 1000 Hz | Padrão PEAR |
+| Bits por trial | 200 | Padrão PEAR |
+| Média esperada | 100.000 | Binomial n=200, p=0.5 |
+| Desvio padrão | 7.07 | √(npq) |
+| Fonte de ruído | BC547 avalanche | Ruído quântico verdadeiro |
+| Blindagem | Gaiola de Faraday | Isolamento EMI |
+| Relógio | RTC DS3231 | Timestamps precisos |
+| Armazenamento | SD Card | Coleta 24/7 autônoma |
+| Processador | ESP32 dual-core | Core 0: Schumann, Core 1: Sampling |
+
+### Effect Size Esperado
+
+Baseado em PEAR (28 anos de dados):
+- **Por bit:** ~10⁻⁴ bits de desvio
+- **Por 1000 trials:** ~0.042 bits
+- **Trials para p<0.05:** ~100.000+
+- **Tempo para significância:** Semanas a meses
+
+### Protocolo Tripolar
+
+| Condição | Código | Intenção |
+|----------|--------|----------|
+| High | HI | Aumentar média |
+| Low | LO | Diminuir média |
+| Baseline | BL | Sem intenção |
+| Calibração | CAL | Sem operador |
+| Save | SV | Gravar dados |
+
+</details>
+
+---
+
+<p align="center">
+  <sub>Licença: Documentação aberta para estudo e replicação</sub>
+</p>
