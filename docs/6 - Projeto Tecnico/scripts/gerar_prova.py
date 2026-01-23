@@ -1,8 +1,12 @@
+#!/usr/bin/env python3
 """
-REG-Schumann V1 — Gerador de Prova de Intenção (Hash Criptográfico)
-====================================================================
-Cria um hash SHA-256 que prova que você declarou sua intenção
-ANTES de ver os resultados do experimento.
+═══════════════════════════════════════════════════════════════════════════════
+GERADOR DE PROVA DE INTENÇÃO T.R.I. v2.0
+Teoria da Ressonância Intencional - Validação Criptográfica
+
+Cria um hash SHA-256 que prova matematicamente que você declarou sua intenção
+ANTES de ver os resultados do experimento (protocolo duplo-cego).
+═══════════════════════════════════════════════════════════════════════════════
 
 Uso:
     python gerar_prova.py
@@ -15,68 +19,90 @@ Procedimento:
 
 import hashlib
 import datetime
+import json
 import os
 
-print("=" * 60)
-print("  GERADOR DE PROVA DE INTENÇÃO (BLOCKCHAIN STYLE)")
-print("=" * 60)
+print("╔═══════════════════════════════════════════════════════════════╗")
+print("║       GERADOR DE PROVA DE INTENÇÃO T.R.I. v2.0                ║")
+print("║            Validação Criptográfica SHA-256                    ║")
+print("╚═══════════════════════════════════════════════════════════════╝")
 print()
 
 # Coleta informações
 print("Preencha os dados da sessão:\n")
-data_sessao = input("Data da sessão (ex: 07/12/2024): ").strip()
-horario_inicio = input("Horário de início (ex: 14:00): ").strip()
-horario_fim = input("Horário de fim (ex: 14:30): ").strip()
 operador = input("Nome do operador: ").strip()
-objetivo = input("Objetivo/intenção da sessão: ").strip()
+intencao = input("Tipo de intenção (HI/LO/BL): ").strip().upper()
+descricao = input("Descrição da intenção (objetivo): ").strip()
+data_sessao = input("Data da sessão (ex: 22/01/2026): ").strip()
+horario_inicio = input("Horário de início (ex: 14:00): ").strip()
+duracao = input("Duração planejada (minutos): ").strip()
+schumann = input("Schumann ativo? (S/N): ").strip().upper()
+notas = input("Notas adicionais (opcional): ").strip()
 
-# Monta o conteúdo do arquivo
+# Monta o conteúdo estruturado (JSON)
 timestamp_geracao = datetime.datetime.now().isoformat()
-conteudo_real = f"""=== REGISTRO DE INTENÇÃO ===
-Gerado em: {timestamp_geracao}
+conteudo = {
+    "versao": "T.R.I. v2.0",
+    "timestamp_geracao": timestamp_geracao,
+    "operador": operador,
+    "intencao": intencao,
+    "descricao": descricao,
+    "data_sessao": data_sessao,
+    "horario_inicio": horario_inicio,
+    "duracao_minutos": duracao,
+    "schumann": "ON" if schumann == "S" else "OFF",
+    "notas": notas
+}
 
-DADOS DA SESSÃO:
-- Data: {data_sessao}
-- Horário: {horario_inicio} às {horario_fim}
-- Operador: {operador}
-- Objetivo: {objetivo}
-
-Este arquivo prova que a intenção foi declarada ANTES do experimento.
-O hash SHA-256 deste conteúdo foi publicado antes da análise dos dados.
-"""
+conteudo_str = json.dumps(conteudo, indent=2, ensure_ascii=False)
 
 # Salva arquivo original (secreto até a revelação)
-nome_arquivo = f"INTENCAO_{data_sessao.replace('/', '-')}_{horario_inicio.replace(':', 'h')}.txt"
+nome_arquivo = f"INTENCAO_{timestamp_geracao.replace(':','-').replace('.','-')}.json"
 with open(nome_arquivo, "w", encoding="utf-8") as f:
-    f.write(conteudo_real)
+    f.write(conteudo_str)
 
 # Gera o Hash SHA-256
-hash_obj = hashlib.sha256(conteudo_real.encode('utf-8'))
+hash_obj = hashlib.sha256(conteudo_str.encode('utf-8'))
 hash_hex = hash_obj.hexdigest()
 
 # Exibe resultado
 print()
-print("=" * 60)
-print("  ARQUIVO GERADO COM SUCESSO!")
-print("=" * 60)
+print("═"*64)
+print("              PROVA GERADA COM SUCESSO!")
+print("═"*64)
 print()
 print(f"📄 Arquivo salvo: {nome_arquivo}")
 print("   ⚠️  NÃO modifique este arquivo até a revelação!")
 print()
-print("-" * 60)
-print("  HASH PARA PUBLICAÇÃO (copie e poste AGORA):")
-print("-" * 60)
+print("─"*64)
+print("  HASH SHA-256 PARA PUBLICAÇÃO (copie e poste AGORA):")
+print("─"*64)
 print()
-print(f"    {hash_hex}")
+print(f"  {hash_hex}")
 print()
-print("-" * 60)
+print("─"*64)
 print()
-print("📌 PRÓXIMOS PASSOS:")
+print("📌 PROTOCOLO DE USO:")
+print()
+print("   ANTES DO EXPERIMENTO:")
 print("   1. Copie o hash acima")
-print("   2. Poste em algum lugar público (Twitter, WhatsApp, Telegram)")
-print("   3. Para máxima segurança, use OpenTimestamps.org")
-print("   4. Realize a sessão de intenção no horário declarado")
-print("   5. Após a análise, libere o arquivo .txt para verificação")
+print("   2. Poste em local público com timestamp:")
+print("      - Twitter/X")
+print("      - WhatsApp (grupo)")
+print("      - OpenTimestamps.org (máxima segurança)")
 print()
-print("🔐 Qualquer pessoa pode verificar: sha256sum", nome_arquivo)
+print("   DURANTE O EXPERIMENTO:")
+print("   3. Execute a sessão conforme declarado")
+print("   4. Use comando correspondente no ESP32 (HI/LO/BL)")
+print()
+print("   APÓS O EXPERIMENTO:")
+print("   5. Analise os dados com analise_dados.py")
+print("   6. Publique o arquivo .json original")
+print("   7. Qualquer pessoa pode verificar:")
+print(f"      $ sha256sum {nome_arquivo}")
+print()
+print("═"*64)
+print("  Este hash prova matematicamente que a intenção existia")
+print("  ANTES do experimento, sem revelar seu conteúdo.")
+print("═"*64)
 print()

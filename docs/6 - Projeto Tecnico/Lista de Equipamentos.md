@@ -38,17 +38,23 @@
 
 ---
 
-### 4. ENERGIA
-25. **1x Bateria 18650 Li-Ion.**
-26. **1x Suporte para Bateria 18650.**
-27. **1x Módulo Carregador TP4056.**
-28. **1x Chave Gangorra (Liga/Desliga).**
+### 4. MÓDULOS ADICIONAIS (Revisão Estratégica)
+25. **1x Módulo RTC DS3231:** **(ADIÇÃO CRÍTICA)** Relógio de tempo real com precisão de ±2ppm. Necessário para timestamps precisos (milissegundos) em cada amostra. Sem isso, a correlação temporal dos dados fica comprometida.
+26. **1x Módulo SD Card (SPI):** **(ADIÇÃO CRÍTICA)** Para armazenamento local de dados. Permite coleta contínua 24/7 sem depender de conexão WiFi. Essencial para experimentos de longo prazo e modo "sala vazia".
 
 ---
 
-### 5. CONSUMÍVEIS
-29. **Tubo de Solda (Estanho).**
-30. **Fio Cabinho (Vermelho e Preto):** Para conexões internas.
+### 5. ENERGIA
+27. **1x Bateria 18650 Li-Ion.**
+28. **1x Suporte para Bateria 18650.**
+29. **1x Módulo Carregador TP4056.**
+30. **1x Chave Gangorra (Liga/Desliga).**
+
+---
+
+### 6. CONSUMÍVEIS
+31. **Tubo de Solda (Estanho).**
+32. **Fio Cabinho (Vermelho e Preto):** Para conexões internas.
 
 ---
 
@@ -64,6 +70,8 @@
 *   [ ] Módulo Carregador TP4056
 *   [ ] Op-Amp MCP6002 (DIP-8)
 *   [ ] **Soquete DIP-8 (Para o Op-Amp)**
+*   [ ] **Módulo RTC DS3231 (Timestamps precisos)**
+*   [ ] **Módulo SD Card SPI (Armazenamento local)**
 *   [ ] Transistores: BC547 e TIP122
 *   [ ] Diodo 1N4007
 *   [ ] Kit Resistores 1/4W
@@ -135,5 +143,7 @@ ITEM,MENOR PREÇO,LOJA RECOMENDADA,LINK
 29. Chave Gangorra Liga/Desliga,"R$ 4,79",Magazine Luiza,https://www.magazineluiza.com.br/busca/chave+gangorra+on+off+liga/
 30. Tubo de Solda (Estanho),"R$ 15,00",Qualquer loja,https://www.magazineluiza.com.br/busca/tubo+solda+estanho/
 31. Fio Cabinho Vermelho/Preto,"R$ 5,00 - 15,00",Qualquer loja,https://www.magazineluiza.com.br/busca/fio+cabinho+vermelho+preto/
-32. 1x Protoboard 400 ou 830 pontos
-33. 1x Kit de Jumpers (Fios de conexão)
+32. Módulo RTC DS3231,"R$ 12,00 - 18,00",MakerHero,https://www.makerhero.com/produto/modulo-rtc-ds3231/
+33. Módulo SD Card SPI,"R$ 8,00 - 15,00",Saravati,https://www.saravati.com.br/modulo-leitor-cartao-micro-sd-card.html
+34. 1x Protoboard 400 ou 830 pontos
+35. 1x Kit de Jumpers (Fios de conexão)
