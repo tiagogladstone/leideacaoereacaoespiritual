@@ -24,22 +24,48 @@ Este é provavelmente o artigo **mais importante** para o nosso projeto porque e
 
 ---
 
-## 📝 O Que Esperar do Artigo
+## � Conteúdo Principal
 
-- Esquemas de circuitos de REG
-- Fontes de ruído eletrônico utilizadas
-- Protocolos de uso em experimentos
-- Considerações técnicas importantes
+### Fontes de Ruído Utilizadas pelo PEAR
+1. **Ruído térmico** (Johnson noise) em resistores
+2. **Ruído shot** em junções semicondutoras
+3. **Avalanche noise** em diodos Zener ou transistores reversos
+4. **Decaimento radioativo** (mais cara, mais "pura")
+
+### Especificações do REG PEAR
+| Parâmetro | Valor |
+|-----------|-------|
+| **Fonte de ruído** | Elgenco #3602A-15124 (junção semicondutora) |
+| **Taxa de amostragem** | 1000 bits/segundo |
+| **Trials** | 200 bits cada |
+| **Média esperada** | 100 |
+| **Desvio padrão** | 7.07 |
+| **Modo de contagem** | XOR alternado para eliminar bias |
+
+### Circuito Básico
+```
+[Fonte de Ruído] → [Amplificador] → [Comparador] → [Contador] → [Computador]
+```
 
 ---
 
 ## 🔗 Conexão com Nosso Projeto
 
-| Aspecto | PEAR | Nosso Projeto |
-|---------|------|---------------|
-| Fonte de ruído | Ruído eletrônico | Avalanche BC547 |
-| Saída | Bits 0/1 | Valores analógicos ADC |
-| Protocolo | Descrito no artigo | Adaptar para T.R.I. |
+| Aspecto | PEAR | T.R.I. |
+|---------|------|--------|
+| **Fonte de ruído** | Elgenco (junção) | BC547 avalanche reverso |
+| **Amplificador** | Op-Amp dedicado | MCP6002 Rail-to-Rail |
+| **Saída** | Bits 0/1 | ADC 12-bit → bit via threshold |
+| **Taxa** | 1000 Hz | 1000 Hz ✅ |
+| **Trials** | 200 bits | 200 bits ✅ |
+
+### O que Implementamos do Artigo:
+- ✅ Fonte de ruído por avalanche
+- ✅ Amplificação com Op-Amp
+- ✅ Taxa de 1000 Hz
+- ✅ Trials de 200 bits
+- ✅ Calibração prévia
+- ✅ Testes de aleatoriedade
 
 ---
 
@@ -51,21 +77,23 @@ Este é provavelmente o artigo **mais importante** para o nosso projeto porque e
 
 ---
 
-## 📝 Minhas Anotações
+## 📝 Notas Técnicas para Replicação
 
-### Pontos Importantes
-- 
-- 
-- 
+### Por que BC547 em vez de diodo Zener?
+O BC547 em modo avalanche reverso (~12V na junção B-E) produz ruído com:
+- Amplo espectro de frequência
+- Aleatoriedade quântica verdadeira
+- Custo baixo (~R$0,50)
+- Fácil de obter
 
-### Dúvidas
-- [ ] 
-- [ ] 
-
-### Aplicações no Projeto
-- 
-- 
+### Cuidados de Montagem
+1. Tensão de polarização reversa precisa ser >10V
+2. Amplificação suficiente para atingir swing completo do ADC
+3. Blindagem contra EMI (gaiola de Faraday)
+4. Ground virtual no ponto médio (1.65V)
 
 ---
+
+*Referência atualizada em 22 de janeiro de 2026*
 
 *Referência catalogada em 7 de dezembro de 2025*
