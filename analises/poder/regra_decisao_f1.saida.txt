@@ -154,6 +154,8 @@ Com a V_dec (a V_rand e a V_TS dos injetados incluem o próprio efeito):
   aprox. normal: P(IC não exclui 0) = 0.0064; P(IC não contém eps_inj) = 0.0055; P(reprova) <= 0.0120
   Monte Carlo do portão com V_dec completa (kappa 1, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.76; reprova um pipeline correto = 0.0054 (EP 0.0010)
   Monte Carlo do portão com V_dec completa (kappa 4, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.77; reprova um pipeline correto = 0.0074 (EP 0.0012)
+Rodada 3: inversões por ciclo marcado como inteiro fixado antes do selo, k_inj = round(200 sqrt(kappa_hat)):
+  kappa_hat 1.0: k_inj = 200; kappa_hat 1.3: k_inj = 228; kappa_hat 2.0: k_inj = 283; kappa_hat 4.0: k_inj = 400  (caso S3: kappa_hat = 1.0, k_inj = 200)
 Se a olhada incluísse os 17 ciclos injetados do dia 1: viés em Z = +0.231
   alfa da olhada passaria de 3.17e-05 para 8.21e-05
 
@@ -173,17 +175,21 @@ Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (e
 ==============================================================================
 9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)
 ==============================================================================
+tetos fixados como contagens: desvios <= 144 ciclos do calendário (1% de 14400); perdas totais <= 720 (5% de 14400)
   sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58: alfa = 0.02347 (EP 0.00034, 200000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 0.5% do plano (42 ciclos), espiando a cada ciclo: alfa = 0.00584 (EP 0.00024, 100000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 1.0% do plano (85 ciclos), espiando a cada ciclo [teto dos desvios]: alfa = 0.00609 (EP 0.00025, 100000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 2.0% do plano (169 ciclos), espiando a cada ciclo: alfa = 0.00663 (EP 0.00026, 100000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 5.0% do plano (423 ciclos), espiando a cada ciclo [teto total, qualquer causa]: alfa = 0.00813 (EP 0.00028, 100000 exp.)
+  com a regra (mesmo passeio para todas as janelas, 200000 exp., semente 20261211+320..327):
+    parar sem invalidar só se faltarem <= 86 ciclos primários (1.0% de 8467), espiando a cada ciclo [teto dos desvios, perdas espalhadas]: alfa = 0.00625 (EP 0.00018)
+    parar sem invalidar só se faltarem <= 144 ciclos primários (1.7% de 8467), espiando a cada ciclo [teto dos desvios, perdas concentradas nos primários]: alfa = 0.00660 (EP 0.00018)
+    parar sem invalidar só se faltarem <= 288 ciclos primários (3.4% de 8467), espiando a cada ciclo [alternativa de 2%, concentradas]: alfa = 0.00733 (EP 0.00019)
+    parar sem invalidar só se faltarem <= 432 ciclos primários (5.1% de 8467), espiando a cada ciclo [teto total, perdas espalhadas]: alfa = 0.00799 (EP 0.00020)
+    parar sem invalidar só se faltarem <= 720 ciclos primários (8.5% de 8467), espiando a cada ciclo [teto total, perdas concentradas nos primários]: alfa = 0.00903 (EP 0.00021)
   referência sem parada opcional: 0.00497 (limite da união)
-  Pausar e retomar não ganha mais que parar: os incrementos coletados depois da retomada são
-  novos e independentes, e a decisão de coletar o próximo ciclo só depende do passado. Toda
-  estratégia de pausas equivale a escolher um tempo de parada tau no passeio dos ciclos coletados,
-  com tau >= (1 - teto) do plano. Com o teto total de 5% contando qualquer causa (salvo a falta
-  de rodadas no registro público do drand), o pior caso é a linha marcada [teto total].
+  Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder um ciclo usa apenas
+  ciclos já selados (e o s do próprio ciclo), nunca os bits do próprio ciclo. Aí os incrementos
+  coletados são novos e independentes da decisão, e toda estratégia de pausas equivale a um
+  tempo de parada tau no passeio dos ciclos coletados, com tau >= plano - teto. É o que o
+  bloco cifrado com chave efêmera até o selo garante contra a interrupção (§12). Contra quem
+  tem a chave e edita o log depois do selo, este limite NÃO vale: ver §12, descarte seletivo.
 
 ==============================================================================
 10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)
@@ -215,3 +221,27 @@ Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:
   dados simulados, não sobre o daemon. Daí a contagem popcount(bruto antes XOR bruto depois) e o
   hash do bruto antes do injetor, no registro cifrado de fim de ciclo, conferidos na abertura:
   um único ciclo não marcado com contagem != 0 já torna o resultado Inválido (artefato).
+
+==============================================================================
+12. Descarte de ciclos depois de os bits existirem (rodada 3; nulo, kappa 1, sem olhada)
+==============================================================================
+8467 ciclos primários não injetados, dos quais ~4147 PEDIDO; SILÊNCIO = 3600; 1000 experimentos por linha; fronteira 2.58
+  desenho antigo (bits legíveis antes do selo): descarta PEDIDO com s d < -t
+    K =    0 descartes: P(Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = 0.04
+    K =   86 descartes: P(Z_dec >= 2.58) = 0.343 (EP 0.015); Z_dec médio = 2.18
+    K =  144 descartes: P(Z_dec >= 2.58) = 0.809 (EP 0.012); Z_dec médio = 3.38
+    K =  200 descartes: P(Z_dec >= 2.58) = 0.968 (EP 0.006); Z_dec médio = 4.45
+    K =  432 descartes: P(Z_dec >= 2.58) = 1.000 (EP 0.001); Z_dec médio = 8.18
+    K =  720 descartes: P(Z_dec >= 2.58) = 1.000 (EP 0.001); Z_dec médio = 11.83
+  desenho novo (bits só depois do selo): descarta sem ver o d, quando Z corrente >= 2,58
+    K =    0 descartes: P(Z_dec >= 2.58) = 0.002 (EP 0.001); Z_dec médio = -0.07
+    K =   86 descartes: P(Z_dec >= 2.58) = 0.001 (EP 0.001); Z_dec médio = -0.03
+    K =  144 descartes: P(Z_dec >= 2.58) = 0.006 (EP 0.002); Z_dec médio = 0.00
+    K =  200 descartes: P(Z_dec >= 2.58) = 0.007 (EP 0.003); Z_dec médio = 0.02
+    K =  432 descartes: P(Z_dec >= 2.58) = 0.007 (EP 0.003); Z_dec médio = -0.03
+    K =  720 descartes: P(Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = 0.04
+  Leitura: com os bits legíveis antes do selo, o teto limita só a parada; o descarte ciclo a
+  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo, a decisão de perder
+  um ciclo não vê o d dele e o ganho cai ao da parada (§9). Quem tem a chave e EDITA o log depois
+  do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo': a proteção contra isso
+  é só de procedimento (guardião != dono, T-042) ou trava de tempo do drand (a conferir).
