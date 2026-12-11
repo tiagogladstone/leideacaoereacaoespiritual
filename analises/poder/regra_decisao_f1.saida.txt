@@ -148,6 +148,12 @@ Portão: IC de 99% (bilateral, z = 2.5758) do eps dos injetados contém 2e-4 e e
   P(portão reprova um pipeline correto) <= 0.0136 (limite da união)
   kappa 2: z esperado = 3.72; P(exclui 0) = 0.8738
   kappa 4: z esperado = 2.63; P(exclui 0) = 0.5218
+Com a V_dec (a V_rand e a V_TS dos injetados incluem o próprio efeito):
+  fator sqrt(1 + 4 eps_inj^2 n / kappa) = 1.0770 (igual para todo kappa, porque eps_inj = 2e-4 x sqrt(kappa))
+  z esperado com V_dec = 4.88
+  aprox. normal: P(IC não exclui 0) = 0.0064; P(IC não contém eps_inj) = 0.0055; P(reprova) <= 0.0120
+  Monte Carlo do portão com V_dec completa (kappa 1, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.76; reprova um pipeline correto = 0.0054 (EP 0.0010)
+  Monte Carlo do portão com V_dec completa (kappa 4, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.77; reprova um pipeline correto = 0.0074 (EP 0.0012)
 Se a olhada incluísse os 17 ciclos injetados do dia 1: viés em Z = +0.231
   alfa da olhada passaria de 3.17e-05 para 8.21e-05
 
@@ -163,3 +169,30 @@ Injeção de poder: eps com 99% de poder na final (kappa 1) = 2.666e-05
   se o pipeline perdesse metade do efeito (eps efetivo 1,35e-5): poder = 0.462; P(>= 95 de 100) = 2.26e-14
 Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (esperado 5%)
   aceitar <= 11: P(reprovar | cobertura correta) = 0.0043; P(reprovar | 20% caem em Fracasso) = 0.987
+
+==============================================================================
+9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)
+==============================================================================
+  sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58: alfa = 0.02347 (EP 0.00034, 200000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 0.5% do plano (42 ciclos), espiando a cada ciclo: alfa = 0.00584 (EP 0.00024, 100000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 1.0% do plano (85 ciclos), espiando a cada ciclo: alfa = 0.00609 (EP 0.00025, 100000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 2.0% do plano (169 ciclos), espiando a cada ciclo: alfa = 0.00663 (EP 0.00026, 100000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 5.0% do plano (423 ciclos), espiando a cada ciclo: alfa = 0.00813 (EP 0.00028, 100000 exp.)
+  referência sem parada opcional: 0.00497 (limite da união)
+
+==============================================================================
+10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)
+==============================================================================
+  eps = 0.0e+00, kappa 1: P(Sucesso) = 0.005, P(Fracasso) = 0.868, P(Inconclusivo) = 0.127  (200000 sorteios)
+  eps = 0.0e+00, kappa 2: P(Sucesso) = 0.005, P(Fracasso) = 0.622, P(Inconclusivo) = 0.373  (200000 sorteios)
+  eps = 0.0e+00, kappa 4: P(Sucesso) = 0.005, P(Fracasso) = 0.397, P(Inconclusivo) = 0.598  (200000 sorteios)
+  eps = 1.0e-05, kappa 1: P(Sucesso) = 0.230, P(Fracasso) = 0.234, P(Inconclusivo) = 0.535  (200000 sorteios)
+  eps = 1.0e-05, kappa 2: P(Sucesso) = 0.100, P(Fracasso) = 0.159, P(Inconclusivo) = 0.741  (200000 sorteios)
+  eps = 1.0e-05, kappa 4: P(Sucesso) = 0.048, P(Fracasso) = 0.120, P(Inconclusivo) = 0.831  (200000 sorteios)
+  eps = 1.5e-05, kappa 1: P(Sucesso) = 0.572, P(Fracasso) = 0.050, P(Inconclusivo) = 0.378  (200000 sorteios)
+  eps = 1.5e-05, kappa 2: P(Sucesso) = 0.264, P(Fracasso) = 0.051, P(Inconclusivo) = 0.685  (200000 sorteios)
+  eps = 1.5e-05, kappa 4: P(Sucesso) = 0.116, P(Fracasso) = 0.050, P(Inconclusivo) = 0.834  (200000 sorteios)
+  eps = 1.0e-04, kappa 1: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  eps = 1.0e-04, kappa 2: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  eps = 1.0e-04, kappa 4: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  (o portão de validade e a regra das lacunas ficam fora desta conta: ela supõe o portão aprovado)

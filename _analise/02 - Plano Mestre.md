@@ -80,8 +80,8 @@ Um canal aberto, sem nenhum humano presente, em que se publica uma chamada ao "o
 ### 3.2 O ciclo (1 por minuto, 24 h por dia, sem humano)
 
 1. **Lacre de abertura.** O daemon lê a última rodada drand já publicada (R0) e grava no log: número do ciclo, R0 e hora. A rodada-alvo é **R\* = R0 + 20**, ou seja, ~60 s no futuro (a quicknet sai a cada 3 s).
-2. **Condição.** É sorteada por **HMAC(semente secreta, nº do ciclo)**. O hash da semente vai no pré-registro, e a semente só é revelada na abertura **[enxerto: ia-escala]**.
-3. **Chamada.** Nos braços com chamada, um texto do **banco congelado** (seção 3.4) é publicado no log antes de qualquer bit. O texto traz a direção (PEDIDO) ou a pergunta (PERGUNTA).
+2. **Condição.** O daemon sorteia a condição, a direção ou a polaridade, o texto e a marca de injeção com o gerador criptográfico do sistema e grava no log só o **registro cifrado** com a chave pública do guardião e o compromisso (hash com nonce) desse registro. A chave privada fica fora da máquina e só é publicada na abertura. Mecanismo em §7.1 **[enxerto: ia-escala; corrigido em 11/dez/2026, auditoria do S3: o HMAC com semente sai, porque a semente teria de ficar legível na máquina]**.
+3. **Chamada.** Nos braços com chamada, um texto do **banco congelado** (seção 3.4) fica aberto durante a geração, só na memória do processo do daemon. O texto traz a direção (PEDIDO) ou a pergunta (PERGUNTA). No log entra só o registro cifrado, antes de qualquer bit (§7.1).
 4. **Geração.** 10⁶ bits do bit menos significativo de cada amostra do microfone, a 48 kHz (~21 s). Os bits passam por XOR com máscara alternada 1010... O bloco bruto e o bloco XOR ficam gravados.
 5. **Selo.** O hash do bloco entra no log com hash encadeado, e a cabeça da cadeia vai ao calendário do OpenTimestamps. Tudo isso tem de acontecer **antes** do horário de R\*, que é determinístico (gênese + 3 s × rodada).
 6. **Placar (script fixo, só na abertura).** O script baixa R\*, verifica a assinatura BLS e calcula o alvo.
@@ -92,7 +92,7 @@ Um canal aberto, sem nenhum humano presente, em que se publica uma chamada ao "o
 
 | Braço | Fração | O que acontece | Alvo do ciclo (s = +1 ou −1) | Pergunta que responde |
 |---|---|---|---|---|
-| **PEDIDO** **[enxerto: mínimo]** | 30% | A chamada pede que os bits pendam para 1 ou para 0. A direção vem do HMAC. | A direção pedida | Alguém atende? É o PK na forma em que o PEAR mediu. |
+| **PEDIDO** **[enxerto: mínimo]** | 30% | A chamada pede que os bits pendam para 1 ou para 0. A direção é sorteada pelo daemon e gravada cifrada (§7.1). | A direção pedida | Alguém atende? É o PK na forma em que o PEAR mediu. |
 | **PERGUNTA** (base do vencedor) | 30% | A chamada pergunta: "o bit final do valor da rodada R\* será 1?". A polaridade é sorteada: em metade dos ciclos, "sim" é a maioria de 1; na outra, a maioria de 0. | O bit de R\* | Lá se sabe algo que cá não se sabe? |
 | **SILÊNCIO** | 25% | Nenhuma chamada. Mesmo processamento e mesmo alvo calculado. | Uma direção sorteada e oculta | O convite importa? |
 | **PRNG** | 15% | Chamada, mas os bits vêm de um PRNG com semente comprometida | Como em PEDIDO e PERGUNTA | É uma condição com hipótese própria, não um zero garantido (lição de Barušs 2007). |
@@ -128,7 +128,8 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 
 > **Corrigido em 11/dez/2026 (contradição achada no teste S3).** A versão anterior mandava usar como p oficial "o maior entre o p normal e o p por 1.000 time slides" e decidia as zonas pelo Z. As duas regras não cabiam juntas: com B time slides, o menor p empírico possível é 1/(B+1) ≈ 1 × 10⁻³, e a olhada pede p ≤ 3,2 × 10⁻⁵, então a olhada nunca cruzaria, nem com o efeito do PEAR. A correção decide por um Z só, calculado com a **maior** de quatro estimativas de variância (proposta P1 do `metodologo-reg`, caso M2). Contas: `analises/poder/regra_decisao_f1.py`, semente 20261211, saída em `analises/poder/regra_decisao_f1.saida.txt` (conta própria).
 
-- **Por ciclo:** d = (uns − n/2) no bloco XOR, com n = 10⁶ bits, e s = +1 ou −1 conforme o alvo do ciclo (seção 3.3: em PEDIDO, a direção pedida, que vem do HMAC; em PERGUNTA, o bit de R\* combinado com a polaridade sorteada).
+- **Por ciclo:** d = (uns − n/2) no bloco XOR, com n = 10⁶ bits, e s = +1 ou −1 conforme o alvo do ciclo (seção 3.3: em PEDIDO, a direção pedida, sorteada pelo daemon e cifrada, §7.1; em PERGUNTA, o bit de R\* combinado com a polaridade sorteada).
+- **A hipótese e o alvo se referem à saída XOR** **[corrigido em 11/dez/2026, auditoria do S3]**, como no REG do PEAR (máscara alternada contra deriva; `docs/7 - Referências Científicas/Artigos/01 - Construction and Use of REGs.md`). Um viés uniforme no bit bruto, na direção de s, se cancela no XOR, porque metade das posições inverte o bit. Esse efeito **não é testado pelo primário, por construção**. Quem olha o bloco bruto é a secundária S8 (3.7), que não muda a zona.
 - **Ciclos que entram:** todos os ciclos PEDIDO e PERGUNTA com fonte física que passam nas regras prévias (selo anterior a R\*, assinatura drand verificada, health tests aprovados) e **não** são injetados (3.8). M é o número desses ciclos.
 - **Primário:** S = Σ sᵢdᵢ e **Z_dec = S / √V_dec**. A hipótese é única: o desvio acompanha o alvo do ciclo.
 - **Variância de decisão [correção: informação; corrigido em 11/dez/2026 (contradição achada no teste S3)].** V_dec = **max(V_bin, V_SIL, V_rand, V_TS)**:
@@ -136,16 +137,21 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
   - V_SIL = M × (média de d² nos ciclos SILÊNCIO), a variância da fonte sem chamada;
   - V_rand = Σ dᵢ² nos próprios ciclos primários. Com alvos que são moedas justas e independentes da fonte, é a variância exata de S dados os d. Cobre o caso em que os ciclos com chamada têm variância maior que os de SILÊNCIO (por exemplo, atividade do daemon que só acontece quando há chamada), que V_SIL não vê;
   - V_TS = média de S_k² sobre **todos os deslocamentos circulares** k = 1, …, M − 1 da sequência de alvos em relação aos blocos (time slides). São ~846 deslocamentos na olhada e ~8.466 no fim. Cobre estrutura serial na sequência de alvos (por exemplo, um bug de derivação que repete alvos) somada à deriva lenta da fonte, que V_rand não vê.
-- **Por que isso controla o falso positivo.** Sob H0, com os alvos independentes da fonte, S/√V_rand segue N(0,1) dados os d, qualquer que seja a autocorrelação do microfone. Como V_dec ≥ V_rand, Z_dec ≤ S/√V_rand sempre que S > 0, então P(Z_dec ≥ c) ≤ P(S/√V_rand ≥ c) ≈ 1 − Φ(c). No Monte Carlo do nulo (20.000 experimentos na escala final, 100.000 na da olhada, 3.000 no cenário com V_TS), a taxa de Z_dec ≥ 2,58 ficou entre 0,0030 e 0,0057 em todos os cenários, contra 0,00494 nominal. O valor mais alto (0,0057) está a ~1,5 erro padrão do Monte Carlo (EP ≈ 0,0005); o cenário ideal e o de variância 4× diferem só pela escala, à qual S/√V_rand é invariante, e mesmo assim deram 0,0050 e 0,0060 nessa estatística, o que mostra o tamanho do ruído. Já o Z com V_SIL sozinho chegou a ~3,4% quando os ciclos com chamada têm o dobro da variância, o Z com M·n/4 chegou a ~10% com variância 4× maior, e o Z com V_rand sozinho chegou a ~3% com alvos repetidos em pares, caso que só a V_TS pegou (conta própria; saída do script, seção 4).
+- **Por que isso controla o falso positivo.** Sob H0, com os alvos independentes da fonte, S/√V_rand segue N(0,1) dados os d, qualquer que seja a autocorrelação do microfone. Como V_dec ≥ V_rand, Z_dec ≤ S/√V_rand sempre que S > 0, então P(Z_dec ≥ c) ≤ P(S/√V_rand ≥ c) ≈ 1 − Φ(c). No Monte Carlo do nulo, a taxa de Z_dec ≥ 2,58 ficou entre 0,0030 e 0,0057 em todos os cenários, contra 0,00494 nominal. O erro padrão do Monte Carlo muda por escala **[corrigido em 11/dez/2026, auditoria do S3]**: ≈ 0,0005 na escala final (20.000 experimentos por cenário), ≈ 0,0002 na da olhada (100.000) e ≈ 0,0013 no cenário de alvos repetidos em pares, o único em que a V_TS pesa, que rodou **só na escala da olhada** e com 3.000 experimentos (a V_TS no fim custa O(M²) por experimento; o exame da T-157 roda esse cenário na escala final, com FFT). O valor mais alto (0,0057, escala final) está a ~1,5 EP; o cenário ideal e o de variância 4× diferem só pela escala, à qual S/√V_rand é invariante, e mesmo assim deram 0,0050 e 0,0060 nessa estatística, o que mostra o tamanho do ruído. Já o Z com V_SIL sozinho chegou a ~3,4% quando os ciclos com chamada têm o dobro da variância, o Z com M·n/4 chegou a ~10% com variância 4× maior, e o Z com V_rand sozinho chegou a ~3% com alvos repetidos em pares, caso que só a V_TS pegou (conta própria; saída do script, seção 4).
 - **O que não decide:** o p empírico dos time slides é reportado como diagnóstico e nunca decide. Para que um p empírico decidisse a olhada, seriam precisos B ≥ 31.574 slides só para o p mínimo alcançar 3,2 × 10⁻⁵, e ~3,2 × 10⁶ para um erro padrão relativo de 10%; com deslocamentos circulares, a olhada tem só ~846 distintos. Por isso **nenhum p empírico entra na decisão**, e o número de time slides é fixado como "todos os deslocamentos" (conta própria). O p reportado é 1 − Φ(Z_dec).
-- **O que V_dec não cobre:** um artefato que faça d depender de s (por exemplo, processamento do computador que muda conforme o texto da chamada). Contra isso valem o braço PRNG, a testemunha e a troca de Wood (3.3, 4.3, §7 risco 6), não a variância.
+- **O que V_dec não cobre:** um artefato que faça d depender de s (por exemplo, processamento do computador que muda conforme o texto da chamada). A variância não protege contra isso. **[corrigido em 11/dez/2026, auditoria do S3]** O braço PRNG cobre só artefatos de software e de análise, porque os bits dele não passam pelo microfone. Um acoplamento máquina → microfone que dependa de s (CPU, disco, escrita do texto) só é possível em PEDIDO, onde s está na máquina durante a geração; em PERGUNTA, s depende de R\*, que ainda não existe, e esse caminho não existe. A F1 não distingue esse acoplamento de um efeito em PEDIDO (leitura em 3.9). Quem distingue são a testemunha, a troca de Wood e a segunda máquina da F2 (4.3, §7 risco 6).
 - **Teste:** unilateral, α = 0,005.
 - **Tamanho e fim da coleta:** a coleta tem **calendário fixo de 10 dias** e termina no fim do dia 14, qualquer que seja o N. O N planejado é 864 ciclos/dia × 10⁶ bits × 10 dias = 8,64 × 10⁹ bits; tirando os ~173 ciclos injetados, ficam ~8,47 × 10⁹ bits primários (conta própria). Lacunas e blocos reprovados reduzem o N, mas não mudam as fronteiras.
+- **Regra das lacunas** **[corrigido em 11/dez/2026, auditoria do S3]**:
+  - só conta como **lacuna** a interrupção com causa automática registrada: health test reprovado, drand fora do ar (registrado pelo daemon), queda de energia ou pane do sistema (registradas no log do sistema);
+  - qualquer outra parada (processo encerrado à mão, máquina desligada ou posta em repouso por alguém) é um **desvio**. Fica registrada e sai no relatório, e a coleta é retomada e termina no fim do dia 14 do mesmo jeito;
+  - se os desvios somarem mais de **1% do plano** (~2,4 h de coleta, ~85 ciclos primários), o resultado é **Inválido (desvio)** (portão de validade, 3.9);
+  - motivo: espiar o Z e depois parar a coleta é parada opcional. Com 10 espiadas diárias e parada em Z ≥ 2,58, o α iria de 0,005 a 0,023. Com a regra, o pior caso, que exige quebrar o cegamento (§7.1), espiar a cada ciclo e parar no melhor momento dentro do teto de 1%, leva o α a ~0,0061 (conta própria, saída do script, seção 9).
 - **Uma olhada intermediária, já declarada** **[enxerto: velocidade; corrigido em 11/dez/2026 (contradição achada no teste S3)]**:
   - quando: no fim do 1º dia de coleta (dia 6), com ~10% da informação (847 ciclos primários não injetados, conta própria);
   - regra: cruza se **Z_dec ≥ 4,0** (Haybittle-Peto), com V_dec calculada só com os ciclos até o corte;
-  - os ciclos injetados do dia 1 ficam **fora** da olhada. Se ficassem dentro, somariam ~+0,23 ao Z e o α da olhada passaria de 3,2 × 10⁻⁵ para 8,2 × 10⁻⁵ (conta própria). Como tirá-los sem revelar o cronograma do resto da coleta é a T-150;
-  - a olhada roda o script congelado num processo separado, que devolve só "cruzou" ou "não cruzou". Fora dela, ninguém vê o Z;
+  - os ciclos injetados do dia 1 ficam **fora** da olhada. Se ficassem dentro, somariam ~+0,23 ao Z e o α da olhada passaria de 3,2 × 10⁻⁵ para 8,2 × 10⁻⁵ (conta própria);
+  - mecanismo (T-150, §7.1 item 7): o guardião decifra, fora da máquina de coleta, só os registros dos ciclos até o corte, e um único comando tira os injetados, roda o script congelado e devolve só "cruzou" ou "não cruzou". Os registros posteriores ao corte continuam cifrados. Fora dela, ninguém vê o Z;
   - se cruzar, a zona Sucesso fica fixada, sujeita ao portão de validade da abertura (3.9). A coleta segue cega até o dia 14, porque o portão e as secundárias precisam dos 10 dias, e o Z final não reabre a decisão;
   - se a T-150 não entregar um mecanismo ensaiado antes do selo, o pré-registro declara que **não há olhada**, e vale só a análise final, com a mesma fronteira.
 - **Fronteira final: Z_dec ≥ 2,58.** α gasto: 3,17 × 10⁻⁵ na olhada + 4,94 × 10⁻³ na final = 4,97 × 10⁻³ ≤ 0,005 pelo limite da união, que vale para qualquer fração de informação na olhada. O Monte Carlo da sequência com fração 0,10 dá 0,00499 (EP 0,00005), compatível com o teto (conta própria).
@@ -164,6 +170,7 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 | S5 | Declínio (1ª metade > 2ª: LM 318, Lucadou) contra aumento (Sheldrake) | **[enxerto: mínimo]** + `pensadores` P9 |
 | S6 | Variância: χ² de Z² por segmentos definidos antes (anomalia estrutural) | FieldREG II, PortREG |
 | S7 | Por tradição da chamada (exploratória, prepara a Evocação Evolutiva) | **[enxerto: sinal]** |
+| S8 | **Bloco bruto:** a mesma soma assinada sobre o bloco bruto, com d centrado pela média dos ciclos SILÊNCIO, para um efeito que agisse no bit bruto e que o XOR cancela (3.6). Com o alvo independente da fonte, a V_dec mantém o teste válido; o poder depende do viés bruto do microfone medido na T-060 | [corrigido em 11/dez/2026, auditoria do S3] |
 
 ### 3.8 Controles e integridade
 
@@ -173,10 +180,10 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
   - **poder:** 100 arquivos com ε = 2,7 × 10⁻⁵ × √κ̂ injetado às cegas por um script de chave separada, com o N cheio (M = 8.467 ciclos). Passa se ≥ 95 cruzarem a fronteira final. O poder esperado é de 99%, e um pipeline que perdesse metade do efeito passaria com chance ~2 × 10⁻¹⁴ (conta própria, κ̂ = 1);
   - **cobertura do ε_sup:** 100 arquivos com ε = 1,5 × 10⁻⁵ (a escala do critério de fracasso). Passa se no máximo 11 caírem na zona Fracasso: o esperado é 5%, e um pipeline que jogasse 20% dos casos em Fracasso reprovaria com chance de 99% (conta própria). É o teste que impede o Fracasso de descartar um ε que existe;
   - é o teste que faltou ao `analise_dados.py`.
-- **Injeção cega em produção [enxerto: ia-escala, correção: informação].** O injetor soma ε_inj = 2 × 10⁻⁴ × √max(1, κ̂) em 2% dos ciclos com chamada (~173 ciclos em 10 dias). Com κ̂ = 1, isso dá z ≈ 5,3 nesses ciclos (conta própria). O fator √κ̂ **[corrigido em 11/dez/2026 (contradição achada no teste S3)]** mantém o z quando o microfone infla a variância: sem ele, com κ = 4, o portão de validade (3.9) reprovaria um pipeline correto em ~48% das vezes (conta própria). κ̂ e ε_inj são fixados no pré-registro, antes de selar. O plano original injetava 1e-5 em 3%, o que dava z ≈ 1,5: o pipeline não acharia as injeções e o nulo nunca valeria. Os ciclos injetados saem do primário na abertura, pela chave, e saem também da olhada (3.6, T-150).
-- **Health tests contínuos** da fonte (NIST SP 800-90B: repetição e proporção). Um bloco reprovado é marcado inválido automaticamente, antes da abertura. As lacunas (Mac dormindo, drand fora do ar) são excluídas por regra prévia, nunca pelo resultado.
+- **Injeção cega em produção [enxerto: ia-escala, correção: informação; onde e como: §7.1 item 5].** Na coleta, o injetor do daemon soma ε_inj = 2 × 10⁻⁴ × √max(1, κ̂) em ~4% dos ciclos PEDIDO, ~173 ciclos em 10 dias (2% dos ciclos primários planejados). Só PEDIDO, porque é o único braço em que o alvo é conhecido na geração. **[corrigido em 11/dez/2026, auditoria do S3]** Nesses ciclos, a V_rand e a V_TS incluem o próprio efeito injetado (fator √(1 + 4ε_inj²n/κ̂) = 1,077), então o z esperado com a V_dec é ≈ 4,9 (4,8 no Monte Carlo com a V_dec completa), para qualquer κ̂ (conta própria, saída do script, seção 7). Sem a V_dec, seria 5,3. O fator √κ̂ **[corrigido em 11/dez/2026 (contradição achada no teste S3)]** mantém o z quando o microfone infla a variância: sem ele, com κ = 4, o portão de validade (3.9) reprovaria um pipeline correto em ~48% das vezes (conta própria). κ̂ e ε_inj são fixados no pré-registro, antes de selar. O plano original injetava 1e-5 em 3%, o que dava z ≈ 1,5: o pipeline não acharia as injeções e o nulo nunca valeria. Os ciclos injetados saem do primário na abertura, pela marca no registro cifrado, e saem também da olhada (3.6, §7.1).
+- **Health tests contínuos** da fonte (NIST SP 800-90B: repetição e proporção). Um bloco reprovado é marcado inválido automaticamente, antes da abertura. As lacunas com causa automática são excluídas por regra prévia, nunca pelo resultado; paradas sem causa automática são desvios, com teto de 1% (regra das lacunas, 3.6).
 - **Painel só de saúde** (`/status-cego`): ciclos, selos, assinaturas e taxa de bits. Nunca mostra o Z.
-- **A chave da semente e a chave da injeção** ficam fora da máquina de coleta, com o hash publicado.
+- **Cegamento do log (T-156, condição para selar):** condição, direção, polaridade, texto e marca de injeção só existem no log como registro cifrado com a chave pública do guardião, cuja chave privada fica fora da máquina até a abertura. A impressão digital da chave pública vai no pré-registro (§7.1).
 
 ### 3.9 Critérios de decisão (três zonas, sem buraco)
 
@@ -186,15 +193,29 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 - **ε_sup** = ε̂ + 1,645 × EP, o limite superior unilateral de 95% de ε. Usa a mesma V_dec da decisão; por isso nunca é mais estreito do que uma fonte ideal permitiria (piso V_bin).
 - **Portão de validade, conferido antes das zonas.** O script congelado calcula o portão e grava o resultado, com hash, **antes** de calcular o Z_dec do primário:
   - exame de admissão (3.8) aprovado antes do selo, com o hash do analisador conferido;
-  - injeções recuperadas: o intervalo de 99% (bilateral) do ε estimado só nos ciclos injetados, com a V_dec desses ciclos, contém ε_inj e exclui 0. Com κ̂ = 1, um pipeline correto reprova com chance ≤ 1,4% (conta própria);
-  - se o portão falhar, o resultado é **Inválido (artefato)**: nenhuma zona se aplica, o defeito é consertado e a F1 é repetida com dados novos (ramo "artefato" da árvore em 4). O portão não olha o primário, então não serve de saída para um nulo.
+  - injeções recuperadas: o intervalo de 99% (bilateral) do ε estimado só nos ciclos injetados, com a V_dec desses ciclos, contém ε_inj e exclui 0. Com a V_dec, z ≈ 4,9, e um pipeline correto reprova com chance ≤ 1,2% pela aproximação normal (0,5% a 0,7% no Monte Carlo com κ = 1 e 4) (conta própria, saída do script, seção 7) **[corrigido em 11/dez/2026, auditoria do S3]**;
+  - desvios dentro do teto: paradas sem causa automática ≤ 1% do plano (regra das lacunas, 3.6) **[corrigido em 11/dez/2026, auditoria do S3]**;
+  - se o portão falhar, o resultado é **Inválido (artefato)** ou **Inválido (desvio)**: nenhuma zona se aplica, o relatório do portão é publicado no OSF, o defeito é consertado e a F1 é repetida com dados novos, sob novo pré-registro (ramo "artefato" da árvore em 4). O portão não olha o primário, então não serve de saída para um nulo.
 - **Zonas, avaliadas nesta ordem** (a primeira que valer decide; por isso não há buraco nem sobreposição):
 
 | Zona | Condição | Leitura | Ação |
 |---|---|---|---|
-| **Sucesso** | Portão aprovado, e a olhada cruzou (Z_dec ≥ 4,0 no dia 1) ou Z_dec ≥ 2,58 no fim | O canal sem humano desvia na direção do alvo. **Não identifica o agente**: pode ser o "outro lado", o dono ou o experimentador no momento de ler (Schmidt, Bancel). Isso fica escrito antes. | Replicação obrigatória na F2, antes de qualquer anúncio |
-| **Fracasso (nulo informativo)** | Portão aprovado, não é Sucesso, e ε_sup < 1,5 × 10⁻⁵ no fim (com o N planejado de 8,47 × 10⁹ bits, equivale a Z_dec < 1,12 com κ = 1, < 0,31 com κ = 2 e < −0,27 com κ = 4; conta própria) | O modelo "por bit, sem humano" fica **descartado na escala do PEAR**, com folga de ~7×, nesta forma. "Ninguém quis atender" **não** é saída admitida. | Publicar o limite e seguir para a F2 (escala PortREG) |
-| **Inconclusivo** | Portão aprovado, e nem Sucesso nem Fracasso | Não decide | Não estende o F1. A F2, já planejada, é o teste seguinte, com outro pré-registro e dados novos |
+| **Sucesso** | Portão aprovado, e a olhada cruzou (Z_dec ≥ 4,0 no dia 1) ou Z_dec ≥ 2,58 no fim | O canal sem humano desvia na direção do alvo, na saída XOR. **Não identifica o agente**: pode ser o "outro lado", o dono ou o experimentador no momento de ler (Schmidt, Bancel). **Um positivo que venha só de PEDIDO (S1), com PERGUNTA nula, é compatível com um artefato da máquina que dependa de s, e a F1 não distingue esse caso** (3.6). Isso fica escrito antes. | Publicar no OSF, rotulado **"não replicado"**. Nenhum anúncio de efeito (README, divulgação) antes da replicação, que é obrigatória na F2 |
+| **Fracasso (nulo informativo)** | Portão aprovado, não é Sucesso, e ε_sup < 1,5 × 10⁻⁵ no fim (com o N planejado de 8,47 × 10⁹ bits, equivale a Z_dec < 1,12 com κ = 1, < 0,31 com κ = 2 e < −0,27 com κ = 4; conta própria) | O modelo "por bit, sem humano" fica **descartado na escala do PEAR, na saída XOR**, com folga de ~7×, nesta forma. Um efeito uniforme no bit bruto não foi testado (3.6). "Ninguém quis atender" **não** é saída admitida. | Publicar no OSF o limite de ε e seguir para a F2 (escala PortREG) |
+| **Inconclusivo** | Portão aprovado, e nem Sucesso nem Fracasso | Não decide | Publicar no OSF. Não estende o F1. A F2, já planejada, é o teste seguinte, com outro pré-registro e dados novos |
+
+**Todo resultado se publica no OSF**, inclusive o nulo e o Inválido (regra 6 do `CLAUDE.md`) **[decisão do lead, 11/dez/2026, P5]**.
+
+**Chance de cada zona antes da coleta** **[corrigido em 11/dez/2026, auditoria do S3]** (aproximação normal com o EP da V_dec, portão aprovado; conta própria, saída do script, seção 10). Cada célula traz Sucesso / Fracasso / Inconclusivo:
+
+| Modelo | κ = 1 | κ = 2 | κ = 4 |
+|---|---|---|---|
+| Nulo (ε = 0) | 0,5% / 87% / 13% | 0,5% / 62% / 37% | 0,5% / 40% / 60% |
+| PortREG (ε = 1 × 10⁻⁵) | 23% / 23% / 54% | 10% / 16% / 74% | 5% / 12% / 83% |
+| Na fronteira do Fracasso (ε = 1,5 × 10⁻⁵) | 57% / 5% / 38% | 26% / 5% / 69% | 12% / 5% / 83% |
+| PEAR (ε = 1 × 10⁻⁴) | ~100% / 0 / 0 | ~100% / 0 / 0 | ~100% / 0 / 0 |
+
+Leitura para o aceite do critério de fracasso (T-035): com κ = 1, um nulo verdadeiro cai em Fracasso em 87% das vezes; com κ = 4, só em 40%, e os outros 60% ficam Inconclusivos. Um ε real na escala do PortREG cai em Fracasso em 12% a 23% das vezes, e isso está certo: o Fracasso só descarta ε ≥ 1,5 × 10⁻⁵, nunca a escala do PortREG.
 
 ### 3.10 Cronograma da F0 e da F1
 
@@ -202,7 +223,7 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 |---|---|
 | 1-2 | Pipeline com `os.urandom`, cliente drand, log e OpenTimestamps |
 | 2-3 | Exame de admissão (simulações e injeções). Calibração do microfone: autocorrelação, health tests e verificação de que o macOS entrega o LSB sem processamento (AGC, redução de ruído). Se reprovar, passar para a webcam. |
-| 3-4 | Banco de chamadas congelado. Pré-registro revisado pelo `auditor-de-sinal`, selado e publicado. |
+| 3-4 | Banco de chamadas congelado. Cegamento do log ensaiado (T-156, condição para selar, §7.1). Pré-registro revisado pelo `auditor-de-sinal`, selado e publicado. |
 | 5-14 | Coleta. Olhada intermediária no dia 6, abertura única no dia 15. |
 
 ---
@@ -232,7 +253,7 @@ Ver 3.10. **Decisão:**
 ### 4.2 F1. Interfone v0 com microfone (dias 5 a 14)
 
 Seção 3. **Decisão:**
-- sucesso → F2 como replicação;
+- sucesso → publicar no OSF rotulado "não replicado", sem anúncio de efeito, e F2 como replicação;
 - fracasso → publicar o limite de ε e seguir para a F2;
 - inconclusivo → F2.
 
@@ -374,18 +395,39 @@ Toda convergência termina em proposição testável, encaminhada ao `metodologo
 | 1 | **Bug que fabrica significância** (o precedente é o `analise_dados.py`) | Exame de admissão na F0 e injeção cega em produção, dimensionada para ser achada (3.8) |
 | 2 | **Variância mal especificada** (autocorrelação do microfone) | Decisão com a maior de quatro variâncias, V_dec = max(V_bin, V_SIL, V_rand, V_TS), e cenários de estresse no exame de admissão (3.6, 3.8; corrigido em 11/dez/2026, contradição achada no teste S3) |
 | 3 | **Vazamento temporal** (lacre depois do alvo) | R0 no registro, horário determinístico de R\*, rejeição automática, OpenTimestamps |
-| 4 | **Parada opcional e espiar o Z** | N fixo, uma única olhada declarada, painel sem Z, abertura única (`/abrir-lacre`) |
+| 4 | **Parada opcional e espiar o Z** | Calendário fixo, uma única olhada declarada, painel sem Z, abertura única (`/abrir-lacre`), log cifrado com a chave do guardião (7.1) e regra das lacunas com teto de 1% de desvios (3.6) |
 | 5 | **Jardim de bifurcações** (braços, prefixos, tradições) | Um primário. O resto é rotulado como secundário ou exploratório. Exploração nunca é evidência. |
 | 6 | **Artefato físico ou de CPU** | Alvo independente e futuro, polaridade sorteada, testemunha, Wood, segunda máquina. Sem som de saída na fase do microfone. |
 | 7 | **O processamento do macOS sobre o microfone** | Calibração na F0. Plano B: webcam. A F2 troca a fonte de qualquer jeito. |
 | 8 | **Ler um nulo como "ninguém atendeu"** | Três zonas, encerramento pré-registrado, F2 e F3 já planejadas |
-| 9 | **Ler um positivo como prova de espírito** | Escrito antes: um positivo não identifica o agente (Schmidt, Bancel). Replicação obrigatória com fonte trocada. |
+| 9 | **Ler um positivo como prova de espírito** | Escrito antes: um positivo não identifica o agente (Schmidt, Bancel). Positivo da F1 publicado como "não replicado"; nenhum anúncio antes da replicação obrigatória com fonte trocada. |
 | 10 | **Apofenia do LLM** | O LLM nunca pontua sinal. O juiz LLM, quando entra (Oráculo), só ordena opções com iscas e é calibrado em casos sintéticos. |
 | 11 | **Declínio ou regressão à média** | S5 pré-registrada. Tabela "efeito × rigor" por versão (fusão a frio, Langmuir). |
-| 12 | **Expectativa de quem conduz o experimento** | Abertura cega, chaves fora da máquina, `auditor-de-sinal` antes de cada abertura, nulo publicado |
+| 12 | **Expectativa de quem conduz o experimento** | Abertura cega, log cifrado com a chave privada fora da máquina (7.1), `auditor-de-sinal` antes de cada abertura, nulo publicado |
 | 13 | **Efeito concentrado num médium ou numa casa** | Relatar com e sem; modelo com efeito de sessão (F3a) |
-| 14 | **Falhas 24/7** (repouso, USB, drand fora do ar) | Health tests; lacunas excluídas por regra prévia |
+| 14 | **Falhas 24/7** (repouso, USB, drand fora do ar) | Health tests; lacunas só com causa automática registrada; paradas sem causa são desvios, com teto (3.6) |
 | 15 | **Ética** | Consentimento das casas, LGPD, nenhuma abordagem a pessoas vulneráveis ou em fim de vida, Umbanda só com praticantes |
+
+### 7.1 Cegamento da coleta (T-156) **[corrigido em 11/dez/2026, auditoria do S3]**
+
+**O problema.** Com a condição, a direção ou o texto da chamada em claro no log, quem acessa a máquina ou o repositório calcula S a qualquer momento: em PEDIDO, a direção está no texto; em PERGUNTA, basta juntar a polaridade do texto ao drand público. Espiar e depois parar vira parada opcional (3.6, regra das lacunas). A T-156 é **condição para selar** o pré-registro da F1.
+
+**O mecanismo** (especificação do `metodologo-reg`; implementação do `engenheiro-pipeline`, T-156):
+
+1. **Par de chaves do cegamento.** Antes do selo, o guardião gera, num aparelho fora da máquina de coleta, um par de chaves de cifragem de chave pública, novo para cada fase. Só a chave pública vai para a máquina, e a impressão digital dela (SHA-256) entra no pré-registro. A chave privada fica com o guardião, fora de qualquer máquina ligada à coleta, até a abertura. **Guardião = dono, decisão T-042.** Não existe semente secreta na máquina.
+2. **Sorteio no ciclo.** No início de cada ciclo, antes de ler a fonte, o daemon sorteia com o gerador criptográfico do sistema (`os.urandom`): a condição (30/30/25/15), a direção (PEDIDO e SILÊNCIO) ou a polaridade (PERGUNTA), o texto do banco e, só em PEDIDO, a marca de injeção (~4%).
+3. **Registro cifrado, de tamanho fixo.** O daemon monta o registro do ciclo (nº do ciclo, condição, direção ou polaridade, id do texto, marca de injeção, nonce), cifra com a chave pública (cifragem híbrida autenticada, com preenchimento até um tamanho fixo, para que o tamanho não revele o braço) e grava no log encadeado o texto cifrado e o compromisso SHA-256(registro ‖ nonce). Os dois entram no selo do ciclo, antes de qualquer bit e antes do horário de R\*.
+4. **Texto em claro só durante a geração.** O texto da chamada existe em claro só na memória do processo do daemon enquanto os bits do ciclo são gerados. Depois do selo, essa memória é sobrescrita; nada em claro vai para o disco nem para o painel.
+5. **A injeção acontece na coleta, dentro do daemon.** Só em ciclos PEDIDO, o único braço em que s é conhecido na geração (em PERGUNTA, s depende de R\*). Num ciclo marcado, o injetor inverte exatamente ε_inj·n bits (200 × √κ̂), escolhidos ao acaso entre as posições em que a saída XOR discorda de s. A inversão é feita no bit bruto correspondente, antes do XOR, do hash e do selo, para que bruto e XOR continuem consistentes. O desvio injetado (200 × √κ̂ uns) fica abaixo de meio desvio padrão de d, então nenhum bloco gravado denuncia um ciclo injetado; a marca existe só no registro cifrado. A injeção testa a cadeia inteira (leitura, XOR, selo, análise) no caminho de PEDIDO. O caminho do alvo de PERGUNTA (R\* e polaridade) é coberto pelo exame de admissão (3.8, T-157), não pela injeção.
+6. **O que fica em claro.** Os blocos bruto e XOR, os hashes, os selos, as rodadas drand e a saúde da fonte. Sem s, os blocos não dão S, porque o alvo é independente da fonte. O `/status-cego` funciona só com isso.
+7. **Olhada (T-150).** No fim do dia 6, o guardião roda, fora da máquina de coleta, um único comando que decifra só os registros dos ciclos até o corte, tira os injetados, roda o script congelado e devolve só "cruzou" ou "não cruzou". Os registros decifrados não são gravados, e os posteriores ao corte continuam cifrados. Isso substitui a derivação de chaves por dia sugerida na T-150.
+8. **Abertura.** Na abertura (`/abrir-lacre`), o guardião publica a chave privada. Qualquer pessoa decifra os registros e confere cada um contra o compromisso gravado antes de R\*.
+9. **Teste de aceite (T-156).** Com acesso só à máquina, ao repositório e às rodadas públicas do drand, um script não recupera a condição, a direção, a polaridade nem a marca de injeção de nenhum ciclo, e o `/status-cego` segue funcionando.
+
+**O que o cegamento não cobre** (declarado antes):
+- um processo que instrumente o daemon durante a geração. É ataque ativo à máquina; contra ele vale o hash do código do daemon, selado e conferido na abertura;
+- o próprio guardião decifrar antes da hora. Com guardião = dono, isso depende de procedimento. Espiar passa a exigir um ato deliberado com a chave offline, e não uma olhada no log. Mesmo assim, parar depois de espiar não fixa o resultado: a regra das lacunas limita o ganho a α ≈ 0,0061 no pior caso (3.6; conta própria, saída do script, seção 9);
+- provocar de propósito uma causa automática (tirar a tomada). É sabotagem, fora do escopo; toda lacuna fica no log e no relatório.
 
 ---
 
@@ -443,9 +485,9 @@ Toda convergência termina em proposição testável, encaminhada ao `metodologo
 | Skill | Execução | Faz | Funde |
 |---|---|---|---|
 | `exame-de-admissao` | fork · sonnet · agente `analista-reg` | 5.000 experimentos nulos (e os cenários de estresse da variância), injeção de poder e cobertura do ε_sup, com os critérios de 3.8 (corrigido em 11/dez/2026, contradição achada no teste S3). Roda a cada mudança no analisador. | `validar-analisador` (skills), `validar-analise-reg` (CC), `/ensaio-nulo` (interfone) |
-| `selar` | fork · haiku · `effort: low` | Nonce, SHA-256, OpenTimestamps e log. Sela pré-registro, script de análise, banco de chamadas, hash da semente e hash da chave de injeção. | `selar-documento`, `proof-of-intent`, `/pre-registrar`, `/registrar-fase` |
+| `selar` | fork · haiku · `effort: low` | Nonce, SHA-256, OpenTimestamps e log. Sela pré-registro, script de análise, banco de chamadas e a impressão digital da chave pública do cegamento (§7.1). | `selar-documento`, `proof-of-intent`, `/pre-registrar`, `/registrar-fase` |
 | `status-cego` | fork · haiku · `effort: low` | Saúde do sistema: ciclos, selos, assinaturas, health tests, lacunas. **Nunca mostra o Z.** | `painel-saude`, `auditar-fonte`, `/status-porteiro` |
-| `abrir-lacre` | `disable-model-invocation: true` (só o dono dispara) · fork · sonnet | Confere hashes, revela a semente e a chave de injeção, roda o script congelado uma vez e entrega ao `auditor-de-sinal` | `/abrir-lacre`, `abrir-dados`, `/desblindar`, `placar-selado`, `analisar-lote` |
+| `abrir-lacre` | `disable-model-invocation: true` (só o dono dispara) · fork · sonnet | Confere hashes, recebe do guardião a chave privada do cegamento (§7.1), decifra os registros e confere os compromissos, roda o script congelado uma vez e entrega ao `auditor-de-sinal` | `/abrir-lacre`, `abrir-dados`, `/desblindar`, `placar-selado`, `analisar-lote` |
 | `controle-de-qualidade` | fork · opus · agente `auditor-de-sinal` | Parecer antes de selar ou publicar | `revisao-cetica` (CC) |
 | `atualizar-memoria` | inline | Sincroniza o `memory/` do projeto e o auto-memory | `fechar-sessao` (CC) |
 
@@ -478,7 +520,7 @@ Toda convergência termina em proposição testável, encaminhada ao `metodologo
 | 5 | Mac ligado 24/7 por ~4 semanas, ou um Raspberry Pi | Mac primeiro |
 | 6 | Conta no OSF; pré-registro público já ou com embargo; nome do dono público | Público, com hash e OpenTimestamps |
 | 7 | Chave da API da Anthropic em `.env` (regra do projeto) e teto de gasto | Teto de US$ 10/mês até a F3 (o Moinho pede ~US$ 25/mês) |
-| 8 | Quem guarda as chaves (semente e injeção) fora da máquina | Um terceiro de confiança, ou um cofre offline do próprio dono |
+| 8 | Quem guarda a chave privada do cegamento (condição, direção e injeção; §7.1) fora da máquina | Guardião = dono, decisão T-042, com a chave num meio offline |
 | 9 | Tradições no banco de chamadas: evocação nominal de mortos sim ou não; Umbanda só com praticantes | Convite aberto sem nomes. Umbanda só com autorização. |
 | 10 | Interlocução com casa espírita, médium e NUPES para a F3 | Começar a conversa só depois da F1 publicada |
 | 11 | O dono como operador na F3 (30-45 min/dia) | Decidir antes da F3 |

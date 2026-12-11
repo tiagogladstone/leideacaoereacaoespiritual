@@ -5,6 +5,11 @@ Corrigido em 11/dez/2026 (contradição achada no teste S3): a decisão deixa de
 "p oficial = o maior entre o p normal e o p dos time slides" e passa a usar
 Z_dec = S / sqrt(V_dec), com V_dec = max(V_bin, V_SIL, V_rand, V_TS).
 
+Rodada 1 da auditoria do S3 (11/dez/2026): a §7 passa a aplicar à injeção o fator
+sqrt(1 + 4 eps^2 n / kappa) que a §5 já aplicava e confere o portão por Monte Carlo
+com a V_dec completa; entram a §9 (parada opcional depois de espiar o Z, e o teto de
+paradas sem causa automática) e a §10 (chance de cada zona por modelo e por kappa).
+
 Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
@@ -37,6 +42,7 @@ PARAM = {
     "eps_pear": 1e-4,                   # PM cabeçalho (referência PEAR)
     "eps_portreg": 1e-5,                # PM cabeçalho (referência PortREG)
     "n_exp_nulos_exame": 5000,          # T-157 / SKILL.md de /exame-de-admissao
+    "teto_paradas_sem_causa": 0.01,     # PM §3.6 (regra das lacunas), conta própria §9
 }
 
 n = PARAM["n_bits_por_ciclo"]
@@ -185,6 +191,95 @@ def poder_olhada_com_ts(args):
     return eps, R, cruz, sum(razao) / len(razao)
 
 
+def portao_mc(args):
+    """Portão de validade nos ciclos injetados, com V_dec = max(V_bin, V_SIL, V_rand, V_TS).
+    Unidades de sqrt(n/4); ruído com variância kappa; injeção escalada por sqrt(kappa)."""
+    kappa, R, semente = args
+    r = random.Random(semente)
+    sd = math.sqrt(kappa)
+    mu = PARAM["eps_injecao"] * math.sqrt(kappa) * n / math.sqrt(n / 4)
+    z99 = inv_sf(0.005)
+    soma_z, reprova = 0.0, 0
+    for _ in range(R):
+        s = [1 if r.random() < 0.5 else -1 for _ in range(M_inj)]
+        d = [mu * si + r.gauss(0, sd) for si in s]
+        dsil = [r.gauss(0, sd) for _ in range(SIL_fim)]
+        S = sum(a * b for a, b in zip(s, d))
+        V = max(float(M_inj), M_inj * sum(x * x for x in dsil) / SIL_fim,
+                sum(x * x for x in d), v_ts(d, s))
+        est, ep = S / M_inj, math.sqrt(V) / M_inj          # eps em unidades de sqrt(n/4)/n
+        soma_z += S / math.sqrt(V)
+        if not (est - z99 * ep > 0 and abs(est - mu) <= z99 * ep):
+            reprova += 1
+    return kappa, R, soma_z, reprova
+
+
+def parada_opcional(args):
+    """Nulo. Quem espia o Z para a coleta quando Z >= 2,58.
+    modo 'diaria': espia no fim de cada dia (10 olhadas), sem regra.
+    modo 'teto': com a regra das lacunas, só pode parar sem invalidar se faltar
+    no máximo uma fração b do plano; espia a cada ciclo dessa janela final."""
+    modo, b, R, semente = args
+    r = random.Random(semente)
+    c1, c2 = PARAM["c_olhada"], PARAM["c_final"]
+    t1 = M_olh / M_fim
+    hit = 0
+    for _ in range(R):
+        w1 = r.gauss(0, math.sqrt(t1))
+        if w1 / math.sqrt(t1) >= c1:          # olhada oficial (Haybittle-Peto)
+            hit += 1
+            continue
+        if modo == "diaria":
+            w, t, ok = w1, t1, False
+            for dia in range(2, PARAM["dias_coleta"] + 1):
+                tn = dia / PARAM["dias_coleta"]
+                w += r.gauss(0, math.sqrt(tn - t))
+                t = tn
+                if w / math.sqrt(t) >= c2:
+                    ok = True
+                    break
+            # também a "espiada" no fim do dia 1 com 2,58
+            if ok or w1 / math.sqrt(t1) >= c2:
+                hit += 1
+        else:
+            passos = max(1, round(b * M_fim))
+            t0 = 1 - passos / M_fim
+            w = w1 + r.gauss(0, math.sqrt(t0 - t1))
+            ok = w / math.sqrt(t0) >= c2
+            dt = 1 / M_fim
+            k = 0
+            while not ok and k < passos:
+                w += r.gauss(0, math.sqrt(dt))
+                k += 1
+                ok = w / math.sqrt(t0 + k * dt) >= c2
+            if ok:
+                hit += 1
+    return modo, b, R, hit
+
+
+def zonas_mc(args):
+    """Chance de Sucesso, Fracasso e Inconclusivo, com EP de V_dec ~ (kappa + 4 eps^2 n)."""
+    eps, kappa, R, semente = args
+    r = random.Random(semente)
+    c1, c2, ef = PARAM["c_olhada"], PARAM["c_final"], PARAM["eps_fracasso"]
+    N1, N = M_olh * n, M_fim * n
+    t = M_olh / M_fim
+    sd1, sd = math.sqrt(kappa) / (2 * math.sqrt(N1)), math.sqrt(kappa) / (2 * math.sqrt(N))
+    infl = math.sqrt(max(1.0, kappa + 4 * eps * eps * n))
+    ep1, ep = infl / (2 * math.sqrt(N1)), infl / (2 * math.sqrt(N))
+    z95 = inv_sf(0.05)
+    suc = fra = 0
+    for _ in range(R):
+        g1, g2 = r.gauss(0, 1), r.gauss(0, 1)
+        e1 = eps + sd1 * g1
+        ef_ = eps + sd * (math.sqrt(t) * g1 + math.sqrt(1 - t) * g2)
+        if e1 / ep1 >= c1 or ef_ / ep >= c2:
+            suc += 1
+        elif ef_ + z95 * ep < ef:
+            fra += 1
+    return eps, kappa, R, suc, fra
+
+
 def main():
     c1, c2, alfa = PARAM["c_olhada"], PARAM["c_final"], PARAM["alfa"]
 
@@ -309,6 +404,24 @@ def main():
     for kappa in (2, 4):
         print(f"  kappa {kappa}: z esperado = {z_inj / math.sqrt(kappa):.2f}; "
               f"P(exclui 0) = {cdf(z_inj / math.sqrt(kappa) - z99):.4f}")
+    print("Com a V_dec (a V_rand e a V_TS dos injetados incluem o próprio efeito):")
+    fat = math.sqrt(1 + 4 * PARAM["eps_injecao"] ** 2 * n)
+    print(f"  fator sqrt(1 + 4 eps_inj^2 n / kappa) = {fat:.4f} (igual para todo kappa, "
+          f"porque eps_inj = 2e-4 x sqrt(kappa))")
+    print(f"  z esperado com V_dec = {z_inj / fat:.2f}")
+    p_exc = cdf((z_inj / fat - z99) * fat)
+    p_fora = 2 * sf(z99 * fat)
+    print(f"  aprox. normal: P(IC não exclui 0) = {1 - p_exc:.4f}; P(IC não contém eps_inj) = {p_fora:.4f}; "
+          f"P(reprova) <= {1 - p_exc + p_fora:.4f}")
+    with Pool() as pool:
+        rg = pool.map(portao_mc, [(k, 1250, SEMENTE + 200 + 10 * k + j) for k in (1, 4) for j in range(4)])
+    for kappa in (1, 4):
+        R = sum(x[1] for x in rg if x[0] == kappa)
+        zs = sum(x[2] for x in rg if x[0] == kappa)
+        rep = sum(x[3] for x in rg if x[0] == kappa)
+        print(f"  Monte Carlo do portão com V_dec completa (kappa {kappa}, eps_inj escalado, {R} portões, "
+              f"semente {SEMENTE}+200..): z médio = {zs / R:.2f}; reprova um pipeline correto = {rep / R:.4f} "
+              f"(EP {math.sqrt(max(rep, 1) / R * (1 - rep / R) / R):.4f})")
     inj_olh = round(M_olh_plan * PARAM["fracao_injetada"])
     vies = PARAM["eps_injecao"] * inj_olh * n / math.sqrt(M_olh_plan * n / 4)
     print(f"Se a olhada incluísse os {inj_olh} ciclos injetados do dia 1: viés em Z = +{vies:.3f}")
@@ -341,6 +454,40 @@ def main():
         k += 1
     print(f"  aceitar <= {k}: P(reprovar | cobertura correta) = {1 - binom_cdf(k, 100, 0.05):.4f}; "
           f"P(reprovar | 20% caem em Fracasso) = {1 - binom_cdf(k, 100, 0.20):.3f}")
+
+
+    titulo("9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)")
+    b0 = PARAM["teto_paradas_sem_causa"]
+    tarefas = [("diaria", 0.0, 50000 if RAPIDO else 200000, SEMENTE + 300)]
+    for j, b in enumerate(sorted({0.005, b0, 0.02, 0.05})):
+        tarefas += [("teto", b, (5000 if RAPIDO else 25000), SEMENTE + 310 + 10 * j + q) for q in range(4)]
+    with Pool() as pool:
+        rp = pool.map(parada_opcional, tarefas)
+    agg = {}
+    for modo, b, R, hit in rp:
+        a = agg.setdefault((modo, b), [0, 0])
+        a[0] += R
+        a[1] += hit
+    for (modo, b), (R, hit) in agg.items():
+        p = hit / R
+        rot = ("sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58"
+               if modo == "diaria" else
+               f"com a regra: parar sem invalidar só se faltar <= {b:.1%} do plano ({round(b * M_fim)} ciclos), "
+               f"espiando a cada ciclo")
+        print(f"  {rot}: alfa = {p:.5f} (EP {math.sqrt(p * (1 - p) / R):.5f}, {R} exp.)")
+    print(f"  referência sem parada opcional: {sf(c1) + sf(c2):.5f} (limite da união)")
+
+    titulo("10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)")
+    tarefas = []
+    for i, eps in enumerate((0.0, PARAM["eps_portreg"], PARAM["eps_fracasso"], PARAM["eps_pear"])):
+        for kappa in (1, 2, 4):
+            tarefas.append((eps, kappa, 50000 if RAPIDO else 200000, SEMENTE + 400 + 10 * i + kappa))
+    with Pool() as pool:
+        rz = pool.map(zonas_mc, tarefas)
+    for eps, kappa, R, suc, fra in rz:
+        print(f"  eps = {eps:.1e}, kappa {kappa}: P(Sucesso) = {suc / R:.3f}, P(Fracasso) = {fra / R:.3f}, "
+              f"P(Inconclusivo) = {(R - suc - fra) / R:.3f}  ({R} sorteios)")
+    print("  (o portão de validade e a regra das lacunas ficam fora desta conta: ela supõe o portão aprovado)")
 
 
 if __name__ == "__main__":
