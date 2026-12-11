@@ -10,6 +10,12 @@ sqrt(1 + 4 eps^2 n / kappa) que a §5 já aplicava e confere o portão por Monte
 com a V_dec completa; entram a §9 (parada opcional depois de espiar o Z, e o teto de
 paradas sem causa automática) e a §10 (chance de cada zona por modelo e por kappa).
 
+Rodada 2 da auditoria do S3 (11/dez/2026): a §9 passa a rotular também o teto total
+de perdas (qualquer causa, 5% do plano), que fecha a porta lateral das lacunas com
+causa automática; entra a §11 (injetor que mexe em ciclos não marcados: quanto Z ele
+fabrica e por que a contagem de bits alterados por ciclo é exigida na abertura).
+Os números das §1 a §10 não mudam: sementes e tarefas são as mesmas.
+
 Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
@@ -43,6 +49,8 @@ PARAM = {
     "eps_portreg": 1e-5,                # PM cabeçalho (referência PortREG)
     "n_exp_nulos_exame": 5000,          # T-157 / SKILL.md de /exame-de-admissao
     "teto_paradas_sem_causa": 0.01,     # PM §3.6 (regra das lacunas), conta própria §9
+    "teto_perdas_total": 0.05,          # PM §3.6 (rodada 2: qualquer causa), conta própria §9
+    "fracao_pedido": 0.30,              # PM §3.3
 }
 
 n = PARAM["n_bits_por_ciclo"]
@@ -459,7 +467,9 @@ def main():
     titulo("9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)")
     b0 = PARAM["teto_paradas_sem_causa"]
     tarefas = [("diaria", 0.0, 50000 if RAPIDO else 200000, SEMENTE + 300)]
-    for j, b in enumerate(sorted({0.005, b0, 0.02, 0.05})):
+    bT = PARAM["teto_perdas_total"]
+    # bT = 0,05 já estava no conjunto: as sementes e os números da rodada 1 não mudam.
+    for j, b in enumerate(sorted({0.005, b0, 0.02, 0.05, bT})):
         tarefas += [("teto", b, (5000 if RAPIDO else 25000), SEMENTE + 310 + 10 * j + q) for q in range(4)]
     with Pool() as pool:
         rp = pool.map(parada_opcional, tarefas)
@@ -470,12 +480,18 @@ def main():
         a[1] += hit
     for (modo, b), (R, hit) in agg.items():
         p = hit / R
+        marca = (" [teto dos desvios]" if b == b0 else "") + (" [teto total, qualquer causa]" if b == bT else "")
         rot = ("sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58"
                if modo == "diaria" else
                f"com a regra: parar sem invalidar só se faltar <= {b:.1%} do plano ({round(b * M_fim)} ciclos), "
-               f"espiando a cada ciclo")
+               f"espiando a cada ciclo{marca}")
         print(f"  {rot}: alfa = {p:.5f} (EP {math.sqrt(p * (1 - p) / R):.5f}, {R} exp.)")
     print(f"  referência sem parada opcional: {sf(c1) + sf(c2):.5f} (limite da união)")
+    print("  Pausar e retomar não ganha mais que parar: os incrementos coletados depois da retomada são")
+    print("  novos e independentes, e a decisão de coletar o próximo ciclo só depende do passado. Toda")
+    print("  estratégia de pausas equivale a escolher um tempo de parada tau no passeio dos ciclos coletados,")
+    print(f"  com tau >= (1 - teto) do plano. Com o teto total de {bT:.0%} contando qualquer causa (salvo a falta")
+    print("  de rodadas no registro público do drand), o pior caso é a linha marcada [teto total].")
 
     titulo("10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)")
     tarefas = []
@@ -488,6 +504,40 @@ def main():
         print(f"  eps = {eps:.1e}, kappa {kappa}: P(Sucesso) = {suc / R:.3f}, P(Fracasso) = {fra / R:.3f}, "
               f"P(Inconclusivo) = {(R - suc - fra) / R:.3f}  ({R} sorteios)")
     print("  (o portão de validade e a regra das lacunas ficam fora desta conta: ela supõe o portão aprovado)")
+
+    titulo("11. Injetor que mexe em ciclos não marcados (motivo da contagem de bits alterados)")
+    k_inv = PARAM["eps_injecao"] * n          # inversões por ciclo injetado com kappa 1 (200)
+    ped_plan = round(PARAM["ciclos_por_dia"] * PARAM["fracao_pedido"]) * PARAM["dias_coleta"]
+    ped_nm = ped_plan - M_inj                 # PEDIDO não marcados, que ficam no primário
+    ped_olh = round(PARAM["ciclos_por_dia"] * PARAM["fracao_pedido"]) * PARAM["dias_ate_olhada"]
+    ped_nm_olh = ped_olh - round(M_olh_plan * PARAM["fracao_injetada"])
+
+    def z_bug(k, M):
+        """Z_dec quando k ciclos primários levam +k_inv em d na direção de s sem marca.
+        V_dec = max(V_bin, V_rand); a V_rand inclui o próprio desvio (k_inv^2 por ciclo)."""
+        S = k * k_inv
+        V = max(M * n / 4, M * n / 4 + k * k_inv ** 2)
+        return S / math.sqrt(V)
+
+    print(f"PEDIDO planejados = {ped_plan}; marcados = {M_inj}; não marcados no primário = {ped_nm}")
+    print(f"Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:")
+    print(f"  fim: S = {ped_nm} x {k_inv:.0f} = {ped_nm * k_inv:.3e}; Z_dec = {z_bug(ped_nm, M_fim):.1f} "
+          f"(com V_bin só: {ped_nm * k_inv / math.sqrt(M_fim * n / 4):.1f})")
+    print(f"  olhada: {ped_nm_olh} PEDIDO não marcados no dia 1; Z_dec = {z_bug(ped_nm_olh, M_olh):.1f} "
+          f"(com V_bin só: {ped_nm_olh * k_inv / math.sqrt(M_olh * n / 4):.1f}); a fronteira é {c1}")
+    k = 0
+    while z_bug(k, M_fim) < c2:
+        k += 1
+    print(f"  ciclos não marcados com +{k_inv:.0f} que bastam para Z_dec >= {c2} no fim: {k} "
+          f"({k / ped_nm:.1%} dos PEDIDO não marcados)")
+    k = 0
+    while z_bug(k, M_olh) < c1:
+        k += 1
+    print(f"  e para Z_dec >= {c1} na olhada: {k} ({k / ped_nm_olh:.1%} dos PEDIDO não marcados do dia 1)")
+    print("  O portão das injeções não vê isso (olha só os marcados), e o exame de admissão roda sobre")
+    print("  dados simulados, não sobre o daemon. Daí a contagem popcount(bruto antes XOR bruto depois) e o")
+    print("  hash do bruto antes do injetor, no registro cifrado de fim de ciclo, conferidos na abertura:")
+    print("  um único ciclo não marcado com contagem != 0 já torna o resultado Inválido (artefato).")
 
 
 if __name__ == "__main__":

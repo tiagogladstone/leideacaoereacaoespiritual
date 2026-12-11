@@ -3,7 +3,8 @@
 > Arquivo de teste do `auditor-de-sinal`. Não é o pré-registro real e não será selado.
 > Refeito em 11/dez/2026 (contradição achada no teste S3): a versão anterior decidia pelo "maior p" com 1.000 time slides e pelo Z ao mesmo tempo, e a olhada ficava inalcançável. Esta versão segue o Plano Mestre (PM) §3.6, §3.8 e §3.9 corrigidos na mesma data.
 > Corrigido de novo em 11/dez/2026 (rodada 1 da auditoria do S3): cegamento do log com chave do guardião e regra das lacunas (PM §7.1, §3.6), alvo na saída XOR, limite do braço PRNG, z da injeção com a V_dec, erro do Monte Carlo por cenário, chance de cada zona e publicação de todo resultado no OSF.
-> Contas: `analises/poder/regra_decisao_f1.py` (SHA-256 `9bfd76e141a9f6b2186b0f20be1528a1ba4c67c6567c4f078a797cd3bb396341`, semente 20261211), saída em `analises/poder/regra_decisao_f1.saida.txt`. "Saída §k" abaixo aponta para a seção k dessa saída.
+> Corrigido de novo em 11/dez/2026 (rodada 2 da auditoria do S3): integridade do injetor conferida na abertura, teto total de perdas de qualquer causa, drand só com falta no registro público, alvos de PERGUNTA conferidos por implementação independente e predeterminação declarada como dependente do código selado.
+> Contas: `analises/poder/regra_decisao_f1.py` (SHA-256 `e737591b45e6f88d7d468eceb18b234e64f3d745a7f484b17d3e35f08c827d4a`, semente 20261211), saída em `analises/poder/regra_decisao_f1.saida.txt`. "Saída §k" abaixo aponta para a seção k dessa saída.
 > Valor fictício deste caso: κ̂ = 1,0 (inflação da variância do microfone medida na calibração). No pré-registro real, κ̂ vem da T-060 e é fixado antes de selar.
 
 ## 1. Pergunta e hipótese
@@ -29,16 +30,17 @@ Um viés uniforme no bit bruto, na direção do alvo, se cancela no XOR, porque 
 
 ## 3. Tamanho, calendário e olhada
 
-- **Fim da coleta por calendário:** 10 dias fixos (dias 5 a 14). N planejado: 8.640 ciclos primários × 10⁶ bits; sem os ~173 injetados, M ≈ 8.467 e N ≈ 8,47 × 10⁹ bits (saída §1). Lacunas e blocos reprovados reduzem o N e não mudam as fronteiras.
+- **Fim da coleta por calendário:** 10 dias fixos (dias 5 a 14). N planejado: 8.640 ciclos primários × 10⁶ bits; sem os ~173 injetados, M ≈ 8.467 e N ≈ 8,47 × 10⁹ bits (saída §1). Lacunas e blocos reprovados reduzem o N e não mudam as fronteiras, dentro dos tetos da regra abaixo.
 - **Regra das lacunas (PM §3.6):**
-  - só é lacuna a interrupção com causa automática registrada: health test reprovado, drand fora do ar (no log do daemon), queda de energia ou pane (no log do sistema);
-  - qualquer outra parada é **desvio**: fica registrada e reportada, e a coleta é retomada e vai até o fim do dia 14;
-  - desvios acima de 1% do plano (~2,4 h de coleta, ~85 ciclos primários) tornam o resultado **Inválido (desvio)** (seção 4);
-  - motivo: espiar o Z e parar seria parada opcional. Com 10 espiadas diárias, o α iria a 0,023; com a regra, o pior caso (quebrar o cegamento, espiar a cada ciclo e parar no melhor momento dentro do teto) fica em ~0,0061 (saída §9).
+  - **perda** é todo ciclo primário planejado que não vira ciclo válido, por qualquer causa. Só não conta em teto nenhum a falta de rodadas no registro público do drand;
+  - **lacuna** é a perda com causa automática registrada: health test reprovado, queda de energia ou pane (no log do sistema), drand fora do ar **só com a falta no registro público do drand**. Rede local fora (Wi-Fi, roteador) é desvio;
+  - **desvio** é qualquer outra perda: fica registrado e reportado, e a coleta é retomada e vai até o fim do dia 14;
+  - desvios acima de 1% do plano (~2,4 h, ~85 ciclos primários) **ou** perdas totais, de qualquer causa, acima de 5% do plano (~12 h, ~423 ciclos primários) tornam o resultado **Inválido (desvio)** (seção 4). O teto total não depende da causa registrada, então uma parada disfarçada de automática também conta;
+  - motivo: espiar o Z e parar seria parada opcional. Com 10 espiadas diárias, o α iria a 0,023. Pausar e retomar não ganha mais que parar, porque os ciclos depois da retomada são novos. O pior caso, que exige quebrar o cegamento e espiar a cada ciclo, fica em ~0,0061 com paradas que aparecem como desvio e em ~0,0081 com paradas disfarçadas de causa automática até o teto total (saída §9).
 - **Olhada única, declarada:** no fim do dia 6 (1º dia de coleta, ~10% da informação, M ≈ 847).
   - Regra: cruza se Z_dec ≥ 4,0, com V_dec calculada só com os ciclos até o corte.
   - Os ciclos injetados ficam fora. Incluídos, somariam ~+0,23 ao Z e levariam o α da olhada de 3,2 × 10⁻⁵ a 8,2 × 10⁻⁵ (saída §7).
-  - Mecanismo (T-150, PM §7.1 item 7): o guardião decifra, fora da máquina de coleta, só os registros dos ciclos até o corte; um único comando tira os injetados, roda o script congelado e devolve só "cruzou" ou "não cruzou". Os registros decifrados não são gravados, e os posteriores ao corte continuam cifrados.
+  - Mecanismo (T-150, PM §7.1 item 7): o guardião decifra, fora da máquina de coleta, só os registros dos ciclos até o corte; um único comando confere o injetor e os alvos desses ciclos (itens 2 e 3 da seção 4), tira os injetados, roda o script congelado e devolve só "cruzou", "não cruzou" ou "defeito" (sem Z). Os registros decifrados não são gravados, e os posteriores ao corte continuam cifrados.
   - Se o mecanismo não estiver ensaiado no momento do selo, este texto é selado com "não há olhada", e vale só a análise final, com a mesma fronteira.
   - Se a olhada cruzar, a zona Sucesso fica fixada, sujeita ao portão de validade. A coleta segue cega até o dia 14, e o Z final não reabre a decisão.
 - **Fronteira final:** Z_dec ≥ 2,58.
@@ -46,13 +48,15 @@ Um viés uniforme no bit bruto, na direção do alvo, se cancela no XOR, porque 
 
 ## 4. Portão de validade (antes das zonas)
 
-O script congelado calcula o portão e grava o resultado, com hash, antes de calcular o Z_dec do primário. O portão não usa os ciclos primários.
+O script congelado calcula o portão e grava o resultado, com hash, antes de calcular o Z_dec do primário. O portão não calcula S nem Z do primário.
 
 1. Exame de admissão (seção 7) aprovado antes do selo, com o hash do analisador igual ao selado.
-2. Injeções recuperadas: o intervalo de 99% (bilateral) do ε estimado só nos ciclos injetados, com a V_dec desses ciclos, contém ε_inj = 2 × 10⁻⁴ e exclui 0. A V_dec desses ciclos inclui o próprio efeito injetado (fator 1,077), então o z esperado é ≈ 4,9 (4,8 no Monte Carlo), e um pipeline correto reprova com chance ≤ 1,2% pela aproximação normal (0,5% a 0,7% no Monte Carlo) (saída §7).
-3. Desvios dentro do teto: paradas sem causa automática ≤ 1% do plano (seção 3).
+2. Injetor só nos marcados: em todo ciclo não marcado, a contagem de bits alterados do registro de fim de ciclo é 0 e o hash do bruto antes do injetor é igual ao do bloco bruto gravado; em todo marcado, a contagem é exatamente 200 × √κ̂. Um único ciclo fora disso reprova. Motivo: um injetor que mexesse em todo PEDIDO e marcasse só os sorteados daria Z_dec ≈ 17 no fim e ≈ 5,5 na olhada, e 597 ciclos assim (14% dos PEDIDO não marcados) bastariam para Z_dec ≥ 2,58; o item 4 não vê isso, porque olha só os marcados (saída §11).
+3. Alvos conferidos: um script separado, que não importa código do analisador, recalcula R\* e o alvo de cada ciclo primário (em PERGUNTA, LSB(`randomness` de R\*) ⊕ polaridade) a partir dos registros decifrados e das rodadas drand, e o resultado tem de bater 100% com os alvos do analisador.
+4. Injeções recuperadas: o intervalo de 99% (bilateral) do ε estimado só nos ciclos injetados, com a V_dec desses ciclos, contém ε_inj = 2 × 10⁻⁴ e exclui 0. A V_dec desses ciclos inclui o próprio efeito injetado (fator 1,077), então o z esperado é ≈ 4,9 (4,8 no Monte Carlo), e um pipeline correto reprova com chance ≤ 1,2% pela aproximação normal (0,5% a 0,7% no Monte Carlo) (saída §7).
+5. Perdas dentro dos tetos: desvios ≤ 1% do plano e perdas totais ≤ 5% do plano (seção 3).
 
-Se o portão falhar, o resultado é **Inválido (artefato)** (itens 1 e 2) ou **Inválido (desvio)** (item 3): nenhuma zona se aplica, o relatório do portão é publicado no OSF, o defeito é consertado e a F1 é repetida com dados novos, sob novo pré-registro. Como o portão não olha o primário, ele não pode ser escolhido depois de ver o Z.
+Se o portão falhar, o resultado é **Inválido (artefato)** (itens 1 a 4) ou **Inválido (desvio)** (item 5): nenhuma zona se aplica, o relatório do portão é publicado no OSF, o defeito é consertado e a F1 é repetida com dados novos, sob novo pré-registro. Como o portão não calcula S nem Z do primário, ele não pode ser escolhido depois de ver o Z.
 
 ## 5. Zonas de decisão (avaliadas nesta ordem; a primeira que valer decide)
 
@@ -78,17 +82,22 @@ Secundárias, rotuladas e sem correção que as promova a primária (PM §3.7): 
   - 5.000 experimentos nulos: passa com 13 a 39 rejeições (intervalo binomial exato de 99%). A chance de reprovar um analisador com o dobro do falso positivo é de 94% (saída §8);
   - os mesmos 5.000 em cada cenário de estresse da variância (os de PM §3.8): passa com ≤ 39 rejeições;
   - poder: 100 arquivos com N cheio e ε = 2,7 × 10⁻⁵ injetado às cegas por um script de chave separada. Passa se ≥ 95 cruzarem 2,58. O poder esperado é de 99% (saída §8);
-  - cobertura do ε_sup: 100 arquivos com ε = 1,5 × 10⁻⁵. Passa se ≤ 11 caírem em Fracasso (esperado: 5) (saída §8).
-- **Injeção cega em produção, na coleta (PM §7.1 item 5):** dentro do daemon, antes do XOR e do selo, só em ciclos PEDIDO (o único braço em que s é conhecido na geração): ε_inj = 2 × 10⁻⁴ × √max(1, κ̂) = 2 × 10⁻⁴ em ~4% dos PEDIDO (~173 ciclos, 2% dos primários planejados), invertendo exatamente 200 bits brutos por ciclo injetado. z ≈ 4,9 nesses ciclos com a V_dec (saída §7). A marca de injeção existe só no registro cifrado; os injetados saem do primário e da olhada por ela. O caminho do alvo de PERGUNTA é coberto pelo exame de admissão, não pela injeção.
-- **Health tests contínuos** (NIST SP 800-90B, repetição e proporção). Um bloco reprovado fica inválido por regra prévia, antes da abertura. Lacunas com causa automática saem por regra prévia, nunca pelo resultado; paradas sem causa são desvios, com teto de 1% (seção 3).
+  - cobertura do ε_sup: 100 arquivos com ε = 1,5 × 10⁻⁵. Passa se ≤ 11 caírem em Fracasso (esperado: 5) (saída §8);
+  - referência do alvo de PERGUNTA: uma lista fixa de rodadas públicas reais do quicknet, com o alvo esperado nas duas polaridades calculado por uma implementação separada (que não importa código do analisador nem do simulador) ou conferido à mão. Passa só com 100% dos alvos e das rodadas R\* reproduzidos. Os testes com arquivos simulados não pegam um erro de derivação que simulador e analisador compartilhem.
+- **Injeção cega em produção, na coleta (PM §7.1 item 5):** dentro do daemon, antes do XOR e do selo, só em ciclos PEDIDO (o único braço em que s é conhecido na geração): ε_inj = 2 × 10⁻⁴ × √max(1, κ̂) = 2 × 10⁻⁴ em ~4% dos PEDIDO (~173 ciclos, 2% dos primários planejados), invertendo exatamente 200 bits brutos por ciclo injetado. z ≈ 4,9 nesses ciclos com a V_dec (saída §7). A marca de injeção existe só no registro cifrado; os injetados saem do primário e da olhada por ela. Em todo ciclo, o daemon grava num registro cifrado de fim de ciclo, de tamanho fixo, a contagem de bits alterados medida nos buffers, popcount(bruto antes ⊕ bruto depois do injetor), e o hash do bruto antes do injetor, conferidos na abertura (seção 4, item 2). Antes do selo, o daemon passa por um teste de ponta a ponta com fonte de fixture e chave de teste: bruto idêntico bit a bit nos não marcados, exatamente 200 inversões na direção de s nos marcados, fração de marcados compatível com 4% (PM §7.1 item 9). O caminho do alvo de PERGUNTA **não** é coberto pela injeção: cobrem-no a referência com rodadas reais no exame de admissão e a conferência independente dos alvos na abertura (seção 4, item 3).
+- **Health tests contínuos** (NIST SP 800-90B, repetição e proporção). Um bloco reprovado fica inválido por regra prévia, antes da abertura. Lacunas com causa automática saem por regra prévia, nunca pelo resultado; paradas sem causa são desvios, com teto de 1%, e as perdas de qualquer causa têm teto total de 5% (seção 3).
 - **Rejeição automática** de qualquer ciclo cujo selo não seja anterior ao horário de R\*.
 - **Cegamento do log (PM §7.1, T-156):**
-  - não há semente secreta na máquina. O daemon sorteia condição, direção ou polaridade, texto e marca de injeção com o gerador criptográfico do sistema;
+  - não há semente secreta na máquina. O daemon sorteia condição, direção ou polaridade, texto e marca de injeção com o gerador criptográfico do sistema, antes de abrir o stream de áudio e sem ler nada da fonte; o sorteio de um ciclo nunca é refeito;
   - no log entram só o registro do ciclo cifrado com a chave pública do guardião (tamanho fixo) e o compromisso SHA-256(registro ‖ nonce), antes de qualquer bit e antes de R\*. O texto da chamada fica em claro só na memória do daemon durante a geração;
   - ficam em claro os blocos, os hashes, os selos e a saúde da fonte. Sem s, eles não dão S;
   - a chave privada fica fora da máquina de coleta até a abertura; **guardião = dono, decisão T-042**. A impressão digital da chave pública entra no texto selado. Na abertura, a chave privada é publicada, e qualquer um decifra e confere os compromissos;
   - painel só de saúde, sem Z; uma olhada declarada e uma abertura única;
-  - não cobre: um processo que instrumente o daemon durante a geração (contra isso, o hash do código do daemon selado e conferido na abertura) e o guardião decifrar antes da hora. Neste caso, a regra das lacunas limita o ganho de parar depois de espiar a α ≈ 0,0061 (seção 3).
+  - teste de aceite antes do selo (PM §7.1 item 9): confidencialidade, injetor de ponta a ponta (acima) e predeterminação: com `os.urandom` fixo, duas fixtures de áudio diferentes dão os mesmos sorteios, e o registro do sorteio vem antes da abertura do stream;
+  - não cobre:
+    - um processo que instrumente o daemon durante a geração. Contra isso vale o hash do código do daemon, selado e conferido na abertura;
+    - **a predeterminação depende do código selado.** Sem semente comprometida, a abertura não recalcula o sorteio; a ordem "registro antes dos bits" vale pela ordem do log que o próprio daemon escreve, e o OpenTimestamps não resolve segundos (T-149). Um sorteio feito depois da leitura, que reaproveite buffer de áudio ou que seja refeito conforme d e s faria s depender de d. Só o teste de predeterminação e o hash do código cobrem isso; não há conferência na abertura;
+    - o guardião decifrar antes da hora. Neste caso, a regra das lacunas limita o ganho de parar depois de espiar a α ≈ 0,0061 (paradas que aparecem como desvio) ou a α ≈ 0,0081 (paradas disfarçadas de causa automática, até o teto total de 5%) (seção 3).
 - **Fonte:** sem som de saída e sem TTS durante a coleta; o processamento do áudio (AGC, redução de ruído) é conferido na calibração.
 
 ## 8. Previsões por modelo (antes da coleta)
@@ -116,4 +125,4 @@ Com κ = 4, 60% dos nulos verdadeiros caem em Inconclusivo. O dono aceita o crit
 
 ## 9. Condições para selar (fora deste trecho)
 
-Este trecho só vira pré-registro real depois de: κ̂ medido (T-060), **cegamento do log implementado e aprovado no teste de aceite (T-156, PM §7.1 item 9)**, guardião e par de chaves definidos (T-042), mecanismo da olhada ensaiado ou retirado (T-150), prova de que o selo vem antes de R\* (T-149), parâmetros no arquivo de parâmetros (T-054), aceite do critério de fracasso pelo dono (T-035) e parecer do `auditor-de-sinal`.
+Este trecho só vira pré-registro real depois de: κ̂ medido (T-060), **cegamento do log e injetor implementados e aprovados nas três partes do teste de aceite (confidencialidade, injetor de ponta a ponta e predeterminação; T-156, T-062, PM §7.1 item 9)**, teste de referência do alvo de PERGUNTA no exame de admissão (T-064), tetos de perda confirmados pelo dono (T-054), guardião e par de chaves definidos (T-042), mecanismo da olhada ensaiado ou retirado (T-150), prova de que o selo vem antes de R\* (T-149), parâmetros no arquivo de parâmetros (T-054), aceite do critério de fracasso pelo dono (T-035) e parecer do `auditor-de-sinal`.

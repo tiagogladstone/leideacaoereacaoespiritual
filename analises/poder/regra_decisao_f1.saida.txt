@@ -175,10 +175,15 @@ Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (e
 ==============================================================================
   sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58: alfa = 0.02347 (EP 0.00034, 200000 exp.)
   com a regra: parar sem invalidar só se faltar <= 0.5% do plano (42 ciclos), espiando a cada ciclo: alfa = 0.00584 (EP 0.00024, 100000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 1.0% do plano (85 ciclos), espiando a cada ciclo: alfa = 0.00609 (EP 0.00025, 100000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 1.0% do plano (85 ciclos), espiando a cada ciclo [teto dos desvios]: alfa = 0.00609 (EP 0.00025, 100000 exp.)
   com a regra: parar sem invalidar só se faltar <= 2.0% do plano (169 ciclos), espiando a cada ciclo: alfa = 0.00663 (EP 0.00026, 100000 exp.)
-  com a regra: parar sem invalidar só se faltar <= 5.0% do plano (423 ciclos), espiando a cada ciclo: alfa = 0.00813 (EP 0.00028, 100000 exp.)
+  com a regra: parar sem invalidar só se faltar <= 5.0% do plano (423 ciclos), espiando a cada ciclo [teto total, qualquer causa]: alfa = 0.00813 (EP 0.00028, 100000 exp.)
   referência sem parada opcional: 0.00497 (limite da união)
+  Pausar e retomar não ganha mais que parar: os incrementos coletados depois da retomada são
+  novos e independentes, e a decisão de coletar o próximo ciclo só depende do passado. Toda
+  estratégia de pausas equivale a escolher um tempo de parada tau no passeio dos ciclos coletados,
+  com tau >= (1 - teto) do plano. Com o teto total de 5% contando qualquer causa (salvo a falta
+  de rodadas no registro público do drand), o pior caso é a linha marcada [teto total].
 
 ==============================================================================
 10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)
@@ -196,3 +201,17 @@ Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (e
   eps = 1.0e-04, kappa 2: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
   eps = 1.0e-04, kappa 4: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
   (o portão de validade e a regra das lacunas ficam fora desta conta: ela supõe o portão aprovado)
+
+==============================================================================
+11. Injetor que mexe em ciclos não marcados (motivo da contagem de bits alterados)
+==============================================================================
+PEDIDO planejados = 4320; marcados = 173; não marcados no primário = 4147
+Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:
+  fim: S = 4147 x 200 = 8.294e+05; Z_dec = 17.4 (com V_bin só: 18.0)
+  olhada: 415 PEDIDO não marcados no dia 1; Z_dec = 5.5 (com V_bin só: 5.7); a fronteira é 4.0
+  ciclos não marcados com +200 que bastam para Z_dec >= 2.58 no fim: 597 (14.4% dos PEDIDO não marcados)
+  e para Z_dec >= 4.0 na olhada: 300 (72.3% dos PEDIDO não marcados do dia 1)
+  O portão das injeções não vê isso (olha só os marcados), e o exame de admissão roda sobre
+  dados simulados, não sobre o daemon. Daí a contagem popcount(bruto antes XOR bruto depois) e o
+  hash do bruto antes do injetor, no registro cifrado de fim de ciclo, conferidos na abertura:
+  um único ciclo não marcado com contagem != 0 já torna o resultado Inválido (artefato).
