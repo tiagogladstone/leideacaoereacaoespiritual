@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# AVISO (11/dez/2026): substituído pela skill /selar (.claude/skills/selar/), que
+# acrescenta o nonce (este script não tem, e o conteúdo dele é adivinhável), o log
+# encadeado e o OpenTimestamps, e sela também o plano de análise. Mantido só como
+# registro histórico. Ver _analise/02 - Plano Mestre.md §8.3 e a T-024 do backlog.
 """
 ═══════════════════════════════════════════════════════════════════════════════
 GERADOR DE PROVA DE INTENÇÃO T.R.I. v2.0
