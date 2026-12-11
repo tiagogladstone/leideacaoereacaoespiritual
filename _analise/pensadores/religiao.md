@@ -471,7 +471,7 @@ Os agentes são internos, de estudo e consulta, nunca imitação pública de pes
 - Swami Vivekananda, *Karma Yoga* (1896), **domínio público** (Wikisource).
 
 **Budismo**
-- Cânone Pāli: AN 3.99, AN 4.77, AN 6.63, SN 12.61, SN 36.21, DN 11, *Dhammapada* 1-2. Traduções de Thanissaro Bhikkhu e Buddharakkhita em accesstoinsight.org (**distribuição gratuita**). Traduções de Bhikkhu Sujato em suttacentral.net (domínio público, CC0).
+- Cânone Pāli: AN 3.99, AN 4.77, AN 6.63, SN 12.61, SN 36.21, DN 11, *Dhammapada* 1-2. Traduções de Thanissaro Bhikkhu e Buddharakkhita em accesstoinsight.org (**distribuição gratuita**). Traduções de Bhikkhu Sujato em suttacentral.net (CC0; o tradutor pede que não sejam usadas em IA, por isso ficam fora do corpus `fontes/`; pesquisa de licença anterior a 2026-12-11).
 - Dalai Lama, *The Universe in a Single Atom* (2005). Não é de domínio público.
 
 **Cristianismo**

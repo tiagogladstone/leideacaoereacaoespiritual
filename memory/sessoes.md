@@ -14,6 +14,6 @@
 ## 10 e 11/dez/2026: etapa 1, análise
 
 - Mapa completo do projeto: `_analise/00 - Mapa do Projeto.md`. Inclui o teste dos 4 scripts Python com dados sintéticos, que achou o bug grave do `analise_dados.py`.
-- Pesquisas sobre Nostradamus, Chico Xavier e TCI, com seção de verificação. Fontes primárias de Nostradamus em `_analise/fontes/`.
+- Pesquisas sobre Nostradamus, Chico Xavier e TCI, com seção de verificação. Fontes primárias de Nostradamus em `fontes/esoterismo/pd/nostradamus/` (Garencières) e `fontes/esoterismo/local/nostradamus/` (Le Pelletier, fora do git por CC BY-SA).
 - Pesquisa de pensadores em quatro frentes: `_analise/pensadores/`.
 - Avaliações `1b` pelos especialistas (Claude Code, skills, prompts).

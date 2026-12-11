@@ -1,6 +1,6 @@
 # Pesquisa: Nostradamus, *Les Prophéties*, e o projeto T.R.I.
 
-> Data: 10/12/2026. Fontes primárias baixadas em `_analise/fontes/nostradamus/` (ver `FONTES.md` lá).
+> Data: 10/12/2026. Fontes primárias baixadas em `fontes/esoterismo/pd/nostradamus/` (Garencières; ver `FONTES.md` lá) e `fontes/esoterismo/local/nostradamus/` (Le Pelletier, fora do git por CC BY-SA).
 > Convenção deste documento: **[LITERAL]** é o que o texto diz no contexto dele. **[INTERPRETAÇÃO]** é leitura nossa, feita a posteriori e à luz do projeto. Uma não prova a outra.
 > As traduções para o português são minhas, feitas a partir do francês do século XVI. O inglês é o de Garencières (1672), mantido como segunda referência.
 
@@ -300,7 +300,7 @@ Nada disso diminui o interesse do material. Nostradamus é um documento importan
 
 ## Fontes
 
-Primárias (baixadas, ver `_analise/fontes/nostradamus/FONTES.md`):
+Primárias (baixadas, ver `fontes/esoterismo/pd/nostradamus/FONTES.md`; Garencières em `pd/`, Le Pelletier em `fontes/esoterismo/local/nostradamus/`):
 - Garencières, *The True Prophecies or Prognostications of Michael Nostradamus*, Londres, 1672. Project Gutenberg #68907: https://www.gutenberg.org/ebooks/68907
 - Le Pelletier (org.), *Les Oracles de Michel de Nostredame*, 1867, t. 2. Wikisource FR: https://fr.wikisource.org/wiki/Les_oracles_de_Michel_de_Nostredame
 
@@ -314,7 +314,7 @@ Secundárias consultadas:
 
 ## Verificação
 
-> Verificação adversarial feita em 10/12/2026: cada afirmação factual importante foi conferida contra os dois textos salvos em `_analise/fontes/nostradamus/` e, quando externa a eles, por busca na web. As correções estão marcadas no corpo com [corrigido na verificação] ou [fonte não localizada].
+> Verificação adversarial feita em 10/12/2026: cada afirmação factual importante foi conferida contra os dois textos salvos em `fontes/esoterismo/pd/nostradamus/` (Garencières) e `fontes/esoterismo/local/nostradamus/` (Le Pelletier) e, quando externa a eles, por busca na web. As correções estão marcadas no corpo com [corrigido na verificação] ou [fonte não localizada].
 
 **Conferido e confirmado contra os textos salvos**
 - Texto francês dos 18 quartetos citados (I.1, I.2, I.42, I.64, II.13, II.75, III.2, III.4, III.26, III.44, IV.24, IV.49, V.95, VII.24, VII.41, IX.2, X.44, X.74), comparado verso a verso com Le Pelletier. Batem, com diferenças só de grafia (ex.: III.26 traz "victume", "Inrerpretez", "extipices"; I.64 traz "auois").

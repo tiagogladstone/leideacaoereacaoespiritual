@@ -1,0 +1,1762 @@
+FONTE: Abbott BP et al. (LSC e Virgo), Characterization of transient noise in Advanced LIGO relevant to gravitational wave signal GW150914, Class. Quantum Grav. 33 (2016) 134001. doi:10.1088/0264-9381/33/13/134001
+LICENCA: CC BY 3.0, declarada no rodapé do PDF ('Creative Commons Attribution 3.0 licence') e no Crossref (licença vor)
+ORIGEM: https://iopscience.iop.org/article/10.1088/0264-9381/33/13/134001/pdf ; texto por pdftotext -layout em 2026-12-11
+
+Classical and Quantum
+Gravity
+
+
+PAPER • OPEN ACCESS
+
+Characterization of transient noise in Advanced LIGO relevant to
+gravitational wave signal GW150914
+To cite this article: B P Abbott et al 2016 Class. Quantum Grav. 33 134001
+
+
+
+
+View the article online for updates and enhancements.
+
+
+
+
+                              This content was downloaded from IP address 45.165.19.19 on 11/12/2026 at 03:59
+                                                                                  Classical and Quantum Gravity
+Class. Quantum Grav. 33 (2016) 134001 (34pp)                               doi:10.1088/0264-9381/33/13/134001
+
+
+
+
+Characterization of transient noise in
+Advanced LIGO relevant to gravitational
+wave signal GW150914
+                  B P Abbott1, R Abbott1, T D Abbott2, M R Abernathy1,
+                  F Acernese3,4, K Ackley5, M Adamo4,6, C Adams7, T Adams8,
+                  P Addesso3, R X Adhikari1, V B Adya9, C Affeldt9,
+                  M Agathos10, K Agatsuma10, N Aggarwal11, O D Aguiar12,
+                  L Aiello13,14, A Ain15, P Ajith16, B Allen9,17,18, A Allocca19,20,
+                  P A Altin21, S B Anderson1, W G Anderson17, K Arai1,
+                  M C Araya1, C C Arceneaux6, J S Areeda22, N Arnaud23,
+                  K G Arun24, S Ascenzi14,25, G Ashton26, M Ast27, S M Aston7,
+                  P Astone28, P Aufmuth9, C Aulbert9, S Babak29, P Bacon30,
+                  M K M Bader10, P T Baker31, F Baldaccini32,33, G Ballardin34,
+                  S W Ballmer35, J C Barayoga1, S E Barclay36, B C Barish1,
+                  D Barker37, F Barone3,4, B Barr36, L Barsotti11, M Barsuglia30,
+                  D Barta38, J Bartlett37, I Bartos39, R Bassiri40, A Basti19,20,
+                  J C Batch37, C Baune9, V Bavigadda34, M Bazzan41,42,
+                  B Behnke29, M Bejger43, A S Bell36, C J Bell36, B K Berger1,
+                  J Bergman37, G Bergmann9, C P L Berry44, D Bersanetti45,46,
+                  A Bertolini10, J Betzwieser7, S Bhagwat35, R Bhandare47,
+                  I A Bilenko48, G Billingsley1, J Birch7, R Birney49,
+                  S Biscans11, A Bisht9,18, M Bitossi34, C Biwer35,
+                  M A Bizouard23, J K Blackburn1, L Blackburn11, C D Blair50,
+                  D G Blair50, R M Blair37, S Bloemen51, O Bock9, T P Bodiya11,
+                  M Boer52, G Bogaert52, C Bogan9, A Bohe29, P Bojtos53,
+                  C Bond44, F Bondu54, R Bonnand8, B A Boom10, R Bork1,
+                  V Boschi19,20, S Bose15,55, Y Bouffanais30, A Bozzi34,
+                  C Bradaschia20, P R Brady17, V B Braginsky48,
+                  M Branchesi56,57, J E Brau58, T Briant59, A Brillet52,
+                  M Brinkmann9, V Brisson23, P Brockill17, A F Brooks1,
+                  D A Brown35, D D Brown44, N M Brown11, C C Buchanan2,
+                  A Buikema11, T Bulik60, H J Bulten10,61, A Buonanno29,62,
+                  D Buskulic8, C Buy30, R L Byer40, L Cadonati63,
+                  G Cagnoli64,65, C Cahillane1, J Calderón Bustillo63,66,
+                  T Callister1, E Calloni4,67, J B Camp68, K C Cannon69, J Cao70,
+                  C D Capano9, E Capocasa30, F Carbognani34, S Caride71,
+                  J Casanueva Diaz23, C Casentini14,25, S Caudill17,
+
+0264-9381/16/134001+34$33.00 © 2016 IOP Publishing Ltd Printed in the UK                                     1
+Class. Quantum Grav. 33 (2016) 134001                                  B P Abbott et al
+
+
+                 M Cavaglià6, F Cavalier23, R Cavalieri34, G Cella20,
+                 C B Cepeda1, L Cerboni Baiardi56,57, G Cerretani19,20,
+                 E Cesarini14,25, R Chakraborty1, T Chalermsongsak1,
+                 S J Chamberlin72, M Chan36, S Chao73, P Charlton74,
+                 E Chassande-Mottin30, S Chatterji11, H Y Chen75, Y Chen76,
+                 C Cheng73, A Chincarini46, A Chiummo34, H S Cho77,
+                 M Cho62, J H Chow21, N Christensen78, Q Chu50, S Chua59,
+                 S Chung50, G Ciani5, F Clara37, J A Clark63, F Cleva52,
+                 E Coccia13,14,25, P-F Cohadon59, A Colla28,79, C G Collette80,
+                 L Cominsky81, A Conte28,79, L Conti42, D Cook37, T R Corbitt2,
+                 N Cornish31, A Corsi71, S Cortese34, C A Costa12,
+                 M W Coughlin78, S B Coughlin82, J-P Coulon52,
+                 S T Countryman39, P Couvares1, E E Cowan63, D M Coward50,
+                 M J Cowart7, D C Coyne1, R Coyne71, K Craig36,
+                 J D E Creighton17, J Cripe2, S G Crowder83, A Cumming36,
+                 L Cunningham36, E Cuoco34, T Dal Canton9, S L Danilishin36,
+                 S D’Antonio14, K Danzmann9,18, N S Darman84, V Dattilo34,
+                 I Dave47, H P Daveloza85, M Davier23, G S Davies36, E J Daw86,
+                 R Day34, D DeBra40, G Debreczeni38, J Degallaix65,
+                 M De Laurentis4,67, S Deléglise59, W Del Pozzo44,
+                 T Denker9,18, T Dent9, H Dereli52, V Dergachev1, R T DeRosa7,
+                 R De Rosa4,67, R DeSalvo87, S Dhurandhar15, M C Díaz85,
+                 L Di Fiore4, M Di Giovanni28,79, A Di Lieto19,20, S Di Pace28,79,
+                 I Di Palma9,29, A Di Virgilio20, G Dojcinoski88, V Dolique65,
+                 F Donovan11, K L Dooley6, S Doravari7,9, R Douglas36,
+                 T P Downes17, M Drago9,89,90, R W P Drever1, J C Driggers37,
+                 Z Du70, M Ducrot8, S E Dwyer37, T B Edo86, M C Edwards78,
+                 A Efﬂer7, H-B Eggenstein9, P Ehrens1, J Eichholz5,
+                 S S Eikenberry5, W Engels76, R C Essick11, T Etzel1,
+                 M Evans11, T M Evans7, R Everett72, M Factourovich39,
+                 V Fafone14,13,25, H Fair35, S Fairhurst91, X Fan70, Q Fang50,
+                 S Farinon46, B Farr75, W M Farr44, M Favata88, M Fays91,
+                 H Fehrmann9, M M Fejer40, I Ferrante19,20, E C Ferreira12,
+                 F Ferrini34, F Fidecaro19,20, I Fiori34, D Fiorucci30,
+                 R P Fisher35, R Flaminio65,92, M Fletcher36, J-D Fournier52,
+                 S Franco23, S Frasca28,79, F Frasconi20, Z Frei53, A Freise44,
+                 R Frey58, V Frey23, T T Fricke9, P Fritschel11, V V Frolov7,
+                 P Fulda5, M Fyffe7, H A G Gabbard6, J R Gair93,
+                 L Gammaitoni32,33, S G Gaonkar15, F Garuﬁ4,67, A Gatto30,
+                 G Gaur94,95, N Gehrels68, G Gemme46, B Gendre52, E Genin34,
+                 A Gennai20, J George47, L Gergely96, V Germain8,
+                 Archisman Ghosh16, S Ghosh10,51, J A Giaime2,7,
+                 K D Giardina7, A Giazotto20, K Gill97, A Glaefke36, E Goetz98,
+                 R Goetz5, L Gondan53, G González2,
+                 J M Gonzalez Castro19,20, A Gopakumar99, N A Gordon36,
+
+                                          2
+Class. Quantum Grav. 33 (2016) 134001                                  B P Abbott et al
+
+
+                 M L Gorodetsky48, S E Gossan1, M Gosselin34, R Gouaty8,
+                 C Graef36, P B Graff62, M Granata65, A Grant36, S Gras11,
+                 C Gray37, G Greco56,57, A C Green44, P Groot51, H Grote9,
+                 S Grunewald29, G M Guidi56,57, X Guo70, A Gupta15,
+                 M K Gupta95, K E Gushwa1, E K Gustafson1, R Gustafson98,
+                 J J Hacker22, B R Hall55, E D Hall1, G Hammond36, M Haney99,
+                 M M Hanke9, J Hanks37, C Hanna72, M D Hannam91,
+                 J Hanson7, T Hardwick2, J Harms56,57, G M Harry100,
+                 I W Harry29, M J Hart36, M T Hartman5, C-J Haster44,
+                 K Haughian36, A Heidmann59, M C Heintze5,7, H Heitmann52,
+                 P Hello23, G Hemming34, M Hendry36, I S Heng36, J Hennig36,
+                 A W Heptonstall1, M Heurs9,18, S Hild36, D Hoak101,
+                 K A Hodge1, D Hofman65, S E Hollitt102, K Holt7, D E Holz75,
+                 P Hopkins91, D J Hosken102, J Hough36, E A Houston36,
+                 E J Howell50, Y M Hu36, S Huang73, E A Huerta82,103, D Huet23,
+                 B Hughey97, S Husa66, S H Huttner36, T Huynh-Dinh7,
+                 A Idrisy72, N Indik9, D R Ingram37, R Inta71, H N Isa36,
+                 J-M Isac59, M Isi1, G Islas22, T Isogai11, B R Iyer16, K Izumi37,
+                 T Jacqmin59, H Jang77, K Jani63, P Jaranowski104,
+                 S Jawahar105, F Jiménez-Forteza66, W W Johnson2,
+                 D I Jones26, R Jones36, R J G Jonker10, L Ju50, Haris K106,
+                 C V Kalaghatgi24,91, V Kalogera82, S Kandhasamy6, G Kang77,
+                 J B Kanner1, S Karki58, M Kasprzack2,23,34,
+                 E Katsavounidis11, W Katzman7, S Kaufer18, T Kaur50,
+                 K Kawabe37, F Kawazoe9,18, F Kéfélian52, M S Kehl69,
+                 D Keitel9,66, D B Kelley35, W Kells1, R Kennedy86, J S Key85,
+                 A Khalaidovski9, F Y Khalili48, I Khan13, S Khan91, Z Khan95,
+                 E A Khazanov107, N Kijbunchoo37, C Kim77, J Kim108,
+                 K Kim109, Nam-Gyu Kim77, Namjun Kim40, Y-M Kim108,
+                 E J King102, P J King37, D L Kinzel7, J S Kissel37,
+                 L Kleybolte27, S Klimenko5, S M Koehlenbeck9,
+                 K Kokeyama2, S Koley10, V Kondrashov1, A Kontos11,
+                 M Korobko27, W Z Korth1, I Kowalska60, D B Kozak1,
+                 V Kringel9, B Krishnan9, A Królak110,111, C Krueger18,
+                 G Kuehn9, P Kumar69, L Kuo73, A Kutynia110, B D Lackey35,
+                 M Landry37, J Lange112, B Lantz40, P D Lasky113, A Lazzarini1,
+                 C Lazzaro42,63, P Leaci28,29,79, S Leavey36, E O Lebigot30,70,
+                 C H Lee108, H K Lee109, H M Lee114, K Lee36, A Lenon35,
+                 M Leonardi89,90, J R Leong9, N Leroy23, N Letendre8,
+                 Y Levin113, B M Levine37, T G F Li1, A Libson11,
+                 T B Littenberg115, N A Lockerbie105, J Logue36,
+                 A L Lombardi101, J E Lord35, M Lorenzini13,14, V Loriette116,
+                 M Lormand7, G Losurdo57, J D Lough9,18, H Lück9,18,
+                 A P Lundgren9, J Luo78, R Lynch11, Y Ma50, T MacDonald40,
+                 B Machenschalk9, M MacInnis11, D M Macleod2,
+
+                                          3
+Class. Quantum Grav. 33 (2016) 134001                                  B P Abbott et al
+
+
+                 F Magaña-Sandoval35, R M Magee55, M Mageswaran1,
+                 E Majorana28, I Maksimovic116, V Malvezzi14,25, N Man52,
+                 I Mandel44, V Mandic83, V Mangano36, G L Mansell21,
+                 M Manske17, M Mantovani34, F Marchesoni33,117, F Marion8,
+                 S Márka39, Z Márka39, A S Markosyan40, E Maros1,
+                 F Martelli56,57, L Martellini52, I W Martin36, R M Martin5,
+                 D V Martynov1, J N Marx1, K Mason11, A Masserot8,
+                 T J Massinger35, M Masso-Reid36, F Matichard11, L Matone39,
+                 N Mavalvala11, N Mazumder55, G Mazzolo9, R McCarthy37,
+                 D E McClelland21, S McCormick7, S C McGuire118,
+                 G McIntyre1, J McIver1, D J McManus21, S T McWilliams103,
+                 D Meacher72, G D Meadors9,29, J Meidam10, A Melatos84,
+                 G Mendell37, D Mendoza-Gandara9, R A Mercer17, E Merilh37,
+                 M Merzougui52, S Meshkov1, C Messenger36, C Messick72,
+                 P M Meyers83, F Mezzani28,79, H Miao44, C Michel65,
+                 H Middleton44, E E Mikhailov119, L Milano4,67, J Miller11,
+                 M Millhouse31, Y Minenkov14, J Ming9,29, S Mirshekari120,
+                 C Mishra16, S Mitra15, V P Mitrofanov48, G Mitselmakher5,
+                 R Mittleman11, A Moggi20, M Mohan34, S R P Mohapatra11,
+                 M Montani56,57, B C Moore88, C J Moore121, D Moraru37,
+                 G Moreno37, S R Morriss85, K Mossavi9, B Mours8,
+                 C M Mow-Lowry44, C L Mueller5, G Mueller5, A W Muir91,
+                 Arunava Mukherjee16, D Mukherjee17, S Mukherjee85,
+                 N Mukund15, A Mullavey7, J Munch102, D J Murphy39,
+                 P G Murray36, A Mytidis5, I Nardecchia14,25, L Naticchioni28,79,
+                 R K Nayak122, V Necula5, K Nedkova101, G Nelemans10,51,
+                 M Neri45,46, A Neunzert98, G Newton36, T T Nguyen21,
+                 A B Nielsen9, S Nissanke10,51, A Nitz9, F Nocera34, D Nolting7,
+                 M E Normandin85, L K Nuttall35, J Oberling37, E Ochsner17,
+                 J O’Dell123, E Oelker11, G H Ogin124, J J Oh125, S H Oh125,
+                 F Ohme91, M Oliver66, P Oppermann9, Richard J Oram7,
+                 B O’Reilly7, R O’Shaughnessy112, D J Ottaway102,
+                 R S Ottens5, H Overmier7, B J Owen71, A Pai106, S A Pai47,
+                 J R Palamos58, O Palashov107, C Palomba28, A Pal-Singh27,
+                 H Pan73, C Pankow82, F Pannarale91, B C Pant47,
+                 F Paoletti20,34, A Paoli34, M A Papa9,17,29, H R Paris40,
+                 W Parker7, D Pascucci36, A Pasqualetti34, R Passaquieti19,20,
+                 D Passuello20, B Patricelli19,20, Z Patrick40, B L Pearlstone36,
+                 M Pedraza1, R Pedurand65, L Pekowsky35, A Pele7, S Penn126,
+                 A Perreca1, M Phelps36, O Piccinni28,79, M Pichot52,
+                 F Piergiovanni56,57, V Pierro87, G Pillant34, L Pinard65,
+                 I M Pinto87, M Pitkin36, R Poggiani19,20, P Popolizio34, A Post9,
+                 J Powell36, J Prasad15, V Predoi91, S S Premachandra113,
+                 T Prestegard83, L R Price1, M Prijatelj34, M Principe87,
+                 S Privitera29, G A Prodi89,90, L Prokhorov48, O Puncken9,
+
+                                          4
+Class. Quantum Grav. 33 (2016) 134001                                B P Abbott et al
+
+
+                 M Punturo33, P Puppo28, M Pürrer29, H Qi17, J Qin50,
+                 V Quetschke85, E A Quintero1, R Quitzow-James58,
+                 F J Raab37, D S Rabeling21, H Radkins37, P Raffai53, S Raja47,
+                 M Rakhmanov85, P Rapagnani28,79, V Raymond29,
+                 M Razzano19,20, V Re25, J Read22, C M Reed37, T Regimbau52,
+                 L Rei46, S Reid49, D H Reitze1,5, H Rew119, S D Reyes35,
+                 F Ricci28,79, K Riles98, N A Robertson1,36, R Robie36,
+                 F Robinet23, A Rocchi14, L Rolland8, J G Rollins1, V J Roma58,
+                 R Romano3,4, G Romanov119, J H Romie7, D Rosińska43,127,
+                 S Rowan36, A Rüdiger9, P Ruggi34, K Ryan37, S Sachdev1,
+                 T Sadecki37, L Sadeghian17, L Salconi34, M Saleem106,
+                 F Salemi9, A Samajdar122, L Sammut84,113, E J Sanchez1,
+                 V Sandberg37, B Sandeen82, J R Sanders35,98, B Sassolas65,
+                 B S Sathyaprakash91, P R Saulson35, O Sauter98,
+                 R L Savage37, A Sawadsky18, P Schale58, R Schilling9,135,
+                 J Schmidt9, P Schmidt1,76, R Schnabel27, R M S Schoﬁeld58,
+                 A Schönbeck27, E Schreiber9, D Schuette9,18, B F Schutz29,91,
+                 J Scott36, S M Scott21, D Sellers7, A S Sengupta94,
+                 D Sentenac34, V Sequino14,25, A Sergeev107, G Serna22,
+                 Y Setyawati10,51, A Sevigny37, D A Shaddock21, S Shah10,51,
+                 M S Shahriar82, M Shaltev9, Z Shao1, B Shapiro40,
+                 P Shawhan62, A Sheperd17, D H Shoemaker11,
+                 D M Shoemaker63, K Siellez52,63, X Siemens17, D Sigg37,
+                 A D Silva12, D Simakov9, A Singer1, L P Singer68, A Singh9,29,
+                 R Singh2, A Singhal13, A M Sintes66, B J J Slagmolen21,
+                 J Slutsky9, J R Smith22, N D Smith1, R J E Smith1, E J Son125,
+                 B Sorazu36, F Sorrentino46, T Souradeep15, A K Srivastava95,
+                 A Staley39, M Steinke9, J Steinlechner36, S Steinlechner36,
+                 D Steinmeyer9,18, B C Stephens17, R Stone85, K A Strain36,
+                 N Straniero65, G Stratta56,57, N A Strauss78, S Strigin48,
+                 R Sturani120, A L Stuver7, T Z Summerscales128, L Sun84,
+                 P J Sutton91, B L Swinkels34, M J Szczepańczyk97, M Tacca30,
+                 D Talukder58, D B Tanner5, M Tápai96, S P Tarabrin9,
+                 A Taracchini29, R Taylor1, T Theeg9,
+                 M P Thirugnanasambandam1, E G Thomas44, M Thomas7,
+                 P Thomas37, K A Thorne7, K S Thorne76, E Thrane113,
+                 S Tiwari13, V Tiwari91, K V Tokmakov105, C Tomlinson86,
+                 M Tonelli19,20, C V Torres85,136, C I Torrie1, D Töyrä44,
+                 F Travasso32,33, G Traylor7, D Triﬁrò6, M C Tringali89,90,
+                 L Trozzo20,129, M Tse11, M Turconi52, D Tuyenbayev85,
+                 D Ugolini130, C S Unnikrishnan99, A L Urban17, S A Usman35,
+                 H Vahlbruch18, G Vajente1, G Valdes85, N van Bakel10,
+                 M van Beuzekom10, J F J van den Brand10,61,
+                 C Van Den Broeck10, D C Vander-Hyde22,35,
+                 L van der Schaaf10, J V van Heijningen10, A A van Veggel36,
+
+                                         5
+Class. Quantum Grav. 33 (2016) 134001                                                  B P Abbott et al
+
+
+                 M Vardaro41,42, S Vass1, M Vasúth38, R Vaulin11, A Vecchio44,
+                 G Vedovato42, J Veitch44, P J Veitch102, K Venkateswara131,
+                 D Verkindt8, F Vetrano56,57, A Viceré56,57, S Vinciguerra44,
+                 D J Vine49, J-Y Vinet52, S Vitale11, T Vo35, H Vocca32,33,
+                 C Vorvick37, D Voss5, W D Vousden44, S P Vyatchanin48,
+                 A R Wade21, L E Wade132, M Wade132, M Walker2, L Wallace1,
+                 S Walsh9,17,29, G Wang13, H Wang44, M Wang44, X Wang70,
+                 Y Wang50, R L Ward21, J Warner37, M Was8, B Weaver37,
+                 L-W Wei52, M Weinert9, A J Weinstein1, R Weiss11,
+                 T Welborn7, L Wen50, P Weßels9, T Westphal9, K Wette9,
+                 J T Whelan9,112, S Whitcomb1, D J White86, B F Whiting5,
+                 R D Williams1, A R Williamson91, J L Willis133, B Willke9,18,
+                 M H Wimmer9,18, W Winkler9, C C Wipf1, H Wittel9,18,
+                 G Woan36, J Worden37, J L Wright36, G Wu7, J Yablon82,
+                 W Yam11, H Yamamoto1, C C Yancey62, M J Yap21, H Yu11,
+                 M Yvert8, A Zadrożny110, L Zangrando42, M Zanolin97,
+                 J-P Zendri42, M Zevin82, F Zhang11, L Zhang1, M Zhang119,
+                 Y Zhang112, C Zhao50, M Zhou82, Z Zhou82, X J Zhu50,
+                 N Zotov134,137, M E Zucker1,11, S E Zuraw101 and J Zweizig1
+                 (LIGO Scientiﬁc Collaboration and Virgo Collaboration)
+                 1
+                   LIGO, California Institute of Technology, Pasadena, CA 91125, USA
+                 2
+                   Louisiana State University, Baton Rouge, LA 70803, USA
+                 3
+                   Università di Salerno, Fisciano, I-84084 Salerno, Italy
+                 4
+                   INFN, Sezione di Napoli, Complesso Universitario di Monte S.Angelo, I-80126
+                 Napoli, Italy
+                 5
+                   University of Florida, Gainesville, FL 32611, USA
+                 6
+                   The University of Mississippi, University, MS 38677, USA
+                 7
+                   LIGO Livingston Observatory, Livingston, LA 70754, USA
+                 8
+                   Laboratoire d’Annecy-le-Vieux de Physique des Particules (LAPP), Université Savoie
+                 Mont Blanc, CNRS/IN2P3, F-74941 Annecy-le-Vieux, France
+                 9
+                   Albert-Einstein-Institut, Max-Planck-Institut für Gravitationsphysik, D-30167
+                 Hannover, Germany
+                 10
+                    Nikhef, Science Park, 1098 XG Amsterdam, The Netherlands
+                 11
+                    LIGO, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+                 12
+                    Instituto Nacional de Pesquisas Espaciais, 12227-010 São José dos Campos, São
+                 Paulo, Brazil
+                 13
+                    INFN, Gran Sasso Science Institute, I-67100 L’Aquila, Italy
+                 14
+                    INFN, Sezione di Roma Tor Vergata, I-00133 Roma, Italy
+                 15
+                    Inter-University Centre for Astronomy and Astrophysics, Pune 411007, India
+                 16
+                    International Centre for Theoretical Sciences, Tata Institute of Fundamental
+                 Research, Bangalore 560012, India
+                 17
+                    University of Wisconsin-Milwaukee, Milwaukee, WI 53201, USA
+                 18
+                    Leibniz Universität Hannover, D-30167 Hannover, Germany
+                 19
+                    Università di Pisa, I-56127 Pisa, Italy
+                 20
+                    INFN, Sezione di Pisa, I-56127 Pisa, Italy
+                 21
+                     Australian National University, Canberra, Australian Capital Territory 0200,
+                 Australia
+                 22
+                    California State University Fullerton, Fullerton, CA 92831, USA
+
+
+                                                  6
+Class. Quantum Grav. 33 (2016) 134001                                                 B P Abbott et al
+
+                 23
+                    LAL, Université Paris-Sud, CNRS/IN2P3, Université Paris-Saclay, 91400 Orsay,
+                 France
+                 24
+                    Chennai Mathematical Institute, Chennai 603103, India
+                 25
+                    Università di Roma Tor Vergata, I-00133 Roma, Italy
+                 26
+                    University of Southampton, Southampton SO17 1BJ, UK
+                 27
+                    Universität Hamburg, D-22761 Hamburg, Germany
+                 28
+                    INFN, Sezione di Roma, I-00185 Roma, Italy
+                 29
+                    Albert-Einstein-Institut, Max-Planck-Institut für Gravitationsphysik, D-14476
+                 Potsdam-Golm, Germany
+                 30
+                    APC, AstroParticule et Cosmologie, Université Paris Diderot, CNRS/IN2P3, CEA/
+                 Irfu, Observatoire de Paris, Sorbonne Paris Cité, F-75205 Paris Cedex 13, France
+                 31
+                    Montana State University, Bozeman, MT 59717, USA
+                 32
+                    Università di Perugia, I-06123 Perugia, Italy
+                 33
+                    INFN, Sezione di Perugia, I-06123 Perugia, Italy
+                 34
+                    European Gravitational Observatory (EGO), I-56021 Cascina, Pisa, Italy
+                 35
+                    Syracuse University, Syracuse, NY 13244, USA
+                 36
+                    SUPA,University of Glasgow, Glasgow G12 8QQ, UK
+                 37
+                    LIGO Hanford Observatory, Richland, WA 99352, USA
+                 38
+                    Wigner RCP, RMKI, H-1121 Budapest, Konkoly Thege Miklós út 29-33, Hungary
+                 39
+                    Columbia University, New York, NY 10027, USA
+                 40
+                    Stanford University, Stanford, CA 94305, USA
+                 41
+                    Università di Padova, Dipartimento di Fisica e Astronomia, I-35131 Padova, Italy
+                 42
+                    INFN, Sezione di Padova, I-35131 Padova, Italy
+                 43
+                    CAMK-PAN, 00-716 Warsaw, Poland
+                 44
+                    University of Birmingham, Birmingham B15 2TT, UK
+                 45
+                    Università degli Studi di Genova, I-16146 Genova, Italy
+                 46
+                    INFN, Sezione di Genova, I-16146 Genova, Italy
+                 47
+                    RRCAT, Indore MP 452013, India
+                 48
+                    Faculty of Physics, Lomonosov Moscow State University, Moscow 119991, Russia
+                 49
+                    SUPA, University of the West of Scotland, Paisley PA1 2BE, UK
+                 50
+                    University of Western Australia, Crawley, Western Australia 6009, Australia
+                 51
+                    Department of Astrophysics/IMAPP, Radboud University Nijmegen, 6500 GL
+                 Nijmegen, The Netherlands
+                 52
+                    Artemis, Université Côte d’Azur, CNRS, Observatoire Côte d’Azur, CS 34229, Nice
+                 cedex 4, France
+                 53
+                    MTA Eötvös University, ‘Lendulet’ Astrophysics Research Group, Budapest 1117,
+                 Hungary
+                 54
+                    Institut de Physique de Rennes, CNRS, Université de Rennes 1, F-35042 Rennes,
+                 France
+                 55
+                    Washington State University, Pullman, WA 99164, USA
+                 56
+                    Università degli Studi di Urbino‘Carlo Bo,’ I-61029 Urbino, Italy
+                 57
+                    INFN, Sezione di Firenze, I-50019 Sesto Fiorentino, Firenze, Italy
+                 58
+                    University of Oregon, Eugene, OR 97403, USA
+                 59
+                    Laboratoire Kastler Brossel, UPMC-Sorbonne Universités, CNRS, ENS-PSL
+                 Research University, Collège de France, F-75005 Paris, France
+                 60
+                    Astronomical Observatory Warsaw University, 00-478 Warsaw, Poland
+                 61
+                    VU University Amsterdam, 1081 HV Amsterdam, The Netherlands
+                 62
+                    University of Maryland, College Park, MD 20742, USA
+                 63
+                    Center for Relativistic Astrophysics and School of Physics, Georgia Institute of
+                 Technology, Atlanta, GA 30332, USA
+                 64
+                    Institut Lumière Matière, Université de Lyon, Université Claude Bernard Lyon 1,
+                 UMR CNRS 5306, F-69622 Villeurbanne, France
+
+
+                                                  7
+Class. Quantum Grav. 33 (2016) 134001                                                 B P Abbott et al
+
+                 65
+                    Laboratoire des Matériaux Avancés (LMA), IN2P3/CNRS, Université de Lyon,
+                 F-69622 Villeurbanne, Lyon, France
+                 66
+                    Universitat de les Illes Balears, IAC3—IEEC, E-07122 Palma de Mallorca, Spain
+                 67
+                    Università di Napoli‘Federico II,’ Complesso Universitario di Monte S.Angelo,
+                 I-80126 Napoli, Italy
+                 68
+                    NASA/Goddard Space Flight Center, Greenbelt, MD 20771, USA
+                 69
+                    Canadian Institute for Theoretical Astrophysics, University of Toronto, Toronto,
+                 Ontario M5S 3H8, Canada
+                 70
+                    Tsinghua University, Beijing 100084, People’s Republic of China
+                 71
+                    Texas Tech University, Lubbock, TX 79409, USA
+                 72
+                    The Pennsylvania State University, University Park, PA 16802, USA
+                 73
+                    National Tsing Hua University, Hsinchu City, 30013 Taiwan, Republic of People’s
+                 Republic of China
+                 74
+                    Charles Sturt University, Wagga Wagga, New South Wales 2678, Australia
+                 75
+                    University of Chicago, Chicago, IL 60637, USA
+                 76
+                    Caltech CaRT, Pasadena, CA 91125, USA
+                 77
+                    Korea Institute of Science and Technology Information, Daejeon 305-806, Korea
+                 78
+                    Carleton College, Northﬁeld, MN 55057, USA
+                 79
+                    Università di Roma‘La Sapienza,’ I-00185 Roma, Italy
+                 80
+                    University of Brussels, B-1050 Brussels, Belgium
+                 81
+                    Sonoma State University, Rohnert Park, CA 94928, USA
+                 82
+                    Northwestern University, Evanston, IL 60208, USA
+                 83
+                    University of Minnesota, Minneapolis, MN 55455, USA
+                 84
+                    The University of Melbourne, Parkville, Victoria 3010, Australia
+                 85
+                    The University of Texas Rio Grande Valley, Brownsville, TX 78520, USA
+                 86
+                    The University of Shefﬁeld, Shefﬁeld S10 2TN, UK
+                 87
+                    University of Sannio at Benevento, I-82100 Benevento, Italy and INFN, Sezione di
+                 Napoli, I-80100 Napoli, Italy
+                 88
+                    Montclair State University, Montclair, NJ 07043, USA
+                 89
+                    Università di Trento, Dipartimento di Fisica, I-38123 Povo, Trento, Italy
+                 90
+                    INFN, Trento Institute for Fundamental Physics and Applications, I-38123 Povo,
+                 Trento, Italy
+                 91
+                    Cardiff University, Cardiff CF24 3AA, UK
+                 92
+                    National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-
+                 8588, Japan
+                 93
+                    School of Mathematics, University of Edinburgh, Edinburgh EH9 3FD, UK
+                 94
+                    Indian Institute of Technology, Gandhinagar Ahmedabad Gujarat 382424, India
+                 95
+                    Institute for Plasma Research, Bhat, Gandhinagar 382428, India
+                 96
+                    University of Szeged, Dóm tér 9, Szeged 6720, Hungary
+                 97
+                    Embry-Riddle Aeronautical University, Prescott, AZ 86301, USA
+                 98
+                    University of Michigan, Ann Arbor, 48109, USA
+                 99
+                    Tata Institute of Fundamental Research, Mumbai 400005, India
+                 100
+                     American University, Washington, DC 20016, USA
+                 101
+                     University of Massachusetts-Amherst, Amherst, MA 01003, USA
+                 102
+                     University of Adelaide, Adelaide, South Australia 5005, Australia
+                 103
+                     West Virginia University, Morgantown, WV 26506, USA
+                 104
+                     University of Białystok, 15-424 Białystok, Poland
+                 105
+                     SUPA, University of Strathclyde, Glasgow G1 1XQ, UK
+                 106
+                     IISER-TVM, CET Campus, Trivandrum Kerala 695016, India
+                 107
+                     Institute of Applied Physics, Nizhny Novgorod, 603950, Russia
+                 108
+                     Pusan National University, Busan 609-735, Korea
+                 109
+                     Hanyang University, Seoul 133-791, Korea
+                 110
+                     NCBJ, 05-400 Świerk-Otwock, Poland
+
+                                                  8
+Class. Quantum Grav. 33 (2016) 134001                                                  B P Abbott et al
+
+                  111
+                      IM-PAN, 00-956 Warsaw, Poland
+                  112
+                      Rochester Institute of Technology, Rochester, NY 14623, USA
+                  113
+                      Monash University, Victoria 3800, Australia
+                  114
+                      Seoul National University, Seoul 151-742, Korea
+                  115
+                      University of Alabama in Huntsville, Huntsville, AL 35899, USA
+                  116
+                      ESPCI, CNRS, F-75005 Paris, France
+                  117
+                      Università di Camerino, Dipartimento di Fisica, I-62032 Camerino, Italy
+                  118
+                      Southern University and A&M College, Baton Rouge, LA 70813, USA
+                  119
+                      College of William and Mary, Williamsburg, VA 23187, USA
+                  120
+                      Instituto de Física Teórica, University Estadual Paulista/ICTP South American
+                  Institute for Fundamental Research, São Paulo SP 01140-070, Brazil
+                  121
+                      University of Cambridge, Cambridge CB2 1TN, UK
+                  122
+                      IISER-Kolkata, Mohanpur, West Bengal 741252, India
+                  123
+                      Rutherford Appleton Laboratory, HSIC, Chilton, Didcot, Oxon OX11 0QX, UK
+                  124
+                      Whitman College, 345 Boyer Avenue, Walla Walla, WA 99362 USA
+                  125
+                      National Institute for Mathematical Sciences, Daejeon 305-390, Korea
+                  126
+                      Hobart and William Smith Colleges, Geneva, NY 14456, USA
+                  127
+                      Janusz Gil Institute of Astronomy, University of Zielona Góra, 65-265 Zielona
+                  Góra, Poland
+                  128
+                      Andrews University, Berrien Springs, 49104, USA
+                  129
+                      Università di Siena, I-53100 Siena, Italy
+                  130
+                      Trinity University, San Antonio, TX 78212, USA
+                  131
+                      University of Washington, Seattle, WA 98195, USA
+                  132
+                      Kenyon College, Gambier, OH 43022, USA
+                  133
+                      Abilene Christian University, Abilene, TX 79699, USA
+                  134
+                      Louisiana Tech University, Ruston, LA 71272, USA
+
+                  Received 12 February 2016
+                  Accepted for publication 29 April 2016
+                  Published 6 June 2016
+
+                  Abstract
+                  On 14 September 2015, a gravitational wave signal from a coalescing black
+                  hole binary system was observed by the Advanced LIGO detectors. This paper
+                  describes the transient noise backgrounds used to determine the signiﬁcance of
+                  the event (designated GW150914) and presents the results of investigations
+                  into potential correlated or uncorrelated sources of transient noise in the
+                  detectors around the time of the event. The detectors were operating nominally
+                  at the time of GW150914. We have ruled out environmental inﬂuences and
+                  non-Gaussian instrument noise at either LIGO detector as the cause of the
+                  observed gravitational wave signal.
+
+                  Keywords: gravitational waves, detector characterization, GW150914
+
+
+
+135
+      Deceased, May 2015.
+136
+      Deceased, March 2015.
+137
+      Deceased, May 2012.
+
+               Original content from this work may be used under the terms of the Creative Commons
+               Attribution 3.0 licence. Any further distribution of this work must
+maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+
+                                                  9
+Class. Quantum Grav. 33 (2016) 134001                                                              B P Abbott et al
+
+
+                  (Some ﬁgures may appear in colour only in the online journal)
+
+
+1. Introduction
+
+A gravitational wave signal, denoted GW150914, has been detected by the Advanced LIGO
+detectors [1]. The recovered waveform indicated the source was a binary black hole system
+                              +5            +4                                          +160
+with component masses 36-       4 M and 29-4 M, which coalesced at a distance of 410-180 Mpc
+away from Earth. The signiﬁcance of the GW150914 event was measured to be greater than
+5.1 σ, corresponding to a false-alarm rate of less than 1 event per 203 000 years [1]. The
+event, lasting 0.2 s in Advanced LIGO’s sensitive frequency range, was detected in inde-
+pendent searches for modeled compact binary coalescences (CBCs) and for unmodeled
+gravitational wave bursts [2, 3].
+     The US-based detectors, in Hanford, Washington (H1) and in Livingston, Louisiana (L1)
+jointly comprise the Laser Interferometer Gravitational-wave Observatory (LIGO). The
+detectors are designed to measure spacetime strain induced by passing gravitational waves
+using a modiﬁed Michelson interferometer with 4km length arms, as described in [4–6]. The
+detectors were operating in their nominal conﬁguration at the time of GW150914. The
+corresponding detector sensitivity is shown in ﬁgure 1; both detectors achieved a best sen-
+sitivity of ∼10−23 Hz-1 2 between roughly 50 and 300 Hz. Peaks in the strain-equivalent
+noise amplitude spectral density are due largely to mechanical resonances, mains power
+harmonics, and injected signals used for calibration. Non-stationarity in the detector noise
+manifests as variations in the level and shape of these sensitivity curves over time.
+     Even in their nominal state, the detectors’ data contain non-Gaussian noise transients
+introduced by behavior of the instruments or complex interactions between the instruments
+and their environment. For LIGO, the fundamental signature of a transient gravitational wave
+signal is a near-simultaneous signal with consistent waveforms in the two detectors. The rate
+of coincident noise transients between the independent detector data sets is estimated by the
+astrophysical searches using time-shift techniques [2, 3]. A common time-shift method is to
+shift the data of one detector relative to the other detector’s data by a time interval sig-
+niﬁcantly greater than 10ms, the maximum difference in signal arrival time between
+detectors. Coincident triggers in time-shifted data yield a distribution of background triggers
+produced solely by the chance coincidence of transient noise. This time-shifting of the data is
+performed many times to obtain a representative estimate of the expected rate of background
+triggers, as detailed in [2, 7]. The signiﬁcance of a gravitational wave event is a measure of
+the probability that it is a false detection due to coincident noise. We study the characteristics
+of background triggers as well as correlations between the gravitational wave strain data and
+instrument or environment signals to guide further detector improvements and increase the
+sensitivity of the searches.
+     GW150914 occurred on 14 September 2015 09:50:45 UTC, 28 days into the eighth
+engineering run (ER8)138, 3 days into stable data collection with an accurate calibration, and 4
+days preceding the scheduled start of the ﬁrst observing run (O1).
+     After the event was identiﬁed as a highly signiﬁcant candidate, the software and hard-
+ware conﬁguration of each LIGO detector was held ﬁxed until enough coincident data had
+been collected to set a sufﬁciently accurate upper bound on the false-alarm rate using the
+138
+    Engineering runs 1–7 served to test hardware and software infrastructure from the stability of instrument
+performance to the output of the astrophysical searches. ER8 was the ﬁnal engineering run, intended to provide a
+gradual transition between a test of the mature instrument and search conﬁgurations and the continuous operation of
+an observing run.
+
+                                                        10
+Class. Quantum Grav. 33 (2016) 134001                                                      B P Abbott et al
+
+
+
+
+                  Figure 1. The average measured strain-equivalent noise, or sensitivity, of the Advanced
+                  LIGO detectors during the time analyzed to determine the signiﬁcance of GW150914
+                  (12 September to 20 October 2015). LIGO-Hanford (H1) is shown in red, LIGO-
+                  Livingston (L1) in blue. The solid traces represent the median sensitivity and the
+                  shaded regions indicate the 5th and 95th percentile over the analysis period. The
+                  narrowband features in the spectra are due to known mechanical resonances, mains
+                  power harmonics, and injected signals used for calibration [4–6].
+
+
+time-shift technique described above. It took roughly six weeks to collect the required ∼16 d
+of coincident data because low noise operation of the detectors is disrupted by noisy envir-
+onmental conditions (such as storms, earthquakes, high ground motion, or anthropogenic
+noise sources). During this six week period we only performed non-invasive maintenance that
+was required for instrument stability.
+     The signiﬁcance of GW150914 was calculated using data taken from 12 September 2015
+00:00 through 20 October 2015 13:30 UTC. This data set was analyzed after removing time
+segments during which an identiﬁed instrumental or environmental noise source coupled to
+the gravitational wave strain signal. At these times, any triggered output of the astrophysical
+searches would likely be due to noise. These data quality vetoes were built on detector
+characterization efforts in earlier stages of testing and commissioning of the Advanced LIGO
+detectors, as reported in [8].
+     This paper summarizes detector characterization techniques for identiﬁcation of transient
+noise (section 2). We then present examples of transient noise couplings that can impact the
+detectors (section 3) and discuss techniques used to mitigate the impact of known noise
+sources (section 4). We show that the selected analysis period provides an accurate estimate
+of the signiﬁcance of GW150914 reported in [1] by discussing the stability of the search
+backgrounds, and presenting the impact of applied data quality vetoes relevant to GW150914
+(section 5). We also detail the speciﬁc checks performed to rule out an instrumental or
+environmental noise-transient origin for GW150914, including potentially correlated noise
+sources such as global magnetic noise that would not be captured by time-shift background
+estimation techniques (section 6). Similar studies were also performed for the second most
+signiﬁcant event in the CBC search over the analysis period, designated LVT151012139,
+observedwith a false alarm probability of ∼2% [1, 2, 9].
+
+139
+      LIGO-Virgo Trigger (LVT) 151012 (12 October 2015).
+
+                                                    11
+Class. Quantum Grav. 33 (2016) 134001                                                  B P Abbott et al
+
+
+2. Identifying noise sources
+
+In addition to the gravitational wave strain data, h(t), each of the LIGO detectors also records over
+200 000 auxiliary channels that monitor instrument behavior and environmental conditions. These
+channels witness a broad spectrum of potential coupling mechanisms, useful for diagnosing
+instrument faults and identifying noise correlations. Examples of instrument witness channels
+include measured angular drift of optics, light transmitted through a mirror as detected by a set of
+photodiodes, and actuation signals used to control optic position in order to maintain optical
+cavity resonance. In addition to candidate gravitational wave events, we study background trig-
+gers for correlation with trends or coincident transient noise in auxiliary channels on the broad
+scale of hours to days. We also identify correlations on the order of the duration of transient
+astrophysical signals; a fraction of a millisecond to a few seconds. Systematic correlations are
+used to generate data quality vetoes used by the astrophysical searches to reduce the background,
+as described in appendix A.
+      An important set of auxiliary channels are the physical environment monitor (PEM) sensors,
+which monitor the local surroundings for potential disturbances that may affect the gravitational
+wave strain data, such as motion of the ground or optics tables, magnetic ﬁeld variations, acoustic
+disturbances, or potentially, cosmic ray showers [10]. A PEM sensor array is distributed
+throughout each detector site such that external environmental disturbances that could inﬂuence
+the detectors are witnessed with a signiﬁcantly higher signal-to-noise ratio (SNR) in the PEM
+sensors than in h(t). The PEM sensors are detailed in appendix B.
+      The relationship between environmental noise as witnessed by the PEM sensor array and the
+gravitational wave strain signal h(t) is investigated using injection studies, where an intentional
+stimulus is introduced and the responses of both PEM sensors and the instrument are analyzed.
+These injections ensure that the environmental sensors are more sensitive to environmental
+disturbances than the detector is, and also quantify the coupling between the environment and h(t).
+Figure 2 illustrates a magnetic ﬁeld injection test at the LIGO-Hanford detector that measured
+magnetic ﬁeld coupling to h(t) as well as the response of the local magnetometer to the injected
+ﬁeld. The frequency-dependent coupling between the local magnetic ﬁeld and h(t) can be cal-
+culated from these measurements and used to accurately predict the response of h(t) to the
+presence of a magnetic ﬁeld, as witnessed by the local magnetometers. Figure 2 shows an
+injection performed at one of the strongest coupling locations, in the building containing the beam
+splitter and most interferometer optics. Other magnetic ﬁeld injection measurements identical to
+this test were also conducted for other locations throughout the detector site. Similar injection
+studies were also conducted for radio, acoustic, and mechanical vibration sources.
+
+
+3. Potential noise sources
+
+Transient noise in h(t) must occur within the frequency range targeted by the transient
+astrophysical searches to affect the background. This range is dictated by the equivalent strain
+noise of the detectors, as shown in ﬁgure 1 for the Hanford and Livingston detectors during
+the analysis period.
+     Motivated by this sensitivity curve, the transient astrophysical searches generally limit
+the search frequency range to above 30 Hz and below 2–3 kHz, or roughly the human-audible
+range. For example, a binary black hole signal like GW150914 is expected to have power
+measurable by the Advanced LIGO detectors between roughly 35 and 250 Hz and sources of
+short-duration noise with similar frequency content could impact the background estimation
+of such events.
+
+                                                 12
+Class. Quantum Grav. 33 (2016) 134001                                                       B P Abbott et al
+
+
+
+
+                 Figure 2. Noise coupling example: determining magnetic ﬁeld coupling for a location
+                 at LIGO-Hanford. The top panel shows the output of a magnetometer installed in the
+                 corner station (see ﬁgure B1) during the injection of a series of single frequency
+                 oscillating magnetic ﬁelds at 6 Hz intervals (in red) and at a nominally quiet time (in
+                 blue). The middle panel shows h( f ) during this test (in red) and during the same
+                 nominally quiet time (in blue). The heights of the induced peaks in h( f ) can be used to
+                 determine the magnetic coupling (in m T−1) at those frequencies, as shown in the
+                 bottom panel. The points in the bottom panel above 80 Hz were determined in a
+                 different test with a stronger magnetic ﬁeld needed to produce discernible peaks in
+                 h( f ). The green points in the middle panel are an estimate of the contribution to h( f )
+                 from the ambient magnetic noise during the nominally quiet time, calculated using the
+                 coupling function from the bottom panel. Injection tests also induced strong magnetic
+                 ﬁelds above 200Hz. At higher frequencies, coupling was so low that the injected ﬁelds
+                 did not produce a response in h( f ), but were used to set upper limits on the coupling
+                 function. This ﬁgure only shows data for one (typical) location, but similar injections
+                 were repeated at all locations where magnetic coupling might be of concern.
+
+3.1. Uncorrelated noise
+
+The following are examples of uncorrelated local noise features anticipated to be of particular
+interest or known to have a signiﬁcant impact on the gravitational wave search backgrounds.
+The contribution of any uncorrelated noise sources is well estimated using time shifts.
+  • Some anthropogenic noise sources are likely to produce short duration transients in h(t),
+    such as human activity within one of the rooms that houses the vacuum chambers or
+
+                                                    13
+Class. Quantum Grav. 33 (2016) 134001                                                       B P Abbott et al
+
+
+
+
+                 Figure 3. A normalized spectrogram of the LIGO-Livingston h(t) channel at the time of
+                 a blip transient. The color scale indicates excess signal energy of data normalized by an
+                 estimated power spectral density.
+
+
+    infrequent strong ground motion or noise from other nearby locations. To reduce such
+    vibrational or acoustic noise, detector staff do not enter the rooms containing the optical
+    components of the detectors when the detectors are taking data. Any anthropogenic noise
+    that could inﬂuence the detector is monitored by an array of accelerometers,
+    seismometers, and microphones.
+  • Earthquakes can produce ground motion at the detectors with frequencies from
+    approximately 0.03 to 0.1 Hz or higher if the epicenter is nearby [10]. R-waves, the
+    highest amplitude component of seismic waves from an earthquake [11], are the most
+    likely to adversely impact data quality by rendering the detectors inoperable or inducing
+    low frequency optic motion that up-converts to higher frequencies in h(t) via mechanisms
+    such as bilinear coupling of angular motion or light scattering [12]. A network of
+    seismometers installed at the LIGO detectors can easily identify earthquake disturbances.
+  • Radio frequency (RF) modulation sidebands are used to sense and control a variety of
+    optical cavities within the detector. Two modulations are applied to the input laser ﬁeld at
+    9 and 45 MHz [6]. Since the beginning of the analysis period, sporadic periods of a high
+    rate of loud noise transients have been observed at LIGO-Hanford due to a fault in the
+    45 MHz electro-optic modulator driver system, which then couples to the gravitational
+    wave channel between 10 and 2000 Hz, covering the entire frequency range analyzed by
+    the CBC searches. Data associated with this electronic fault were vetoed and not
+    analyzed. The engineering of this veto, as applied to the GW150914 analysis period, is
+    detailed in appendix A.
+  • Blip transients are short noise transients that appear in the gravitational wave strain
+    channel h(t) as a symmetric ‘teardrop’ shape in time–frequency space, typically between
+    30 and 250 Hz, with the majority of the power appearing at the lowest frequencies, as
+    seen in ﬁgure 3. They appear in both detectors independently with modest amplitude. The
+    single detector burst identiﬁcation algorithm Omicron, which identiﬁes excess power
+    transients using a generic sine-Gaussian time–frequency projection [13, 14], will resolve
+    such noise transients with an SNR ratio of 10–100. No clear correlation to any auxiliary
+    channel has yet been identiﬁed. As a result, there is currently no veto available to remove
+    these noise transients from the astrophysical searches. Blip transients contribute to some
+
+
+                                                   14
+Class. Quantum Grav. 33 (2016) 134001                                                            B P Abbott et al
+
+
+      of the most signiﬁcant background triggers in both the unmodeled burst and modeled
+      CBC searches. The noise transient shown in ﬁgure 3 is one example140.
+      The impact of noise sources on the astrophysical searches is discussed in section 5.2.
+
+
+3.2. Correlated noise
+
+Noise sources that may affect both detectors almost simultaneously could potentially imitate a
+gravitational wave event and would not be captured by time shifts in the search background
+estimation.
+     Potential electromagnetic noise sources include lightning, solar events and solar-wind
+driven noise, as well as RF communication. If electromagnetic noise were strong enough to
+affect h(t), it would be witnessed with high SNR by radio receivers and magnetometers.
+     Lightning strikes occur tens of times per second globally. They can excite magnetic
+Schumann resonances, a nearly harmonic series of peaks with a fundamental frequency near
+8 Hz (governed by the light travel time around the earth) [16, 17]. However, the magnetic
+ﬁeld amplitudes produced by Schumann resonances are of the order of a picotesla; too small
+to produce strong signals in h(t) (see ﬁgure 2) [18].
+     Nearby individual lightning strikes can induce transient noise in h(t) via audio frequency
+magnetic ﬁelds generated by the lightning currents. However, even large strikes do not
+usually produce ﬁelds strong enough to be detected by the ﬂuxgate magnetometers at both
+detectors simultaneously.
+     Electromagnetic signals in the audio-frequency band are also produced by human and
+solar sources, including solar radio ﬂares and currents of charged particles associated with the
+solar wind. The strongest solar or geomagnetic events during the analysis period were studied
+and no effect in h(t) was observed at either detector.
+     Electromagnetic ﬁelds that are outside the audio-frequency detection band are a potential
+concern because the LIGO detectors use RF modulation and demodulation for optical cavity
+control and because of the possibility of accidental demodulation with oscillators in the
+electronics systems. RF coupling measured during injection tests indicated that background
+RF ﬁelds were at least two orders of magnitude too small to inﬂuence the detector signal. The
+strongest coupling was found to be at the 9 and 45 MHz modulation frequencies used for
+control of optical cavities. These frequencies are monitored at both detectors with radio
+receivers that were at least two orders of magnitude more sensitive to ﬂuctuations than the
+detector.
+     Cosmic ray showers produce electromagnetic radiation and particle cascades when a
+highly energetic cosmic ray enters the Earth’s atmosphere [19]. For even the most energetic
+showers, the cosmic ray ﬂux drops effectively to zero within roughly 10 km of the axis of
+motion of the original collided particle [20], making coincident observation of a cosmic ray
+shower between the two detectors highly unlikely. As a precaution, a cosmic-ray detector is
+monitored at LIGO-Hanford; no coupling between cosmic ray particles and h(t) has been
+observed.
+
+
+
+
+140
+    The spectrograms shown in ﬁgures 3, 10, and 13 are generated using a sine-Gaussian basis [15] instead of the
+sinusoidal basis of a traditional fast-Fourier transform.
+
+                                                      15
+Class. Quantum Grav. 33 (2016) 134001                                                B P Abbott et al
+
+
+4. Mitigating noise sources
+
+Ideally, when a noise source is identiﬁed, the instrument hardware or software is modiﬁed to
+reduce the coupling of the noise to h(t) such that it no longer impacts astrophysical searches.
+If mitigating the noise source is not viable, as in the case of data collected prior to an
+instrumental improvement, periods of time in which there are signiﬁcant problems with the
+quality of the data are omitted, or vetoed, from transient gravitational wave searches through a
+procedure similar to those utilized in previous LIGO analyses [21].
+     There are two different types of data quality products that can be applied as vetoes. Data
+quality ﬂags typically exclude periods of data on the order of seconds to hours when some
+reproducible criterion associated with known noise couplings is met [21–24]. For example, a
+data quality ﬂag might be deﬁned for periods when any of the photodiodes used to sense the
+laser ﬁeld in the detector were overﬂowing their analog-to-digital converters. Data quality
+triggers are short duration vetoes generated by algorithms that identify signiﬁcant statistical
+correlations between a transient in h(t) and transient noise in auxiliary channels [25–28].
+     Data quality products are applied as vetoes in different categories that depend on the
+severity of the problem or the impact of individual data quality products on a search’s
+background. Data quality ﬂags used in category 1 collectively indicate times when data
+should not be analyzed due to a critical issue with a key detector component not operating in
+its nominal conﬁguration. Since category-1-ﬂagged times indicate major known problems
+with an instrument they are identically deﬁned across all transient searches. Data quality ﬂags
+used in category 2 collectively indicate times when a noise source with known physical
+coupling to h(t) is active. Category 2 vetoes are typically applied after the initial processing of
+data for a speciﬁc search. This approach renders more data useable by the searches because
+they require unbroken strides of continuous data of up to 620 s for the coherent burst search
+and up to 2064 s for the CBC searches. There are three considerations for applying a data
+quality product as a category 2 veto to an astrophysical search: the physical noise coupling
+mechanism must be understood, the associated veto must have a demonstrated advantageous
+effect on the background of that search, and the veto must be safe.
+     The safety of a veto is a measure of the likelihood that the veto criteria would acci-
+dentally remove a true gravitational wave signal. Veto safety is measured using hardware
+injection tests, where a signal is injected into h(t) by inducing motion of the optics
+[25, 26, 29]. If any auxiliary channels witness a corresponding response to a number of
+injected signals greater than expected by chance, these channels are considered unsafe and are
+not used in the deﬁnition of any applied veto.
+     The effectiveness of each data quality product in reducing the background is measured by
+the ratio of its efﬁciency, or the fraction of background triggers it removes from a search, to its
+introduced deadtime, or the fraction of time a particular ﬂag will remove from the total
+duration of the set of analyzable data. Data quality ﬂags used as category 2 vetoes have an
+efﬁciency-to-deadtime ratio for high SNR triggers signiﬁcantly greater than 1, or the value
+expected for random behavior. An example is described in appendix A.
+     A third veto category (category 3), applied in the same way as category 2, is generally
+reserved for data quality triggers, which are statistically generated, and data quality ﬂags
+where the coupling mechanism is not understood.
+     During the GW150914 analysis period, data quality triggers were applied as category 3
+by burst searches. Times during hardware injection tests were also ﬂagged and removed from
+the transient searches.
+     Modeled CBC searches, which use matched ﬁltering techniques [2], apply additional
+mitigation methods to target loud noise transients with a duration on the order of a second or
+
+                                                16
+Class. Quantum Grav. 33 (2016) 134001                                                   B P Abbott et al
+
+
+
+
+                 Figure 4. The maximum sensitivity of LIGO-Hanford (red) and LIGO-Livingston
+                 (blue) during the analyzed period (12 September to 20 October 2015) to a binary black
+                 hole system with the same observed spin and mass parameters as GW150914 for
+                 optimal sky location and source orientation and detected with an SNR of 8. Each point
+                 was calculated using the PSD as measured for each analysis segment (2048 s) of the
+                 CBC search. The times of events GW150914 and LVT151012 are indicated with
+                 vertical dashed and dotted–dashed lines respectively. The LIGO-Livingston detector
+                 entered observation mode roughly 30 min prior to GW150914 after completing PEM
+                 injection tests in a stable, operational state. The LIGO-Hanford detector had been in
+                 observation mode for over an hour.
+
+
+less that are particularly damaging. An accurate power spectral density (PSD) estimate is
+required to calculate the amount of signal power that matches a template waveform. Con-
+sequently, noise transients with a large amount of broadband power can corrupt the analyzed
+data up to the duration of the strain-equivalent noise PSD estimate, ±8 s from the time of the
+noise transient. Additionally, a loud, short-duration noise transient can act as a delta function,
+which may imprint the impulse response of the matched ﬁlter on the output data, generating
+triggers. As a result, before analyzing the data the CBC searches apply a technique called
+gating that smoothly rolls the input data stream off to zero for short-duration excursions
+identiﬁed as too loud to be consistent with an astrophysical signal [2].
+
+
+5. Transient search backgrounds
+
+The data set used to calculate the signiﬁcance of GW150914 is appropriate in both the
+stability of the search backgrounds over the analysis period and the judicious application of
+data quality vetoes.
+
+5.1. Stability of the period analyzed for GW150914
+
+To illustrate the level of variability of detector performance over the several weeks of data
+collected for the analyzed time, ﬁgure 4 shows the maximum sensitive distance of each of the
+detectors for the coalescence of a binary black hole system with the same spin and mass
+parameters as GW150914 in the detector frame (70 M, 0.7). This is calculated as the
+distance from Earth at which the coalescence of a binary object pair produces an SNR of 8 in
+a single detector using matched ﬁltering, assuming optimal sky location and source orien-
+tation. LIGO-Hanford had a mean maximum sensitive distance to GW150914-like signals of
+1906 Mpc during the analysis period, and LIGO-Livingston had a mean of 1697 Mpc.
+     LIGO-Hanford’s maximum sensitive distance exhibited a 90% range of ∼1800–2000
+Mpc, and LIGO-Livingston’s a 90% range of ∼1500–1900, which was sufﬁciently stable to
+provide a reliable estimate of the CBC search background throughout the analysis period.
+
+                                                  17
+Class. Quantum Grav. 33 (2016) 134001                                                             B P Abbott et al
+
+
+
+
+                  Figure 5. The rate of single interferometer background triggers in the CBC search for
+                  H1 (above) and L1 (below), where color indicates a threshold on the detection statistic,
+                  c 2 -weighted SNR. Each point represents the average rate over a 2048 s interval. The
+                  times of GW150914 and LVT151012 are indicated with vertical dashed and dotted–
+                  dashed lines respectively.
+
+
+
+
+                  Figure 6. The behavior of cWB background triggers in frequency and coherent network
+                  SNR over the duration of the analysis period (right) and the frequency distribution of
+                  these triggers by week from 12 September to 20 October 2015 (left). For each time-
+                  shifted background trigger, the time for the Livingston detector is indicated. The time
+                  of GW150914, recovered with a coherent network SNR of 20, is indicated with a
+                  dashed vertical line in the right panel. (LVT151012 was not identiﬁed by cWB.)
+                  Overall, the background distribution is consistent throughout the analysis period.
+
+
+These small variations are due to a variety of ﬂuctuations in the detectors and their
+environment, such as optic alignment variations or changing low frequency ground motion.
+Figure 5 shows the single-interferometer background trigger rate over time for the PyCBC
+search [7] with two different thresholds on the detection statistic, c 2 -weighted SNR141
+[2, 30, 31]. Triggers with a c 2 -weighted SNR  6.5 (shown in green) comprise the bulk of the
+141
+   c 2 -weighted SNR is the CBC detection statistic, where the SNR of a trigger is downweighted if there is excess
+power which does not match the template waveform.
+
+                                                       18
+Class. Quantum Grav. 33 (2016) 134001                                                    B P Abbott et al
+
+
+
+
+                 Figure 7. The impact of data-quality vetoes on the CBC background trigger distribution
+                 for (a) LIGO-Hanford and (b) LIGO-Livingston. The single-detector c 2 -weighted SNR
+                 of GW150914 is indicated for each detector with a dashed line (19.7 for Hanford and
+                 13.3 for Livingston), and for event LVT151012 with a dot-dashed line (6.9 for Hanford
+                 and 6.7 for Livingston).
+
+
+distribution and indicate the overall trigger rate from the search: ∼ 1–10 Hz. Triggers with
+c 2 -weighted SNR  8 (shown in blue) are fairly rare, typically showing up at a rate < 0.01 Hz
+during the analysis period.
+      The burst search background was also stable throughout the analysis containing
+GW150914. Figure 6 shows the behavior of background triggers from the coherent all-sky
+burst search cWB (coherent WaveBurst) [32, 33] during the analysis period. In contrast to the
+single-interferometer CBC triggers shown in ﬁgure 5, the coherent burst search requires
+coherent signal between multiple detectors to produce triggers, so the cWB background
+distribution is generated using time-shifted data. The main features of the background remain
+constant throughout the analyzed six weeks, particularly the domination of lower frequency
+triggers. Week 6 shows a small excess of triggers, ∼ 3% of total triggers, at lower than 60 Hz,
+which is below the majority of the power in event GW150914.
+      Variations in the environmental conditions and instrumental state throughout the analysis
+time, as captured in the range variation seen in ﬁgure 4, did not have a signiﬁcant impact on
+the PyCBC or cWB background distributions.
+
+
+5.2. The impact of data quality flags on the transient searches
+
+Data quality ﬂags were generated independently for each detector in response to instrumental
+problems that demonstrated a well-deﬁned, repeatable correlation with transient noise in h(t).
+Figure 7 shows the CBC background trigger distributions from each detector with and
+without data quality products applied. The LIGO-Hanford background distribution was
+dramatically improved by the application of data quality vetoes, dominated by the effect of a
+single data quality ﬂag. This ﬂag was designed to indicate a fault in the phase modulation
+system used to create optical cavity control feedback signals, as discussed in appendix A.
+LIGO-Livingston exhibits a longer tail of unvetoed background events which is largely
+composed of the blip noise transients discussed in section 3. The total time removed from the
+CBC search by vetoes is summarized for each detector by veto category in table 1.
+     For GW150914, the reported false-alarm probability was not signiﬁcantly affected by
+these data quality vetoes. GW150914 was the loudest recovered event during the analysis
+
+                                                  19
+Class. Quantum Grav. 33 (2016) 134001                                                       B P Abbott et al
+
+
+
+
+                 Figure 8. The impact of data-quality vetoes and signal consistency requirements on the
+                 background trigger distribution from the cWB search for gravitational-wave bursts by
+                 coherent network SNR. The multi-detector coherence required by cWB greatly reduces
+                 the rate of outlier events relative to the single-detector triggers shown in ﬁgure 9. Note
+                 that the background rate is much lower than for single-interferometer triggers because it
+                 is normalized by the entire duration of the time-shifted analysis, not only the analysis
+                 period. The detected coherent network SNR of GW150914 is indicated with a dashed
+                 line. Note the background distributions shown here were selected to illustrate the effect
+                 of data quality vetoes and differ from those in ﬁgure 4 of [1].
+
+
+                 Table 1. The deadtime introduced by each data quality (DQ) veto category, as dis-
+                 cussed in section 4, for the CBC search during the analyzed period for LIGO-Hanford
+                 (left) and LIGO-Livingston (right).
+                                Hanford
+                 DQ veto         Total           % of total
+                 category     deadtime (s)     coincident time
+                 1                73446            4.62%
+                 2                 5522            0.35%
+
+                               Livingston
+                 DQ veto         Total           % of total
+                 category     deadtime (s)     coincident time
+                 1                      1066       0.07%
+                 2                        87       0.01%
+
+
+
+period—signiﬁcantly louder than every background event even without data quality products
+applied.
+     For less signiﬁcant triggers, the application of data quality vetoes is more important [34].
+As an example, the false-alarm probability of the second most signiﬁcant trigger
+(LVT151012) was 2%. Without the inclusion of data quality vetoes, the false-alarm prob-
+ability would have been 14%, increased by roughly a factor of 7.
+     Figure 8 shows the impact of data-quality vetoes on the coherent burst search back-
+ground, as well as the signal-consistency cut that requires resolved signals to have a time–
+frequency morphology consistent with expected astrophysical sources [3]. The data quality
+ﬂag with the highest efﬁciency-to-deadtime ratio for the coherent burst search background
+indicated large excursions in h(t). This effective veto was deﬁned using digital-to-analog
+
+                                                    20
+Class. Quantum Grav. 33 (2016) 134001                                                 B P Abbott et al
+
+
+
+
+                 Figure 9. The impact of data-quality vetoes on the single-detector burst triggers
+                 detected by the Omicron burst algorithm for (a) LIGO-Hanford and (b) LIGO-
+                 Livingston. The SNR of GW150914 in each detector is indicated with a dashed line.
+
+
+                 Table 2. The deadtime introduced by each data quality (DQ) veto category for the
+                 coherent burst search during the analyzed period for LIGO-Hanford (left) and LIGO-
+                 Livingston (right).
+                                Hanford
+                 DQ veto         Total           % of total
+                 category     deadtime (s)     coincident time
+                 1                73446            4.62%
+                 2                 1900            0.12%
+                 3                12815            0.81%
+
+                               Livingston
+                 DQ veto         Total           % of total
+                 category     deadtime (s)     coincident time
+                 1                      1066       0.07%
+                 2                       736       0.05%
+                 3                      1319       0.08%
+
+
+overﬂows of the optic motion actuation signal used to stabilize the differential arm motion of
+the interferometer. This veto removed three of the loudest cWB background triggers during
+the analysis period. The remaining outliers with vetoes applied are blip-like noise transients of
+unknown instrumental origin.
+     The total coincident time removed by each veto category from the burst search is
+summarized for each detector in table 2. Category 1 was deﬁned identically between the burst
+and CBC searches, but there were some differences in the deﬁnition of category 2 largely due
+to differences in the observed impact of individual data quality products on the searches. For
+example, the CBC search used a data quality ﬂag indicating periods of excess 10–30 Hz
+ground motion at LIGO-Hanford at category 2, but it was not applied to the burst search
+because it did not have a signiﬁcant impact. The coherent burst search also applied a set of
+data quality triggers [25] at category 3, whereas the CBC search did not ﬁnd this data quality
+product effective in reducing the background. A complete description of all data quality
+vetoes applied to the transient searches during the analysis period is reported in [35].
+
+                                                    21
+Class. Quantum Grav. 33 (2016) 134001                                                        B P Abbott et al
+
+
+
+
+                 Figure 10. Normalized spectrograms of GW150914 in LIGO-Hanford (left) and LIGO-
+                 Livingston (right) h(t) data with the same central GPS time. The data at both detectors
+                 exhibited typically low levels of noise around the time of the event; the signal, offset by
+                 ∼7ms between detectors, was recovered by a matched-ﬁlter CBC search with a
+                 combined detector signal-to-noise ratio of 24 [1, 2], by the coherent burst search with a
+                 coherent network SNR of 20 [3], and by Omicron with a single-detector SNR of 12 in
+                 Hanford and 9 in Livingston. The time–frequency morphology of the event is distinct
+                 from the known noise sources discussed in section 3.
+
+
+     Figure 9 shows the effect of data quality vetoes on Omicron triggers from each detector.
+Since ﬂags are tuned for speciﬁc problems at each detector, the impact on single-detector
+Omicron triggers is much more apparent than on the coherent burst search background in
+ﬁgure 8, where the search requirement of a high degree of signal correlation between multiple
+detectors is effective in reducing the background.
+     Figure 9(a) shows that the same category 1 data quality veto that dominated the reduction
+in the LIGO-Hanford CBC background distribution only impacted noise transients up to an
+SNR of roughly 100. The higher SNR Omicron triggers vetoed at category 2 from both
+detectors are mostly large excursions in h(t) that are witnessed by overﬂows in the digital-to-
+analog conversion of the actuation signal controlling major optics, as mentioned for a data
+quality ﬂag used effectively at category 2 for the coherent burst search. Blip noise transients
+are the main contributor to the unvetoed high SNR tail at both detectors along with
+60–200 Hz non-stationarity that was persistent throughout the analysis period at LIGO-
+Livingston with an undetermined instrumental coupling.
+
+
+6. Transient noise around the time of GW150914
+
+The GW150914 event produced a strong gravitational wave signal in the Advanced LIGO
+detectors that shows the expected form of a binary black hole coalescence, as shown in
+ﬁgure 10 [1, 36]. Immediately around the event the data are clean and stationary.
+    Even though the routine data quality checks did not indicate any problems with the data,
+in-depth checks of potential noise sources were performed around the time of GW150914.
+Potential noise couplings were considered from sources internal to the detector and local to
+each site, as well as common, coincident sources external to the detectors. All checks returned
+
+                                                    22
+Class. Quantum Grav. 33 (2016) 134001                                              B P Abbott et al
+
+
+negative results for any pollution or interference large enough to have caused GW150914.
+Activities of personnel at the detectors, both locally and via remote internet connections, were
+conﬁrmed to have no potential to induce transient noise in h(t). Because GW150914 occurred
+during the early morning hours at both detectors, the only people on-site were the control
+room operators. Signs of any anomalous activity nearby and the state of signal hardware
+injections were also investigated. These checks came back conclusively negative [37]. No
+data quality vetoes were active within an hour of the event. Rigorous checks of the data
+calibration were also performed [38].
+     The results of a key subset of checks intended to demonstrate nominal detector perfor-
+mance, quiet environment behavior, and clean data quality around the event are reported here.
+     For example, the U S Geological Survey [39] reported two magnitude 2.1 earthquakes
+within 20 min of GW150914; one with an epicenter off the coast of Alaska and another 70
+miles south–west of Seattle. The earthquakes produced minimal vertical ground motion at
+0.03–0.1 Hz at the time of arrival; roughly 10 nm s−1 as measured by local seismometers at
+both detectors, which is an order of magnitude too small to produce an impact on the
+detector data.
+
+
+6.1. Checks for potentially coincident noise sources
+
+The primary means of detecting the rare electromagnetic events that could conceivably
+produce coincident noise between the detectors are the array of magnetometers and radio
+receivers at each detector. These and all other PEM sensors were checked for 1 s around the
+time of GW150914 independently of other coincident noise investigations. Any PEM channel
+exhibiting power in the frequency band of GW150914 in excess of the expected maximum of
+Gaussian noise in a 1000 s interval was further examined. Two magnetometers at the
+Livingston detector sensitive to potential global coincident ﬁelds exhibited excess power at
+least 40 times too small to produce an event with the amplitude of GW150914. No excess
+power was observed in any radio receivers.
+     Given the global rate of lightning strikes, some coincidence with GW150914 is expected.
+The VAISALA GLD360 Global Lightning Dataset reported approximately 60 strikes globally
+during the second containing GW150914 [40, 41]. One very strong lightning strike, with a
+peak current of about 500 kA, occurred over Burkina Faso (roughly 9200 km from Livingston
+and 11 000 km from Hanford). Fluxgate magnetometers indicate that magnetic disturbances at
+the LIGO detectors produced by coincident lightning strikes were at least 3 orders of mag-
+nitude too small to account for the amplitude of GW150914.
+     The PEM sensor network would easily detect any electromagnetic signal that would
+induce a transient in h(t) with the same amplitude as GW150914. However, for redundancy,
+external observatories were also checked for natural or human-generated electromagnetic
+signals [42–50] that coincided with GW150914. Geomagnetic signals at the time of the strike
+were estimated to produce h(t) noise roughly 8 orders of magnitude smaller than the
+GW150914 signal at 100Hz.
+     Although cosmic ray events are not expected to produce coincidences between detectors,
+the cosmic ray detector at LIGO-Hanford detected no events coincident with GW150914.
+Additionally, cosmic ray rates at the LIGO-Hanford site and external detectors around the
+world [51, 52] were low and exhibited no unusual ﬂuctuations at the time of the event.
+
+
+
+                                               23
+Class. Quantum Grav. 33 (2016) 134001                                                B P Abbott et al
+
+
+
+
+                 Figure 11. A normalized spectrogram centered around the time of GW150914 of a
+                 Streckeisen STS-2 seismometer located near the Y-end test mass. An air compressor
+                 turns on at −75 s and off at +100 s.
+
+
+6.2. Checks of auxiliary channels for noise coincident with GW150914
+
+Three algorithms are used to statistically identify correlations between transient noise iden-
+tiﬁed in auxiliary channels and h(t) for each detector [25–28]. Implementation details differ
+for each algorithm, but all work by deﬁning a measure of correlation and identifying auxiliary
+channels with signiﬁcant correlation relative to chance.
+     All three algorithms were effective in identifying correlations between transients in h(t)
+and auxiliary channels by systematically removing a larger fraction of noise transients than
+the fraction of time removed for the week surrounding GW150914. Over the week sur-
+rounding GW150914, these algorithms successfully removed an average of 6% of noise
+transients at LIGO-Hanford and 2% at LIGO-Livingston for a deadtime of 0.1%, which is
+20–60 times greater than expected for chance coincidences. None of the algorithms found a
+noise correlation within 180 s of the time of the event for LIGO-Livingston or within 11 s of
+the event for LIGO-Hanford.
+     A comprehensive survey of transient excess power in all auxiliary channels was also
+conducted for at least 8 s around GW150914. Although no channel was statistically sig-
+niﬁcant, a few of the transients nearby in time were followed up by hand in greater detail, as
+discussed in section 6.3. None were found to contribute to h(t) in a way that might imitate or
+impact GW150914.
+     As part of a related check, auxiliary channels monitoring the control signals for optic
+motion actuation at both detectors were found to be well within their stable operating range at
+the time of GW150914. Consequently, even if an environmental perturbation were present it
+would not induce a transient in h(t) due to control loop instability.
+
+
+6.3. Vetting of channels with identified excess power near the event time
+
+A by-eye examination of spectrograms of every auxiliary channel identiﬁed a small subset of
+auxiliary channels that exhibited excess power within one second of GW150914, however,
+we found no evidence of noise that could generate GW150914 at either detector. In addition
+to the magnetometer events discussed above in relation to potentially coincident sources,
+there were 4 excess power events identiﬁed in magnetometers that monitor electro-
+magnetically noisy electronics rooms. The observed magnetic ﬁelds would have had to have
+been at least 20 times stronger to account for the amplitude of GW150914 through coupling
+to the electronics. Channels from a seismometer and an accelerometer at LIGO-Hanford and
+two accelerometers at LIGO-Livingston also exhibited excess power. These vibrational
+
+                                                24
+Class. Quantum Grav. 33 (2016) 134001                                                   B P Abbott et al
+
+
+
+
+                 Figure 12. A blip transient in LIGO-Livingston strain data that produced a signiﬁcant
+                 background trigger in the CBC analysis in orange, and the best-match template
+                 waveform (amplitude-scaled for comparison) in black, which exhibits a few more low-
+                 SNR cycles but otherwise quite similar morphology. The best-match waveform for the
+                 GW150914 signal, in gray, is quite distinct from both the blip transient and the
+                 neutron-star-black-hole (NSBH) waveform that most closely matches it, with more than
+                 10 distinct cycles shown and a signiﬁcant increase in frequency over time. All three
+                 time series have the same zero-phase band-pass ﬁlter applied.
+
+
+disturbances were at least 17 times too small to account for the amplitude of GW150914.
+None of the environmental events matched GW150914 in time and frequency behavior.
+     The excess power triggers in the seismometer channels at LIGO-Hanford were likely due
+to a nearby air compressor with degraded vibration isolation that was running about 100 m
+away from optical components during the detection of GW150914. This excess ground
+motion, shown in ﬁgure 11, lasted for approximately three minutes at multiples of about
+14 Hz (28, 42, 56 Hz). During the second containing GW150914, the largest disturbance
+detected by the seismometer (at ∼56 Hz) was at least 30 times too small to account for the
+amplitude of GW150914.
+     There was also excess noise in the Livingston input mode cleaner [6] that was ruled out
+as a potential indication of noise that might mimic GW150914. This noise had time–fre-
+quency morphology that was inconsistent with any potential coupling mechanism. In part-
+icular, all power was below 8Hz and the noise duration was nearly one second. Such a long
+transient would be unlikely to couple from the input mode cleaner to h(t) with duration
+comparable to GW150914 (∼200 ms).
+
+
+6.4. Investigation of noise transients with similar morphology to CBC waveforms
+
+Both detectors occasionally record short noise transients of unknown origin consisting of a
+few cycles around 100Hz, including blip noise transients, discussed in section 3. None have
+ever been observed to occur in coincidence between detectors and follow-up examination of
+many of these transients conﬁrmed an instrumental origin. While these transients are in the
+same frequency band as the candidate event, they have a characteristic time-symmetric
+waveform with signiﬁcantly less frequency evolution, and are thus clearly distinct from the
+candidate event.
+     To illustrate this, ﬁgure 12 shows a blip transient that produced one of the most sig-
+niﬁcant CBC background triggers associated with blip transients (c 2 -weighted SNR  9;
+compare to ﬁgure 7) during the analysis period and the neutron-star-black-hole (NSBH)
+binary template waveform it most closely matched. Although these noise transients do have
+signiﬁcant overlap with regions of the CBC parameter space that produce very short
+
+                                                  25
+Class. Quantum Grav. 33 (2016) 134001                                               B P Abbott et al
+
+
+
+
+                 Figure 13. Normalized spectrograms of LVT151012 in LIGO-Hanford (left) and
+                 LIGO-Livingston (right) h(t) data with the same central GPS time. Note these
+                 spectrograms have a much smaller normalized energy scale than those in ﬁgure 10.
+
+
+waveforms, such as very high total mass binaries with extreme anti-aligned spins, they do not
+have a time domain morphology that matches CBC templates with similar character to
+GW150914.
+     The potential impact of any accidental coincidence between such noise transients on the
+sensitivity of the searches is accounted for in the reported background distribution. No noise
+transients identiﬁed to have similar morphology elements to CBC signals [53], including blip
+transients, produced nearly as high a c 2 -weighted SNR as GW150914.
+
+
+6.5. LVT151012
+
+GW150914 was by far the most signiﬁcant event in all transient search results over the sixteen
+days of analyzed data. The CBC search also identiﬁed the second most interesting event on
+12 October 2015. This trigger most closely matched the waveform of a binary black hole
+                        +18              +4
+system with masses 23-    6 M and 13-5 M, producing a trigger with a false-alarm rate of 1
+event per 2.3 years; far too high to be a strong detection candidate [1, 2, 54].
+     We performed similar in-depth checks of potential noise sources for this trigger. For
+LIGO-Livingston data, LVT151012 is in coincidence with signiﬁcant excess power at 10 Hz
+lasting roughly three seconds, a portion of which can be seen in ﬁgure 13. There is no obvious
+indication of upconversion to the frequency range analyzed by the transient searches, so the
+low frequency noise is not thought to have caused the signal associated with LVT151012 in
+the Livingston detector.
+     The data around this event were found to be signiﬁcantly more non-stationary than those
+around GW150914. The noise transient rate in the hours around LVT151012 was sig-
+niﬁcantly higher than usual at both LIGO detectors, seen in the Omicron trigger rate even on a
+broad time scale for LIGO-Livingston in particular, as illustrated in ﬁgure 14. This was likely
+due to increased low frequency ground motion associated with ocean waves [55]. The ele-
+vated noise transient rate at both sites induced a higher rate of background triggers around the
+time of LVT151012.
+
+                                                26
+Class. Quantum Grav. 33 (2016) 134001                                                       B P Abbott et al
+
+
+
+
+                 Figure 14. The rate of transient noise as witnessed by the single detector burst
+                 algorithm Omicron for the LIGO Hanford (above) and LIGO-Livingston (below)
+                 detectors. Each dot represents the average trigger rate over a 600 second interval. Green
+                 dots show triggers with an SNR above 5, and blue crosses show triggers with an SNR
+                 above 10. Time vetoed from the analysis period is indicated in gray. The time of
+                 GW150914 is indicated with a vertical dashed line and LVT151012 with a dot-
+                 dashed line.
+
+
+
+
+    No detector characterization studies to date indicate that LVT151012 was caused by a
+noise artifact.
+
+
+6.6. Noise transient rate
+
+Figure 14 shows the rate of transient noise in the data as identiﬁed by the single-detector burst
+algorithm Omicron for each of the two detectors over the analyzed period. GW150914 occurs
+during a period when the transient noise rate is low at both detectors, particularly for louder
+transient noise. However, event LVT151012 occurs during a period when the rate of transient
+noise is elevated, likely due to increased seismic noise, as described below.
+     For LIGO-Hanford, major excursions from the normal noise transient rate of ∼0.3 Hz can
+be seen around 3 d into the analysis period due to an electronics failure in the instrumental
+control system; similarly smaller problems are seen in the second and third weeks due to
+problems with high seismic noise, and faulty RF modulation electronics as described in
+appendix A. Periods with a signiﬁcantly elevated noise transient rate at the Hanford detector
+are largely removed from the analyzed period by the category 1 data quality veto associated
+with these faulty electronics. For LIGO-Livingston, a high noise transient rate is observed
+throughout weeks three and four, due in part to poor weather conditions and elevated seismic
+
+
+
+                                                   27
+Class. Quantum Grav. 33 (2016) 134001                                             B P Abbott et al
+
+
+noise. The instrumental coupling was not well enough understood to generate an effective
+data quality veto for this elevated noise.
+
+
+7. Conclusions
+
+At the time of GW150914, the LIGO detectors were operating in a low-noise state with
+nominal environmental and instrumental noise. Following the event, the detectors were
+maintained in the same conﬁguration to ensure that detector changes would not cause
+unanticipated consequences which might bias the background estimation for the event. The
+backgrounds measured by the transient searches were stable throughout this analyzed period.
+Data quality vetoes were produced for each detector in response to instrumental or envir-
+onmental noise sources. We conclude that the selected analysis period provides an accurate
+estimation of the signiﬁcance of GW150914.
+     Additionally, thorough investigations found no evidence that environmental inﬂuences or
+non-Gaussian detector noise at either LIGO site might have caused the observed gravitational
+wave signal GW150914. A detailed study of environmental inﬂuences conclusively ruled out
+all postulated potential sources of correlated detector output at the time of the event, except
+for a binary black hole gravitational wave signal.
+     Characterization of the LIGO detectors via investigations of noise types that most impact
+the astrophysical searches and mitigation of noise couplings will continue to play a critical
+role in gravitational wave astronomy. Reducing the rate of high-signiﬁcance background
+events and increasing search sensitivity is particularly important for near-threshold events
+such as LVT151012. Detector characterization will effectively expand the range of astro-
+physical sources that the gravitational wave detectors are sensitive to, providing a sig-
+niﬁcantly greater number, and perhaps also variety, of events from which we can draw
+conﬁdent physical inferences.
+
+
+Acknowledgments
+
+The authors gratefully acknowledge the support of the United States National Science
+Foundation (NSF) for the construction and operation of the LIGO Laboratory and
+Advanced LIGO as well as the Science and Technology Facilities Council (STFC) of the
+United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany
+for support of the construction of Advanced LIGO and construction and operation of the
+GEO600 detector. Additional support for Advanced LIGO was provided by the Australian
+Research Council. The authors gratefully acknowledge the Italian Istituto Nazionale di
+Fisica Nucleare (INFN), the French Centre National de la Recherche Scientiﬁque (CNRS)
+and the Foundation for Fundamental Research on Matter supported by the Netherlands
+Organisation for Scientiﬁc Research, for the construction and operation of the Virgo
+detector and the creation and support of the EGO consortium. The authors also gratefully
+acknowledge research support from these agencies as well as by the Council of Scientiﬁc
+and Industrial Research of India, Department of Science and Technology, India, Science &
+Engineering Research Board (SERB), India, Ministry of Human Resource Development,
+India, the Spanish Ministerio de Economía y Competitividad, the Conselleria d’Economia i
+Competitivitat and Conselleria d’Educació Cultura i Universitats of the Govern de les Illes
+Balears, the National Science Centre of Poland, the European Commission, the Royal
+Society, the Scottish Funding Council, the Scottish Universities Physics Alliance, the
+Hungarian Scientiﬁc Research Fund (OTKA), the Lyon Institute of Origins (LIO), the
+
+                                              28
+Class. Quantum Grav. 33 (2016) 134001                                                     B P Abbott et al
+
+
+
+
+                 Figure A1. The effectiveness of the veto criteria designed to ﬂag h(t) non-stationarity
+                 due to the malfunction of the 45 MHz driver over a six hour period on 21 September
+                 2015. The top panel shows the witness channel (a monitor for amplitude ﬂuctuations in
+                 the signal used to generate the 45 MHz optical sidebands) over a 6 h period with non-
+                 stationary data in h(t). Due to variation in its mean value, a band limited root mean
+                 square (BLRMS) of this channel over 60 s was a better indicator of the targeted
+                 behavior, shown in the middle panel. Thresholds of this BLRMS were tested over 11 d
+                 during the analysis period for efﬁciency in identifying periods of high trigger rate in
+                 h(t), and the threshold shown in the middle ﬁgure was found to be optimal for the
+                 analysis time removed. The bottom panel shows Omicron h(t) triggers over the same
+                 6 h time period. Times removed by the veto are shaded out in gray.
+
+
+National Research Foundation of Korea, Industry Canada and the Province of Ontario
+through the Ministry of Economic Development and Innovation, the Natural Science and
+Engineering Research Council Canada, Canadian Institute for Advanced Research, the
+Brazilian Ministry of Science, Technology, and Innovation, Fundação de Amparo à Pes-
+quisa do Estado de São Paulo (FAPESP), Russian Foundation for Basic Research, the
+Leverhulme Trust, the Research Corporation, Ministry of Science and Technology
+(MOST), Taiwan and the Kavli Foundation. The authors gratefully acknowledge the sup-
+port of the NSF, STFC, MPS, INFN, CNRS and the State of Niedersachsen/Germany for
+provision of computational resources.
+
+
+                                                   29
+Class. Quantum Grav. 33 (2016) 134001                                                      B P Abbott et al
+
+
+
+
+                 Figure A2. The rate of Omicron triggers with and without vetoes applied to 11 d of
+                 data, a subset of the analysis period. The veto is effective at removing excess triggers
+                 with a SNR between 15 and 100. When applied to the full GW150914 analysis period,
+                 this data quality veto removed 42% of noise transients of an SNR of 20 or greater, at
+                 the expense of 2.6% of coincident data.
+
+
+Appendix A. Example data quality veto: 45 MHz light modulation transients
+
+A data quality veto is generally constructed using an auxiliary channel which is strongly
+correlated with an instrumental problem. A notable example from the analyzed period was
+observed at LIGO-Hanford; intermittent periods with a signiﬁcantly elevated transient noise
+rate in h(t). This behavior began suddenly ﬁve days before GW150914, independent of any
+activities taking place on site. The behavior was traced back to the 45 MHz electro-optic
+modulator driver system used to generate optical cavity control feedback signals [6]. To ﬁnd
+the auxiliary channel which best correlates with non-stationary data in h(t), auxiliary channels
+recording interferometric cavity readouts and control signals associated with this driver were
+examined for excursions coincident with h(t) noise transients. A channel monitoring ampl-
+itude ﬂuctuations in the signal used to generate the 45 MHz optical sidebands was found to be
+the best indicator of this non-stationary behavior.
+      Spikes in this auxiliary channel correlate well with a high rate of noise transients seen in
+h(t). However, the mean value of this channel varies signiﬁcantly over time, meaning a simple
+threshold on the timeseries was not suitable for deﬁning a data quality veto. Instead, band-
+limited root mean square values of this witness channel over minute strides were used. The
+effectiveness of different thresholds was tested using an 11 d subset of the analysis period. An
+example of the behavior of this veto over a 6 h time scale can be seen in ﬁgure A1 . With the
+selected threshold, this data quality veto removed 56% of noise transients with a SNR > 20,
+while only introducing 3% of deadtime over the 11 d of data. Figure A2 shows the dis-
+tribution of Omicron triggers identiﬁed and removed, over the 11 days, by this veto.
+      This data quality ﬂag was applied as a category 1 veto to the transient gravitational wave
+searches, responsible for removing 2.62% of the total coincident time from the analysis
+period.
+
+
+Appendix B. The PEM array
+
+The environment can inﬂuence the detector by mechanical force, electromagnetic waves,
+static electric and magnetic ﬁelds, and possibly high-energy radiation from cosmic rays.
+Mechanical forces, due to ground motion, temperature ﬂuctuations, or air pressure
+
+                                                   30
+Class. Quantum Grav. 33 (2016) 134001                                                       B P Abbott et al
+
+
+
+
+                 Figure B1. The physical environment monitor (PEM) array at the Livingston detector,
+                 as seen on http://pem.ligo.org [10]. Gray dashed lines enclose instrumentation in
+                 separate structures: the corner station building located at the vertex of the laser-
+                 interferometric detector, the two end stations located at the end of the 4 km detector
+                 arms, and the ‘vault’, which houses PEM sensors away from all buildings to measure
+                 noise due to the external environment. Purple dashed lines indicate rooms within
+                 structures, or spaces just outside of structures. For example, the corner station and both
+                 end stations have PEM sensors in electronics rooms containing computers that sense
+                 and control the detector as well as PEM equipment mounted on a mast on the roof. See
+                 [4, 6] for detailed description of the optical layout shown.
+
+ﬂuctuations, are transmitted through structures that house and support interferometer optics
+and other key instrumentation.
+     Certain global-scale environmental effects could inﬂuence both detectors within 10 ms,
+which is the light travel time between the LIGO detectors and the maximum time delay for a
+gravitational wave signal of astrophysical origin. A network of sensors is employed such that
+global-scale environmental disturbances that could inﬂuence the detectors, such as electro-
+magnetic disturbances in the atmosphere or transient ﬂuctuations in the power grid, are
+redundantly monitored using PEM sensors that are signiﬁcantly more sensitive to these
+disturbances than the detectors themselves.
+
+                                                    31
+Class. Quantum Grav. 33 (2016) 134001                                                B P Abbott et al
+
+
+     By monitoring the immediate environment for disturbances that can be transmitted to the
+detector strain signal, we cover a large variety of environmental effects that can inﬂuence the
+detector data. For example, wind can couple through vibrations in the ground and air, and its
+behavior is witnessed by seismometers, accelerometers, and microphones (audio and infra-
+sound frequencies). Lightning could couple by magnetic ﬁelds and electromagnetic waves at
+frequencies that we demodulate into the detection band for optic cavity control [6] and is
+monitored by magnetometers and RF receivers.
+     Figure B1 shows how these sensors are distributed at key locations throughout the
+LIGO-Livingston detector site (the LIGO-Hanford layout is very similar) [10]. Each building
+is equipped with seismometers and ground tilt sensors to monitor the motion of the concrete
+slab on which vacuum chambers and optical tables are mounted. Each of these buildings also
+contains an infrasound microphone and a set of audio-frequency microphones, including a
+microphone near the electronics that control the detector feedback loops and acquire auxiliary
+channel data. Power voltage monitors are installed in the electronics room of each building.
+Fluxgate magnetometers sense disturbances in the local magnetic ﬁeld in all electronics rooms
+as well as a nearby subset of vacuum chambers. Accelerometers are mounted on vacuum
+chamber walls as well as on in-air optics tables and the concrete slab of each building.
+External to the detector buildings are RF receivers as well as wind speed sensors and outdoor
+weather stations. The PEM system at the Hanford detector includes a cosmic ray detector
+located underneath one of the test masses.
+     There are a total of 173 PEM channels at LIGO-Hanford and 130 at LIGO-Livingston,
+where a greater number of channels at Hanford is due to additional redundancy in sensors as
+well as the cosmic ray detector.
+
+
+
+References
+
+ [1] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 Observation Of
+        Gravitational Waves from a Binary Black Hole Merger Phys. Rev. Lett. 116 061102
+ [2] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 GW150914: First
+        Results from the Search for Binary Black Hole Coalescence with Advanced LIGO
+        arXiv:1602.03839
+ [3] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 Observing
+        Gravitational-Wave Transient GW150914 with Minimal Assumptions arXiv:1602.03843
+ [4] Abbott B P and (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 GW150914: the
+        Advanced LIGO Detectors in the Era of First Discoveries Phys. Rev. Lett. 116 131103
+ [5] Martynov D et al 2016 The sensitivity of the Advanced LIGO detectors at the beginning of
+        gravitational wave astronomy arXiv:1604.00439
+ [6] Aasi J et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2015 Advanced LIGO Class.
+        Quantum Grav. 32 074001
+ [7] Usman S A et al 2015 An improved pipeline to search for gravitational waves from compact
+        binary coalescence arXiv:1508.02357
+ [8] Nuttall L K et al 2015 Improving the data quality of Advanced LIGO based on early engineering
+        run results Class. Quantum Grav. 32 245005
+ [9] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 The Rate of
+        Binary Black Hole Mergers Inferred from Advanced LIGO Observations Surrounding
+        GW150914 arXiv:1602.03842
+[10] Efﬂer A et al 2015 Environmental inﬂuences on the LIGO gravitational wave detectors during the
+        sixth science run Class. Quantum Grav. 32 035017
+[11] Stein S and Wysession M 2009 An Introduction to Seismology, Earthquakes, and Earth Structure
+        (New York: Wiley-Blackwell)
+[12] Accadia T et al 2010 Noise from scattered light in Virgo’s second science run data Class.
+        Quantum Grav. 27 194011
+
+                                                32
+Class. Quantum Grav. 33 (2016) 134001                                                    B P Abbott et al
+
+
+[13] Robinet F 2015 Omicron: An Algorithm to Detect and Characterize Transient Noise in
+        Gravitational-Wave Detectors https://tds.ego-gw.it/ql/?c=10651
+[14] Chatterji S et al 2004 Multiresolution techniques for the detection of gravitational-wave bursts
+        Class. Quantum Grav. 21 S1809
+[15] Chatterji S K 2005 The search for gravitational wave bursts in data from the second LIGO science
+        run PhD Thesis Massachusetts Institute of Technology
+[16] Schumann W O 1952 Über die strahlungslosen Eigenschwingungen einer leitenden Kugel, die von
+        einer Luftschicht und einer Ionosphärenhülle umgeben ist Z. Naturforsch. 7a 149
+[17] Schumann W O 1952 Über die Dämpfung der elektromagnetischen Eigenschwingungen des
+        Systems Erde–Luft—Ionosphäre Z. Naturforsch. 7a 250
+[18] Thrane E et al 2013 Correlated magnetic noise in global networks of gravitational-wave detectors:
+        observations and implications Phys. Rev. D 87 123009
+[19] Braginsky V B et al 2006 Notes about noise in gravitational wave antennas created by cosmic rays
+        Phys. Lett. A 350 1–4
+[20] Abreu P et al (Pierre Auger Collaboration) 2011 The lateral trigger probability function for the
+        ultra-high energy cosmic ray showers detected by the Pierre Auger Observatory Astropart.
+        Phys. 35 266–76
+[21] Aasi J et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2015 Characterization of the
+        LIGO detectors during their sixth science run Class. Quantum Grav. 32 115012
+[22] Christensen N 2010 LIGO S6 detector characterization studies Class. Quantum Grav. 27 194010
+[23] McIver J 2012 Data quality studies of enhanced interferometric gravitational wave detectors Class.
+        Quantum Grav. 29 124010
+[24] Macleod D et al 2012 Reducing the effect of seismic noise in LIGO searches by targeted veto
+        generation Class. Quantum Grav. 29 055006
+[25] Smith J R et al 2011 A hierarchical method for vetoing noise transients in gravitational-wave
+        detectors Class. Quantum Grav. 28 235005
+[26] Isogai T et al 2010 Used percentage veto for LIGO and Virgo binary inspiral searches J. Phys.:
+        Conf. Ser. 243 1
+[27] Essick R et al 2013 Optimizing vetoes for gravitational-wave transient searches Class. Quantum
+        Grav. 30 155010
+[28] Biswas R et al 2013 Application of machine learning algorithms to the study of noise artifacts in
+        gravitational-wave data Phys. Rev. D 88 062003
+[29] Ajith P et al 2014 Instrumental vetoes for transient gravitational-wave triggers using noise-
+        coupling models: the bilinear-coupling veto Phys. Rev. D 89 122001
+[30] Babek S et al 2013 Searching for gravitational waves from binary coalescence Phys. Rev. D 87
+        024033
+[31] Allen B 2004 A chi-squared time–frequency discriminator for gravitational wave detection Phys.
+        Rev. D 71 062001
+[32] Klimenko S et al 2008 Coherent method for detection of gravitational wave bursts Class. Quantum
+        Grav. 25 114029
+[33] Klimenko S et al 2015 Method for detection and reconstruction of gravitational wave transients
+        with networks of Advanced detectors arXiv:1511.05999
+[34] Abbott B P et al 2016 Effects of data quality on searches for compact binary coalescences in
+        Advanced LIGO’s ﬁrst observing run (in preparation) (doi:10.1103/PhysRevLett.116.131103)
+[35] Nuttall L et al 2016 Data Quality Vetoes Applied to the Analysis of GW150914 https://dcc.ligo.
+        org/LIGO-T1600011/public/main
+[36] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 Tests of General
+        Relativity with GW150914 arXiv:1602.03841
+[37] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 LLO, LHO Site
+        Status for GW150914 https://dcc.ligo.org/LIGO-L1500138/public/main
+[38] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 Calibration of the
+        Advanced LIGO Detectors for the Discovery of the Binary Black-Hole Merger GW150914
+        arXiv:1602.03845
+[39] USGS http://earthquake.usgs.gov/earthquakes/
+[40] Said R K et al 2013 Highly intense lightning over the oceans: estimated peak currents from global
+        GLD360 observations J. Geophys. Res.: Atmos. 118 6905–15
+[41] Said R K et al 2010 Long-range lightning geolocation using a VLF radio atmospheric waveform
+        bank J. Geophys. Research 115 D23108
+
+                                                  33
+Class. Quantum Grav. 33 (2016) 134001                                                B P Abbott et al
+
+
+[42] IK1QFK VLFMonitoring Station http://vlf.it/cumiana/livedata.html
+[43] Moore Observatory http://moondog.astro.louisville.edu/
+[44] Learmonth Observatory http://ips.gov.au/Solar/3/4
+[45] eCallisto http://e-callisto.org/
+[46] The Rosse Solar-Terrestrial Observatory, http://rosseobservatory.ie/
+[47] Spaceweather.com, www.spaceweather.com
+[48] Bougeret J L et al 1995 WAVES: the radio and plasma wave investigation on the wind spacecraft
+        Space Sci. Rev. 71 231
+[49] GOES Space WeatherMonitoring Satellite, http://ngdc.noaa.gov/stp/satellite/goes/index.html
+[50] Victoria (VIC)Magnetic Observatory http://geomag.nrcan.gc.ca/obs/vic-en.php
+[51] Ash River https://nova.fnal.gov/how-nova-works.html
+[52] University ofDelaware Bartole Research Institute Neutron MonitorProgram http://bartol.udel.
+        edu/gp/neutronm/
+[53] Powell J et al 2015 Classiﬁcation methods for noise transients in advanced gravitational-wave
+        detectors Class. Quantum Grav. 32 215012
+[54] Abbott B P et al (LIGO Scientiﬁc Collaboration and Virgo Collaboration) 2016 Properties of the
+        binary black hole merger GW150914 arXiv:1602.03840
+[55] Daw E et al 2004 Long-term study of the seismic environment at LIGO Class. Quantum Grav.
+        21 2255
+
+
+
+
+                                                34
+

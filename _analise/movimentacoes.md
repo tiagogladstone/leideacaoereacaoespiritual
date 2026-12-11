@@ -54,5 +54,5 @@ Motivo: são o texto completo dos mesmos PDFs, copiado. Pelo direito autoral, va
 
 ### O que ENTRA no git
 
-- `_analise/` inteira, inclusive `_analise/fontes/nostradamus/`. Os dois textos de Nostradamus (Garencières, 1672, Project Gutenberg; Le Pelletier, 1867, Wikisource) são de domínio público.
+- `_analise/` inteira. Os textos de Nostradamus saíram de `_analise/fontes/nostradamus/`: Garencières (1672, Project Gutenberg, domínio público) está em `fontes/esoterismo/pd/nostradamus/`; Le Pelletier (1867, transcrição Wikisource em CC BY-SA) está em `fontes/esoterismo/local/nostradamus/`, fora do git.
 - Os resumos `.md` de `docs/7` continuam versionados: são texto autoral do projeto.

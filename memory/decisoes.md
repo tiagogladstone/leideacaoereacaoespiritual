@@ -7,7 +7,7 @@
 
 - **O repositório no GitHub é público.** Por isso saíram do índice do git, sem sair do disco: `.DS_Store`, `docs/email_contacts.md` (privacidade de terceiros) e todos os PDFs e TXTs de texto integral de `docs/7` (direito autoral, inclusive o livro *Margins of Reality*). A lista completa está em `_analise/movimentacoes.md`.
 - **O histórico antigo não foi limpo.** Os arquivos acima continuam nos commits anteriores. Limpar o histórico é decisão do dono, ainda pendente.
-- **`_analise/` entra no git**, inclusive `_analise/fontes/nostradamus/`, que é de domínio público.
+- **`_analise/` entra no git.** Os textos de Nostradamus saíram dela: Garencières (domínio público) está em `fontes/esoterismo/pd/nostradamus/` e Le Pelletier, em `fontes/esoterismo/local/nostradamus/`, fora do git por CC BY-SA.
 - **Fluxo de git:** o trabalho vai para a branch `reestruturacao`, nunca direto na `main`. Os commits são granulares, com mensagens claras em português. O dono revisa no GitHub e faz o merge.
 - **Revisão humana enxuta; o git é o histórico.** Docs podem ser editados ou recriados direto. Arquivos podem ser movidos, desde que a lista seja registrada antes em `_analise/movimentacoes.md`.
 - **Proteções do projeto** (`.claude/settings.json`):

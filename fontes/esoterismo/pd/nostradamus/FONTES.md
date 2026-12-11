@@ -2,6 +2,8 @@
 
 Data de acesso de todas as fontes: 10/12/2026.
 
+> **Movido em 11/12/2026** de `_analise/fontes/nostradamus/` para `fontes/esoterismo/pd/nostradamus/` (decisão do lead, `_analise/1c - desenho-time-saberes.md` seção 7). Os arquivos `.txt` citados abaixo estão agora nesta pasta. Referências antigas a `_analise/fontes/nostradamus/` em `_analise/pesquisa-nostradamus.md`, `_analise/movimentacoes.md` e `memory/` precisam ser atualizadas pelo lead (fora do escopo desta pasta). Listados em `fontes/esoterismo/INDICE.md`.
+
 ## 1. `garencieres-1672-pg68907.txt` (bilíngue francês + inglês)
 
 - **Obra:** *The True Prophecies or Prognostications of Michael Nostradamus*, tradução e comentário de Theophilus de Garencières, Londres, Thomas Ratcliffe e Nathaniel Thompson, 1672.
@@ -12,6 +14,8 @@ Data de acesso de todas as fontes: 10/12/2026.
 - **Cuidados:** o francês de Garencières foi modernizado e às vezes alterado. Exemplo: em I.2 ele imprime "En peur j'escris fremissant", e o texto antigo diz "Un peur & voix fremissent". A tradução inglesa de 1672 é livre e às vezes erra.
 
 ## 2. `lepelletier-1867-frances-wikisource.txt` (francês, grafia do século XVI)
+
+> **Auditoria de licença, 11/12/2026:** este arquivo foi movido para `fontes/esoterismo/local/nostradamus/` (fora do git). A obra de 1867 é domínio público, mas a transcrição da Wikisource está sob CC BY-SA, que a regra de `pd/` não admite (só PD, CC0 ou CC BY). Motivo registrado em `fontes/esoterismo/INDICE.md` §6.
 
 - **Obra:** Anatole Le Pelletier (org.), *Les Oracles de Michel de Nostredame*, Paris, 1867, tomo 2, parte 2. É o texto das Centúrias e das duas epístolas, baseado nas edições de Pierre e Benoist Rigaud (Lyon, 1568 em diante), com variantes e notas.
 - **Edição digital:** Wikisource em francês, transcrição do fac-símile `Livre:Nostradamus - Les oracles -1867.djvu`.

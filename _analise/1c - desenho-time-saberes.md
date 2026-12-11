@@ -94,7 +94,7 @@ dono → lead ──(pergunta de uma área)────────────�
 
 ### 3.1 Onde mora
 
-Proponho **`fontes/` na raiz do repositório**, porque ele serve ao projeto inteiro e não só à análise. A pasta `_analise/fontes/nostradamus/` muda para `fontes/esoterismo/nostradamus/`, com registro em `movimentacoes.md`. Os TXTs e PDFs do PEAR continuam em `docs/7`, que já é local por direito autoral (`movimentacoes.md`). O `INDICE.md` de `fontes/ciencia/` aponta para eles pelo caminho, sem copiar.
+Proponho **`fontes/` na raiz do repositório**, porque ele serve ao projeto inteiro e não só à análise. A pasta `_analise/fontes/nostradamus/` mudou: Garencières foi para `fontes/esoterismo/pd/nostradamus/` e Le Pelletier (CC BY-SA) para `fontes/esoterismo/local/nostradamus/`, com registro em `movimentacoes.md`. Os TXTs e PDFs do PEAR continuam em `docs/7`, que já é local por direito autoral (`movimentacoes.md`). O `INDICE.md` de `fontes/ciencia/` aponta para eles pelo caminho, sem copiar.
 
 ```
 fontes/
@@ -142,7 +142,7 @@ Legenda: **PD** = vai para `pd/` · **local** = fica fora do git · **conferir**
 | oriente | Upanishads, trad. Max Müller, *Sacred Books of the East* vol. 1 e 15 (1879, 1884) | PD |
 | oriente | *Bhagavad Gita*, trad. Edwin Arnold, *The Song Celestial* (1885) | PD |
 | oriente | Vivekananda, *Karma Yoga* (1896), Wikisource | PD |
-| oriente | Cânone Pāli, trad. Bhikkhu Sujato (suttacentral.net) | PD (CC0, segundo `religiao.md` §12; conferir o selo na página) |
+| oriente | Cânone Pāli: Rhys Davids (DN, 1899/1910), Chalmers (MN, 1926-27), Woodward (SN 36.21, 1927); AN de Woodward/Hare em `local/` | PD no Brasil e nos EUA (AN: só no Brasil, por isso `local/`). A tradução de Sujato (CC0) foi retirada em 2026-12-11: o tradutor pede que o texto não seja usado em IA |
 | oriente | Cânone Pāli, trad. Thanissaro (accesstoinsight.org) | local: "distribuição gratuita" não é licença de redistribuição clara |
 | oriente | Dalai Lama, *The Universe in a Single Atom* (2005); Radhakrishnan (1953) | local + fichas |
 | abraamico | Bíblia: King James (1611) e Almeida antiga (séc. XVII-XIX) | PD. ACF e ARC são protegidas: local |
@@ -157,7 +157,7 @@ Legenda: **PD** = vai para `pd/` · **local** = fica fora do git · **conferir**
 | esoterismo | Blavatsky, *The Key to Theosophy* (1889) e *The Secret Doctrine* vol. I (1888) | PD |
 | esoterismo | Steiner, originais alemães (GA 120, GA 26) | PD. Traduções inglesas do rsarchive: conferir tradutor e data, senão local |
 | esoterismo | W. W. Atkinson, *Thought Vibration* (1906) | PD |
-| esoterismo | Nostradamus: Garencières (1672) e Le Pelletier (1867), já baixados | PD (mover de `_analise/fontes/`) |
+| esoterismo | Nostradamus: Garencières (1672) e Le Pelletier (1867), já baixados | PD (já movidos de `_analise/fontes/nostradamus/`: Garencières para `fontes/esoterismo/pd/nostradamus/`; Le Pelletier, CC BY-SA, para `fontes/esoterismo/local/nostradamus/`) |
 | esoterismo | Kant, *Träume eines Geistersehers* (1766) | PD |
 | pesquisa-psiquica | W. James: *Human Immortality* (1898), *Varieties* (1902, Gutenberg #621), *The Will to Believe* (1897), *Memories and Studies* (1911) | PD |
 | pesquisa-psiquica | Myers, *Human Personality* (ed. 1907, Gutenberg #38492; ed. completa de 1903 no HathiTrust) | PD |
@@ -230,7 +230,7 @@ Bootstrapping: CLAUDE.md e MEMORY.md do projeto, `fontes/REGRAS.md`, `fontes/<á
 
 ## 7. Decisões tomadas (lead, 11/dez/2026)
 
-1. **`fontes/` na raiz** do repositório. `_analise/fontes/nostradamus/` muda para `fontes/esoterismo/nostradamus/`, com registro em `movimentacoes.md`.
+1. **`fontes/` na raiz** do repositório. `_analise/fontes/nostradamus/` mudou para `fontes/esoterismo/pd/nostradamus/` (Garencières) e `fontes/esoterismo/local/nostradamus/` (Le Pelletier), com registro em `movimentacoes.md`.
 2. **Kardec:** os originais em francês entram em `fontes/espiritismo/pd/` já, porque são domínio público. As traduções em português entram só como ficha até se confirmar a situação da edição de Guillon Ribeiro.
 3. **Quem sobe:** por padrão, os 7 (o curador e as 6 áreas). Um argumento opcional com a lista de áreas sobe só essas. O `curador-da-tese` sobe sempre, mesmo com a lista, porque é ele quem atende às perguntas de interseção (confirmado pelo lead em 11/dez/2026).
 4. **Nomes curtos** (`espiritismo`, `ciencia`), que são o endereço do SendMessage. Ficou assim por falta de objeção.

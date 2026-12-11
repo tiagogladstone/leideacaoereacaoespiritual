@@ -36,7 +36,7 @@ O `INDICE.md` é a fonte de verdade sobre o que existe, a edição, o tradutor e
 - *Upanishads*, trad. F. Max Müller, *Sacred Books of the East* vol. 1 e 15 (1879, 1884), sobretudo a *Bṛhadāraṇyaka* 4.4;
 - *Bhagavad Gita*, trad. Edwin Arnold, *The Song Celestial* (1885);
 - Vivekananda, *Karma Yoga* (1896);
-- Cânone Pāli, trad. Bhikkhu Sujato (SuttaCentral). As traduções de Thanissaro (Access to Insight) ficam só em `local/`;
+- Cânone Pāli em tradução antiga de domínio público: Rhys Davids (*Dialogues of the Buddha*, DN), Chalmers (*Further Dialogues*, MN) e Woodward (*Kindred Sayings* IV, SN 36.21) em `pd/`; Woodward/Hare (*Gradual Sayings*, AN) e as traduções de Thanissaro (Access to Insight) só em `local/`. Sujato foi retirado do corpus a pedido do tradutor (não usar em IA); SN 12 é lacuna;
 - I Ching, trad. James Legge, *Sacred Books of the East* vol. 16 (1882). A de Wilhelm/Baynes, só como ficha;
 - *Yoga Sūtras* de Patañjali, numa tradução antiga em domínio público, escolhida e registrada no índice pelo bibliotecário;
 - Dalai Lama, *The Universe in a Single Atom* (2005): ficha.

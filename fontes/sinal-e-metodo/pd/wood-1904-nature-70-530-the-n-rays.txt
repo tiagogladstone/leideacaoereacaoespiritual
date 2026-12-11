@@ -1,0 +1,202 @@
+FONTE: Wood RW, The n-Rays, Nature 70:530-531, 29/set/1904 (carta; a mesma página traz carta de K. Pearson sobre camundongos, que não faz parte da obra). doi:10.1038/070530a0
+LICENCA: domínio público nos EUA (publicada antes de 1931) e no Brasil (Wood morreu em 1955; 70 anos contados de 1/jan/2026, Lei 9.610/98 art. 41). Zenodo registra CC0.
+ORIGEM: https://zenodo.org/records/1429443 (arquivo article.pdf) ; texto da camada OCR do PDF em 2026-12-11: OCR RUIM, duas colunas misturadas, conferir TODA aspa no scan (PDF ao lado) antes de citar
+
+   530                                                NATURE                                  [SEPTEMBER 2g, 19(34
+
+but I want t0 emphasise them. ' ‘he words quoted are from       motionless in the path of the rays, whiie the ﬂuctuations
+an article on the “ Resuit 0f Crossing japanese Vy’aitzing      observed When I moved my hand bore no retatﬁoh whatever
+with Albino Mice" in Biometriha, v01“ ii p. 20.       The       to its movements.
+writer appears to be a Mr. A. D. Darhishire of Oxford,             1 was shown a number of photographs which showed the
+not of Manchester.     The one Mr. Darbishire considers         brighte Eng 0;" the image, and a plate was exposed in my
+that the proportions cannot be regarded as a possible           presence, but they were made, it seems t0 me; under con»
+quarter, the other that : rough quarter, 01’ “ one mouse        ditions wine} admit of many sources of error. In the ﬁrst
+in every four?” is y‘altzing.     Mr~ Darbishire    sf Mah-     place, the briliiancy of the spark ﬂuctuates all the time by
+ ‘hester expects that one in every sixteen 0f the. offspring    an amC-unt Wh’ '1 I e i ated at 25 per cent, which alone
+of the hyhrids will be an alhine‘ waltzer, and then proceeds    would make accurate ' r1; impossible.
+to state that he has so far been unable to hreed from these        S indly, the two images (with n-rays and without) are
+albino waltzers. Reading his paper, I presumed he wauld         built 0i “ irrtaiment expt :ures "‘ of ﬁve seconds each7 the
+have told us had he not found albino waltzers to be 1 in :6.    plate. holder being shitted hack and forth by hand every
+Consuiting‘, however, M12 Darhishii‘e of Otxfordy I ﬁnd he      ﬁve seconds. It ap' are to me that it is quite possible that
+had 20 instead of 35 albino wahzers among his 555 off—          the difference in the brilliancy 0f the images is due to a
+spring. I presume that 20 a is a “rough ” sixteenth             cumulative faveuri 1* of the exposure of one of the images;
+to our Manchest     author, whtle he of Oxferd would drjubtv    which maj’be quite unconscious, but may be governed by
+less have been able to tail us that the odds against such       the previous knowledge of the disposition of the apparatus:
+an underestimaterwere two or three hundred t0 one 1 W1 h        The claim) is made if r all accidents of this nature re made
+writer shall a member of the inquiring general public trust?    i’mpossible by changmg the eenditions, Le. by sh' tlng‘ the
+Or, if the two writers should be the same‘ must we assume       positions of the screens; but it must be remembe.             that
+that in Oxfori under the influence of same recessive            the experimenter is aware of the change, and may h, un-
+biometer, Mr. Darbishire failed [0 see that 97 in 555 was       consciously inﬂuenced to hold the plate hohjex‘ a fraction of
+a reasonabie quarter, or ’20 in 535 a reasonable sixteenth,     a second longer on one side than Oil the other. 1 feel very
+but that he has learnt in Manches‘er, or perhaps 5:1 Cam»       sure that if a series of experiments were made jointly in
+bridge from some dominant anaesth . st, that these things       this laboratwl by the oiginator 0f the photographic EX"
+really are so?                                                  periments ant: Profs. Rubens and Lummer, Whose fa'iure
+   But if 97 he not even roughly 139, or 20 appr'xximately      :0 repeat them is well known, the source of the error would
+35, weuld it not be we“ at once to admit that the waitzing      be found.
+habit corresponds to a compound allelomorph, one element           I w    next shown the experiment of the. deviation of the
+of which, the clwrophme, may he cre'ited to any mouse;          rays by an aluminium prism. The aluminium. lens was re—
+but only becomes patent when corhbi        with the chomgen     moved, and a screen of wet cardhearri furnished With a
+to form the true waitzing habit? I am not sure r... will        verticai slit about 3 "mm. wide. put in its place. In faint of
+work, but perhaps Mr“ Darhishire will give it a trial.          the slit stood the prism, which was supposed not only to
+Should this in tum fail, a metaphysieian might help       In    bend the sheet of rays, but to spread it out into a spectrum.
+nut of these proctusteah diﬁ‘icutties by ahaiysing straight"    The positions of the deviated rays were Iocateé by a n. rmw
+forward advance into tight—hahded and left—handed elements,     vertical line 01’ phosphorescent paint, perhaps 05' mm. wide,
+each with its own chomphore and cherogen-----1)mt I must.       on a piece of dry eardbc’ard, which was moved aiong by
+not anticipate the details at such a remarkahle pregressiml     means of a small dividing engine. It was claimed that a
+at present.                                KARL PEARSON.        mov.,.nent of the        9w corresponciing‘ to a motion of Eess
+                                                                than e-t of a muhmetz’e was suﬁcient to cause the
+                       The n-Raysa                              phosphoresm'lt line t0 change in luminosity when. it was
+                                                                moved across the n-ray spectrum, and this with a slit 2 or
+  The: inability 0f 2). large number of skilful experimental?   3 mm. wide. Iexm'           ed surprise that. a ray bundle 3 mm.
+yjzlystcxsts to Obtain any evidence whatever of the existence   in width could be      ‘1: up ith a Veetrnm with nmxnna and
+0f the n-rays, and the continued publication of papers          minima Jess. than 0‘: of a millimetre apart, and was teld
+announcing new and still mere remarkable properties 0f the      that this was one of the inexplieahle and astounding proper“
+rays, tempted me to pay a, visit. to. em: of the iaborateries   ties of the rays. I was unable to see any change whatever
+in which the apparently peculiar conditions necessary for       in the brilliancy 0f the phosphorescent line as 3 moved it
+the manifestation of this most etusive form of radiation        along, and 1 subsequently fennd that the removal of the
+appear t0 exist. I went, I must confess, in a doubting          prism (we were in a dark room) did hot seem to interfere
+frame of mind, but with the hop L that I might be convinced     in any way wi h the lc-eatiort 0f the maxima and minima in
+of the reality of the phenomena, the accounts sf which          the deviated (') my bundle.
+have been reed with so much scepticism.                            l {h n suggested that an attempt be made to determine
+   Aft r spending three hours or more ﬁn witnessing variens     by means of the phosphorescent screen whether I had glaced
+experun’ents, 1 am not ehiy unabie to report a single abserv-   the prism with its retracting edge to the right or the 195 ,
+ation which appeared to indicate the existence of the rays,     but neither the experimenter nor his assistant determ ..ed
+but left with a very firm eoraviction that the few experh       the position correctly in a single case (three trials were
+menters who have obtained positive results have been in             de). This failure was attributed to fat me.
+some way deluded.                                                  I was next shown an experiment of a tﬁ’erent nature.
+  A somewhat detailed report of the experiments which           A smail s eeh on which a number of circles had 1 en painted
+were Shawn to me, together with my own observations, may        with lummous pahxt was placed on the table m the dark
+he at interest to the mahy physic s vho have spent days         mom. The approach of a iarge steel ﬁle was supposed to
+and weeks in fruitless effhrts to repeat the remarkable         alter the appearance of the spate, causing them to appear
+periments which have been described in the scientiﬁc jeumals    more distinct and less nebulous. I could. see no. change
+of the past year.                                               myseif, though the phenemenen v 5 described : open to no
+  The ﬁrst experiment which it was my privilege, tr: witne s    question, the change hfng very marked. Holding the ﬁle
+was the supposed brightening of a small eieetric spark when     hehin my back. I n.3ved my arm slightly tO' ards an
+the n-rays were concenti’ated (m it by means of an aluminium    away ft'om the screen. The same changes were described
+3ens.    The spark was placed behind, a small screen of         by my eolieague. A clock face in a dimly lighted mom
+ground glass to diffuse the Eight, the hxmino 'ty at which      Was believed to become much more distinct and brighter
+was suppesed to Change when the hand "as interpesed             When the ﬁle was held before the eyes, owing to same
+between the spark and the source of the nmrays.                 peculiar effect Whifj the rays emitted by the ﬁle exerted,
+   it Was ciaimed that this was most di' inctiy noticeable,     on the retina, I was urabie to see the s              est Change,
+yet I was unable to de et the slightest change. This was        though my coileague          1 that he couid 5. e the hands dis~
+expiained as due to a' tad; of sensitiveness of my eyes, and    tinctly when he heid the ﬁle near his eyes, while they were
+to test the matter I suggested that the attempt he made to      quite ihvisibie when the ﬁie was removed. The room was
+announce the exact moments at which I introduced my hand        dimly lighted by a gas 3et turned down low, which made
+into the path of the rays, by observing the screen. in no       blank experiments impossible. My calleague could see the
+case was a correct answer ajiven, the screen being announced    change just as wail when I held the file betore his face, and
+as bright and dark in alternation when my hand was held         the substitution 0:” a piece of wood of the same size and
+       NO. I822, veL. 70]
+                                                   © 1904 Nature Publishing Group
+      SEPTEMBER 2g,zgo44                   ...J
+                                                                      NA TURE                                                           53,:
+    shape as the file in no way interfered with the experim But                 were very brittle; no trace of the living tissues of the
+   The substitution was of course- unknown to the observe r                     animal remained. There were, however, large numbers of
+      I am obliged to confess that I left the Iahomtory with a                  other Siphonophora, too decomposed for even partial
+   distinct feeling of depression, not only having failed to see                identiﬁcation (but obviously belonging to a dlfterent section
+   3, single experiment of a convincing nature? but with the                    of the group), ; ingled with the discs. My friend Dr. 3'. H.
+   almost certain conviction that all the changes in the                        Ashworth tells me that he has observed much, the same
+   luminosity or distihctness of sparks and phosphorescent                      thing in the Mediterranean with regard to Velella, and it
+   screens (which furnish the only evidence of n-rays} are                      appears that Agassiz records having seen a broad blue band
+   purely imaginary. it s F‘F‘GS strange that after a year’s work               of Velella along the shores of Florida, but I have not the
+   on the subject not a :mgle exgeriment has hem (levised                       reference at hand.                     NELSON ANNANDALE.
+   which can in any way convince 'a critical observer that the                    Indian Museum, Calcutta, August 22.
+   rays exist at all. To be sure the photographs are offered
+   as an objective proof of the effect of the rays upon the
+   luminosity of the spark. The spark, however, varies; greatly                       Cm van ’t Hot‘f‘s Law of Osmotic Pressure.
+  in intensity from moment to moment, and the manner in
+                                                                                    VAN ’T HOFF imagines that a substance dissolved in a
+  Which the exposures are made appears to me to be especially
+                                                                                fluid medium behaves as if it were in a vacuum, and so
+  favourable to the introduction of errors in the. total time of
+                                                                                exerts on the walls of the containing vessel 9. pressure t'hich
+  exposure which each image receives. 1 am unwilling also
+                                                                                is pre "Ely that which it would exert were the solvent
+  to believe that a Change of intensity Which the average eye
+                                                                                imagined removed and the dissolved, substance imagined
+  Cannot rletect when the n-t‘ays are tlashe “ on 7’ and “ oil ”
+                                                                                present in a gaseous form.
+  will he brought out as distinctly in photographs as is the
+  case on the plates exhibited.                                                    The pressure thus exerted on the walls of the vessel is
+                                                                                called the “ osmotic pressure.”     Many authors oi great
+       'Xperiments could be easily ch”: 193 which would settle
+                                                                                mathematic l repute have seriously questioned the Correct—
+  the matter beyond all doubt; for example, the. following :—
+                                                                               ness of van ”t Hoff’s Views‘ and they ﬁnd it exceedingly
+  Let two screens be prepared, one composed of two sheets
+                                                                               riilhcult to see how a dissolved substance can be present in
+  of thin aluminium with a few sheets; of wet paper between,
+                                                                               the solvent in a state similar to the gaseous state.
+  the whole hermetically sealed with wax along the edges.
+                                                                                   For example, Prof. C). E, Meyer (“ Kinetic Theory of
+  The other screen to be exactly similar, mnt"ining. however,
+ dry paper.                                                                    Gases,” p. 367, Eng. trans., 1896) remarks        ‘ . . . osmotic
+                                                                               pressure is hot one of the phenon ma which the. kinetic
+     Let a dozen or more photographs be taken with the two                     theory of gases has to explain. I Will also not conceal that
+ screens, the person exposing the plates being ignorant of
+                                                                               1 do not thirak van ’t Hell’s views of the kinetic nature of
+  Which screen was used in each c            One of the screens
+ being opaque to the n-rays, the other transparent, the re-                    osmotic pressure to be correct. For osmose does not arise
+ sulting photographs would tell the story. Two observer's                      from the kinetic pressure of the dissolved substance, but
+                                                                                mm quite diﬂerent forces which cannot be neglect d."
+ woultl be required‘ one to change the screens and keep a                         3. think‘ however, these authors have neglected an
+ record of the one used in each case, the. other to expose the
+                                                                               important factor w \ich would tend to make the dissolvecl
+ plates:
+                                                                               molecules behave, as if in a vacuum‘ and so would tend to
+     The same screen should he used for two or three successive
+ exposures, in one or more cases, and. it should be made                       give physical reality to van 7t Hoff’s Views.
+ impossible for the person exposing the plates to Ianow in
+                                                                                 The factor I allude to is the fact, that different kinds of
+                                                                               molecules attract each other with enormously different
+ any m ay whether a change harl been manic or not.                             forces. For example, the x’nolecules of carbon exert on each
+     I feel vet * sure that a day spear on some such experiment                other an enormous attractive force, :33 is shown by the
+ as this: would show that the variations in the denslty on the
+                                                                               remarkable hardness and involatility of certain forms of
+ photographic plate had. no connection with the screen u                       carbon. Oxygen, hyrlmgen, helium, and other molecules
+     ‘Why cannot. the experimenters who obtain results with                    have in comparison but a feeble molecular attraction.
+ nni‘ays and those who do nut try a series of experiments
+                                                                                  Consider a molecule A in the midst of a swarm of other
+ together, as; was done only last year by Cremieu and Fender,                  mall ules; for example, a molecule in the interior of a
+ When doubt had been expressed about the reality of the                       homogeneoue liquid.        Then if the molecule. A be of the
+ Row and effect?                                           R. W. VVQOD.       same, nature as the other molecules, each will exert the
+   Hrusﬁels, September 22“                                                    same intensity of attractive force on the other, and so the
+                                                                              molecules will all he on an average: symmetrically arranged
+                    Porpita in tha Xndian Seas.                               about A. The liquid will; in fact, here at every point a
+                                                                              symmetrical structure.       ll, however, the molecule A be
+  DURING five voyages to and from the East, l have been                       different in nature from the neighbouring molecules (as
+interested in watching for (and not always seeing) a species                  occurs in the case of solution), two cases in general 0cm: : -----
+of Pmpita common in the Red Sea, on the coasts of lmlia,
+                                                                                 (i) The mc-l :uies of the liquid attract each other more
+  Ceylon, and the Malay Peninsula” From the deal; of a
+  steamer the celony, only the ﬂat disc of which is visible,                  stromgly than they attract the. molecule A.
+                                                                                 (1} The molecules of the liquid attract each other less
+  appears like a floating counter of bone or ivory“ W’hen
+  examined at close quarters; it has a grayish metallic lustre,               strongly than they attract the molecule A.
+  and is seen to he surrounded with an aureole of azure                          (x) In this case it is easy to see that under the influence
+  tentacles; the tips of Which are green 50 long ago as                       of the molecular forces the molecules of the. liquid would
+                                                                              be drawn away from the molecule A (in precisely the same
+  1:79 ‘ Thomas Stevens appears to have remarked upon’this
+ animal (though he did not recognise its animal nature) as                    way, and for a similar reason, that the molecules of quick—
+ being one. of the signs by which the vicinity of land might                  silver are drawn away from glass). and so form about A
+                                                                              a sort of ‘wcuum bubble; and as A moves forward in the
+ be known on the Indian coasts, During the. monsoon, even
+ in comparatively line weather, this; Porpita, so far as my                   liquid the molecules surrounding it would be drawn away,
+observations go, mmpletely disappears from the surface.                       and leave a free passage. for A, which would thus behave
+ It would seem to follow that the colony is an annual growth,                 very much as if it were actually in a vacuum. Here, them
+as it has no power of sinking; and very feeble, if any, means                 van ’t Hoff’s conception becomes readily intelligible,
+of indgpendent progression. ThiS is borne out by an ohserv»                     (2) In this case molecules of that liquid would combine
+atioh l was able to make on the shore at Colombo on                           with the molecule A to form an unstable oompouni traces
+July 15; last” On that (late, when the monsoon had already                    of which are $0 often met with in solution; and the com-
+been in progress for some weeks, the. beach along the Galle                   bination would procem‘l until the compound thus formed
+i‘ ce, which is open to the full force of the monsoon, was                    exerted an attractive force on the neighbouring molecules
+covered with hiscult-like discs, which I hall no difficulty in                equal to or less than the force which the rneighhum‘ing
+recognising, from the sculpturing on their surface and the                    molecules exert on each other.
+characteristic appearance          in:   cross-vsoction,    as                  "When this occurs the case wouhl resolve itself into case
+                                                                 those of     (I) previously considered‘ the unit, however, being new not
+Porpifa.     They had quite lost their silvery appearance, and
+                                                                              the molecule A, but the xxmlecular compound of which it
+           1 See Beazley’s “Voyages and Travels,” 1993, 1). 158.              forms a part.
+       No.1822,v0L.7o]
+
+                                                                   © 1904 Nature Publishing Group
+
