@@ -1,0 +1,33 @@
+# Repositório PÚBLICO: o que está aqui nunca vai para o GitHub.
+# Lista de tudo que saiu do índice e por quê: _analise/movimentacoes.md
+
+# --- Sistema (macOS / Google Drive) ---
+.DS_Store
+Icon?
+.~lock.*
+
+# --- Segredos ---
+.env
+.env.*
+!.env.example
+
+# --- Dados de terceiros (privacidade) ---
+docs/email_contacts.md
+_privado/
+
+# --- Direito autoral: PDFs e textos integrais de terceiros (ficam só no disco) ---
+*.pdf
+docs/7*/Artigos/txts/
+
+# --- Claude Code: configuração e memória pessoais ---
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Dados de coleta (brutos não vão; agregados com hash, sim) ---
+data/raw/
