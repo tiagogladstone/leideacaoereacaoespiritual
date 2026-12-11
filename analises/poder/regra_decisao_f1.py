@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Regra de decisão da F1 (Interfone v0): contas que sustentam o PM §3.6, §3.8 e §3.9.
+
+Corrigido em 11/dez/2026 (contradição achada no teste S3): a decisão deixa de usar
+"p oficial = o maior entre o p normal e o p dos time slides" e passa a usar
+Z_dec = S / sqrt(V_dec), com V_dec = max(V_bin, V_SIL, V_rand, V_TS).
+
+Só biblioteca padrão. Semente declarada: 20261211.
+Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
+     python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
+
+Parâmetros: enquanto config/parametros-porteiro.json (T-054) não existe, ficam no
+dicionário PARAM abaixo, cada um com a origem. Quando o arquivo existir, o script
+passa a ler dele e este dicionário sai.
+"""
+import math
+import random
+import sys
+from multiprocessing import Pool
+
+SEMENTE = 20261211
+RAPIDO = "--rapido" in sys.argv
+
+PARAM = {
+    "n_bits_por_ciclo": 10**6,          # PM §3.2 passo 4
+    "ciclos_por_dia": 1440,             # PM §3.2 (1 por minuto, 24 h)
+    "fracao_primario": 0.60,            # PM §3.3 (PEDIDO 30% + PERGUNTA 30%)
+    "fracao_silencio": 0.25,            # PM §3.3
+    "dias_coleta": 10,                  # PM §3.6 / §3.10
+    "dias_ate_olhada": 1,               # PM §3.6 / §3.10 (olhada no dia 6, coleta desde o dia 5)
+    "fracao_injetada": 0.02,            # PM §3.8
+    "eps_injecao": 2e-4,                # PM §3.8
+    "c_olhada": 4.0,                    # PM §3.6 (Haybittle-Peto)
+    "c_final": 2.58,                    # PM §3.6
+    "alfa": 0.005,                      # PM §3.6
+    "eps_fracasso": 1.5e-5,             # PM §3.9
+    "eps_pear": 1e-4,                   # PM cabeçalho (referência PEAR)
+    "eps_portreg": 1e-5,                # PM cabeçalho (referência PortREG)
+    "n_exp_nulos_exame": 5000,          # T-157 / SKILL.md de /exame-de-admissao
+}
+
+n = PARAM["n_bits_por_ciclo"]
+M_dia = round(PARAM["ciclos_por_dia"] * PARAM["fracao_primario"])          # 864
+SIL_dia = round(PARAM["ciclos_por_dia"] * PARAM["fracao_silencio"])        # 360
+M_plan = M_dia * PARAM["dias_coleta"]                                      # 8640
+M_inj = round(M_plan * PARAM["fracao_injetada"])                           # 173
+M_fim = M_plan - M_inj                                                     # 8467
+M_olh_plan = M_dia * PARAM["dias_ate_olhada"]
+M_olh = M_olh_plan - round(M_olh_plan * PARAM["fracao_injetada"])          # 847
+SIL_fim = SIL_dia * PARAM["dias_coleta"]
+SIL_olh = SIL_dia * PARAM["dias_ate_olhada"]
+
+
+def sf(z):
+    """P(N(0,1) >= z)."""
+    return 0.5 * math.erfc(z / math.sqrt(2))
+
+
+def cdf(z):
+    return 1.0 - sf(z)
+
+
+def inv_sf(p):
+    lo, hi = -40.0, 40.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if sf(mid) > p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def binom_pmf(k, N, p):
+    return math.exp(math.lgamma(N + 1) - math.lgamma(k + 1) - math.lgamma(N - k + 1)
+                    + k * math.log(p) + (N - k) * math.log1p(-p))
+
+
+def binom_cdf(k, N, p):
+    return sum(binom_pmf(i, N, p) for i in range(0, k + 1))
+
+
+def titulo(t):
+    print()
+    print("=" * 78)
+    print(t)
+    print("=" * 78)
+
+
+# ---------------------------------------------------------------------------
+# Monte Carlo do nulo: cada experimento gera d por ciclo (d = uns - n/2 já em
+# unidades de sigma0 = sqrt(n/4)), alvos s iid ±1, e calcula as estatísticas.
+# O efeito do microfone entra como cenário de variância (estacionária ou não).
+# ---------------------------------------------------------------------------
+
+def gera_d(r, M, cen, chamada):
+    """d em unidades de sqrt(n/4). chamada=True para ciclos PEDIDO/PERGUNTA."""
+    if cen == "A_ideal":
+        return [r.gauss(0, 1) for _ in range(M)]
+    if cen == "B_inflada_4x":
+        return [r.gauss(0, 2) for _ in range(M)]
+    if cen == "C_chamada_2x":
+        sd = math.sqrt(2) if chamada else 1.0
+        return [r.gauss(0, sd) for _ in range(M)]
+    if cen == "D_estalos":
+        return [r.gauss(0, 5) if r.random() < 0.01 else r.gauss(0, 1) for _ in range(M)]
+    if cen in ("E_deriva_ar09", "F_bug_alvo_pares"):
+        rho = 0.9
+        x = r.gauss(0, 1)
+        out = []
+        for _ in range(M):
+            x = rho * x + math.sqrt(1 - rho * rho) * r.gauss(0, 1)
+            out.append(x)
+        return out
+    raise ValueError(cen)
+
+
+def gera_s(r, M, cen):
+    if cen == "F_bug_alvo_pares":
+        # bug simulado: o alvo se repete em pares (derivação errada), não é iid
+        s = []
+        while len(s) < M:
+            v = 1 if r.random() < 0.5 else -1
+            s.extend([v, v])
+        return s[:M]
+    return [1 if r.random() < 0.5 else -1 for _ in range(M)]
+
+
+def v_ts(d, s):
+    """Média de S_k^2 sobre todos os deslocamentos circulares k = 1..M-1."""
+    M = len(d)
+    tot = 0.0
+    for k in range(1, M):
+        sk = s[k:] + s[:k]
+        S = sum(a * b for a, b in zip(sk, d))
+        tot += S * S
+    return tot / (M - 1)
+
+
+def experimento(args):
+    """Devolve, para R experimentos nulos, as contagens de cruzamento."""
+    cen, M, SIL, R, limiares, com_ts, semente = args
+    r = random.Random(semente)
+    cont = {nome: [0] * len(limiares) for nome in ("bin", "sil", "rand", "dec")}
+    for _ in range(R):
+        d = gera_d(r, M, cen, True)
+        s = gera_s(r, M, cen)
+        dsil = gera_d(r, SIL, cen, False)
+        S = sum(a * b for a, b in zip(s, d))
+        V_bin = float(M)                                  # M * n/4 em unidades de n/4
+        V_sil = M * sum(x * x for x in dsil) / SIL
+        V_rand = sum(x * x for x in d)
+        V_dec = max(V_bin, V_sil, V_rand)
+        if com_ts:
+            V_dec = max(V_dec, v_ts(d, s))
+        Z = {"bin": S / math.sqrt(V_bin), "sil": S / math.sqrt(V_sil),
+             "rand": S / math.sqrt(V_rand), "dec": S / math.sqrt(V_dec)}
+        for nome, z in Z.items():
+            for j, c in enumerate(limiares):
+                if z >= c:
+                    cont[nome][j] += 1
+    return cen, M, R, limiares, com_ts, cont
+
+
+def poder_olhada_com_ts(args):
+    """Poder na olhada com V_dec completo (inclui V_TS), sob efeito eps."""
+    eps, M, SIL, R, semente = args
+    r = random.Random(semente)
+    mu = eps * n / math.sqrt(n / 4)        # deslocamento de d por ciclo, em unidades de sqrt(n/4)
+    cruz = 0
+    razao = []
+    for _ in range(R):
+        s = [1 if r.random() < 0.5 else -1 for _ in range(M)]
+        d = [mu * si + r.gauss(0, 1) for si in s]
+        dsil = [r.gauss(0, 1) for _ in range(SIL)]
+        S = sum(a * b for a, b in zip(s, d))
+        V_bin = float(M)
+        V_sil = M * sum(x * x for x in dsil) / SIL
+        V_rand = sum(x * x for x in d)
+        V_t = v_ts(d, s)
+        V_dec = max(V_bin, V_sil, V_rand, V_t)
+        razao.append(V_dec / M)
+        if S / math.sqrt(V_dec) >= PARAM["c_olhada"]:
+            cruz += 1
+    return eps, R, cruz, sum(razao) / len(razao)
+
+
+def main():
+    c1, c2, alfa = PARAM["c_olhada"], PARAM["c_final"], PARAM["alfa"]
+
+    titulo("1. Tamanhos (conta própria a partir de PARAM)")
+    print(f"ciclos primários por dia           = {M_dia}")
+    print(f"ciclos primários planejados (10 d) = {M_plan}  -> bits = {M_plan * n:.3e}")
+    print(f"ciclos injetados (2%)              = {M_inj}")
+    print(f"ciclos primários sem injeção, fim  = {M_fim}  -> N = {M_fim * n:.3e} bits")
+    print(f"ciclos primários sem injeção, olhada (1 dia) = {M_olh} -> {M_olh * n:.3e} bits")
+    print(f"fração de informação na olhada     = {M_olh / M_fim:.4f}")
+    print(f"ciclos SILÊNCIO: olhada = {SIL_olh}, fim = {SIL_fim}")
+
+    titulo("2. Gasto de alfa (Haybittle-Peto, c1 = 4,0 e c2 = 2,58)")
+    a1, a2 = sf(c1), sf(c2)
+    print(f"P(Z >= 4,0)  = {a1:.3e}")
+    print(f"P(Z >= 2,58) = {a2:.5f}")
+    print(f"limite da união (vale para qualquer fração na olhada) = {a1 + a2:.5f}  (<= {alfa}? {a1 + a2 <= alfa})")
+    r = random.Random(SEMENTE)
+    t = M_olh / M_fim
+    R = 200000 if RAPIDO else 2000000
+    hit = 0
+    for _ in range(R):
+        g1, g2 = r.gauss(0, 1), r.gauss(0, 1)
+        z1 = g1
+        z2 = math.sqrt(t) * g1 + math.sqrt(1 - t) * g2
+        if z1 >= c1 or z2 >= c2:
+            hit += 1
+    print(f"Monte Carlo exato da sequência (t = {t:.3f}, {R} sorteios, semente {SEMENTE}): "
+          f"alfa total = {hit / R:.5f} (EP {math.sqrt(hit / R * (1 - hit / R) / R):.5f})")
+    print(f"sem olhada (só a final em 2,58): alfa = {a2:.5f}")
+
+    titulo("3. Por que a regra antiga (p oficial = maior p, com time slides) não decide")
+    print("Menor p empírico com B time slides = 1/(B+1).")
+    for B in (1000,):
+        print(f"  B = {B}: p mínimo = {1 / (B + 1):.2e}; fronteira da olhada pede p <= {a1:.2e} -> inalcançável")
+    print(f"B mínimo só para a olhada ser alcançável: B >= {math.ceil(1 / a1 - 1)}")
+    for p, nome in ((a1, "olhada"), (a2, "final")):
+        B10 = math.ceil((1 - p) / (p * 0.1 ** 2))
+        print(f"B para erro padrão relativo de 10% no p da {nome} (p = {p:.2e}): {B10}")
+    print(f"deslocamentos circulares distintos disponíveis: olhada = {M_olh - 1}, fim = {M_fim - 1}")
+    print("-> com time slides por deslocamento, o p empírico NÃO pode decidir a olhada em nenhum B.")
+    print(f"Erro relativo de V_TS com todos os deslocamentos (aprox. sqrt(2/(M-1))): "
+          f"olhada = {math.sqrt(2 / (M_olh - 1)):.3f}, fim = {math.sqrt(2 / (M_fim - 1)):.3f}")
+
+    titulo("4. Nulo por Monte Carlo: taxa de cruzamento (Z >= c) por estatística")
+    print("bin  = S/sqrt(M n/4) (variância teórica)       sil = S/sqrt(V_SIL) (regra antiga, só SILÊNCIO)")
+    print("rand = S/sqrt(sum d_i^2)                       dec = S/sqrt(max(V_bin, V_SIL, V_rand[, V_TS]))")
+    print("Valores de referência N(0,1): "
+          + ", ".join(f"P(Z>={c}) = {sf(c):.5f}" for c in (2.0, 2.58, 3.0)))
+    cens = ["A_ideal", "B_inflada_4x", "C_chamada_2x", "D_estalos", "E_deriva_ar09"]
+    R_fim = 2000 if RAPIDO else 20000
+    R_olh = 10000 if RAPIDO else 100000
+    tarefas = []
+    for i, cen in enumerate(cens):
+        tarefas.append((cen, M_fim, SIL_fim, R_fim, (2.0, 2.58, 3.0), False, SEMENTE + 10 + i))
+        tarefas.append((cen, M_olh, SIL_olh, R_olh, (2.0, 2.58, 3.0), False, SEMENTE + 30 + i))
+    R_F = 300 if RAPIDO else 3000
+    tarefas.append(("F_bug_alvo_pares", M_olh, SIL_olh, R_F, (2.0, 2.58, 3.0), True, SEMENTE + 50))
+    tarefas.append(("A_ideal", M_olh, SIL_olh, R_F, (2.0, 2.58, 3.0), True, SEMENTE + 51))
+    with Pool() as pool:
+        res = pool.map(experimento, tarefas)
+        pw = pool.map(poder_olhada_com_ts,
+                      [(PARAM["eps_pear"], M_olh, SIL_olh, 200 if RAPIDO else 1000, SEMENTE + 70)])
+    for cen, M, R, lim, com_ts, cont in res:
+        esc = "fim" if M == M_fim else "olhada"
+        print(f"\n[{cen}] escala {esc} (M = {M}), {R} experimentos nulos, V_TS na máx.: {'sim' if com_ts else 'não'}")
+        for nome in ("bin", "sil", "rand", "dec"):
+            taxas = ", ".join(f"Z>={c}: {cont[nome][j] / R:.5f}" for j, c in enumerate(lim))
+            print(f"  {nome:5s} {taxas}")
+    print("\nEP de uma taxa de 0,005 com 20.000 experimentos = "
+          f"{math.sqrt(0.005 * 0.995 / 20000):.5f}; com 3.000 = {math.sqrt(0.005 * 0.995 / 3000):.5f}")
+
+    titulo("5. Previsões e poder (aprox. normal; kappa = inflação da variância do microfone)")
+    print("Z_esp = 2 eps sqrt(N/kappa) ; P(cruzar c) = Phi(Z_esp - c sqrt(1 + 4 eps^2 n / kappa))")
+    for eps, nome in ((PARAM["eps_pear"], "PEAR 1e-4"), (PARAM["eps_portreg"], "PortREG 1e-5"),
+                      (PARAM["eps_fracasso"], "fracasso 1,5e-5")):
+        for kappa in (1, 2, 4):
+            linha = []
+            for M, c, rot in ((M_olh, c1, "olhada"), (M_fim, c2, "fim")):
+                N = M * n
+                z = 2 * eps * math.sqrt(N / kappa)
+                pc = cdf(z - c * math.sqrt(1 + 4 * eps * eps * n / kappa))
+                linha.append(f"{rot}: Z_esp = {z:5.2f}, P(cruzar) = {pc:.3f}")
+            print(f"  eps {nome:15s} kappa {kappa}: " + " | ".join(linha))
+    # probabilidade de sucesso total (olhada ou final) com correlação sqrt(t)
+    for eps, nome in ((PARAM["eps_pear"], "PEAR"), (PARAM["eps_portreg"], "PortREG")):
+        rr = random.Random(SEMENTE + 90)
+        z1m = 2 * eps * math.sqrt(M_olh * n)
+        z2m = 2 * eps * math.sqrt(M_fim * n)
+        k1 = c1 * math.sqrt(1 + 4 * eps * eps * n)
+        k2 = c2 * math.sqrt(1 + 4 * eps * eps * n)
+        RR = 200000
+        h = 0
+        for _ in range(RR):
+            g1, g2 = rr.gauss(0, 1), rr.gauss(0, 1)
+            if z1m + g1 >= k1 or z2m + math.sqrt(t) * g1 + math.sqrt(1 - t) * g2 >= k2:
+                h += 1
+        print(f"  P(Sucesso, olhada ou fim), eps {nome}, kappa 1 = {h / RR:.3f}")
+    for eps, R, cruz, rz in pw:
+        print(f"  Monte Carlo com V_TS na máx. (olhada, eps = {eps}, {R} exp.): P(cruzar 4,0) = {cruz / R:.3f}; "
+              f"V_dec médio / (M n/4) = {rz:.4f}")
+
+    titulo("6. Zona de Fracasso em Z (eps_sup < 1,5e-5, 95% unilateral, com V_dec)")
+    for kappa in (1, 2, 4):
+        se = math.sqrt(kappa) / (2 * math.sqrt(M_fim * n))
+        zf = PARAM["eps_fracasso"] / se - inv_sf(0.05)
+        print(f"  kappa {kappa}: EP(eps) = {se:.3e}; Fracasso <=> Z_dec < {zf:.3f}")
+    print(f"  z_0,95 unilateral = {inv_sf(0.05):.4f}")
+    print("  (Z_dec < 2,58 em todos os casos: Sucesso e Fracasso não se sobrepõem.)")
+
+    titulo("7. Injeção cega: tamanho e portão de validade")
+    Ninj = M_inj * n
+    se_inj = 1 / (2 * math.sqrt(Ninj))
+    z_inj = PARAM["eps_injecao"] / se_inj
+    print(f"ciclos injetados = {M_inj}, bits = {Ninj:.3e}, EP(eps) = {se_inj:.3e}, z esperado = {z_inj:.2f}")
+    z99 = inv_sf(0.005)
+    p_exclui0 = cdf(z_inj - z99)
+    print(f"Portão: IC de 99% (bilateral, z = {z99:.4f}) do eps dos injetados contém 2e-4 e exclui 0")
+    print(f"  P(IC exclui 0 | pipeline correto, kappa 1) = {p_exclui0:.4f}")
+    print(f"  P(IC contém 2e-4 | pipeline correto) = 0.99 (cobertura nominal)")
+    print(f"  P(portão reprova um pipeline correto) <= {1 - p_exclui0 + 0.01:.4f} (limite da união)")
+    for kappa in (2, 4):
+        print(f"  kappa {kappa}: z esperado = {z_inj / math.sqrt(kappa):.2f}; "
+              f"P(exclui 0) = {cdf(z_inj / math.sqrt(kappa) - z99):.4f}")
+    inj_olh = round(M_olh_plan * PARAM["fracao_injetada"])
+    vies = PARAM["eps_injecao"] * inj_olh * n / math.sqrt(M_olh_plan * n / 4)
+    print(f"Se a olhada incluísse os {inj_olh} ciclos injetados do dia 1: viés em Z = +{vies:.3f}")
+    print(f"  alfa da olhada passaria de {sf(c1):.2e} para {sf(c1 - vies):.2e}")
+
+    titulo("8. Exame de admissão (T-064 / T-157)")
+    Nexp = PARAM["n_exp_nulos_exame"]
+    a_proc = a1 + a2          # teto do alfa do procedimento
+    lo = 0
+    while binom_cdf(lo, Nexp, alfa) < 0.005:
+        lo += 1
+    hi = lo
+    while binom_cdf(hi, Nexp, alfa) < 0.995:
+        hi += 1
+    print(f"{Nexp} experimentos nulos; intervalo binomial de 99% em alfa = {alfa}: {lo} a {hi} rejeições")
+    print(f"  P(dentro | taxa real = {a_proc:.5f}) = {binom_cdf(hi, Nexp, a_proc) - binom_cdf(lo - 1, Nexp, a_proc):.3f}")
+    print(f"  P(reprovar | taxa real = 2 alfa) = {1 - binom_cdf(hi, Nexp, 2 * alfa):.3f}")
+    print(f"  P(reprovar | taxa real = 0,0025, analisador conservador demais) = {binom_cdf(lo - 1, Nexp, 0.0025):.3f}")
+    se_f = 1 / (2 * math.sqrt(M_fim * n))
+    eps_pod = (c2 + inv_sf(0.01)) * se_f
+    print(f"Injeção de poder: eps com 99% de poder na final (kappa 1) = {eps_pod:.3e}")
+    eps_pod_r = 2.7e-5
+    pod = cdf(eps_pod_r / se_f - c2)
+    print(f"  usando eps = 2,7e-5: poder = {pod:.4f}; P(>= 95 de 100 cruzam) = {1 - binom_cdf(94, 100, pod):.4f}")
+    print(f"  se o pipeline perdesse metade do efeito (eps efetivo 1,35e-5): poder = {cdf(1.35e-5 / se_f - c2):.3f}; "
+          f"P(>= 95 de 100) = {1 - binom_cdf(94, 100, cdf(1.35e-5 / se_f - c2)):.2e}")
+    print("Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (esperado 5%)")
+    k = 0
+    while 1 - binom_cdf(k, 100, 0.05) > 0.01:
+        k += 1
+    print(f"  aceitar <= {k}: P(reprovar | cobertura correta) = {1 - binom_cdf(k, 100, 0.05):.4f}; "
+          f"P(reprovar | 20% caem em Fracasso) = {1 - binom_cdf(k, 100, 0.20):.3f}")
+
+
+if __name__ == "__main__":
+    main()

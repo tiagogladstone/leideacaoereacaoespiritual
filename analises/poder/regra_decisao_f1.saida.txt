@@ -1,0 +1,165 @@
+
+==============================================================================
+1. Tamanhos (conta própria a partir de PARAM)
+==============================================================================
+ciclos primários por dia           = 864
+ciclos primários planejados (10 d) = 8640  -> bits = 8.640e+09
+ciclos injetados (2%)              = 173
+ciclos primários sem injeção, fim  = 8467  -> N = 8.467e+09 bits
+ciclos primários sem injeção, olhada (1 dia) = 847 -> 8.470e+08 bits
+fração de informação na olhada     = 0.1000
+ciclos SILÊNCIO: olhada = 360, fim = 3600
+
+==============================================================================
+2. Gasto de alfa (Haybittle-Peto, c1 = 4,0 e c2 = 2,58)
+==============================================================================
+P(Z >= 4,0)  = 3.167e-05
+P(Z >= 2,58) = 0.00494
+limite da união (vale para qualquer fração na olhada) = 0.00497  (<= 0.005? True)
+Monte Carlo exato da sequência (t = 0.100, 2000000 sorteios, semente 20261211): alfa total = 0.00499 (EP 0.00005)
+sem olhada (só a final em 2,58): alfa = 0.00494
+
+==============================================================================
+3. Por que a regra antiga (p oficial = maior p, com time slides) não decide
+==============================================================================
+Menor p empírico com B time slides = 1/(B+1).
+  B = 1000: p mínimo = 9.99e-04; fronteira da olhada pede p <= 3.17e-05 -> inalcançável
+B mínimo só para a olhada ser alcançável: B >= 31574
+B para erro padrão relativo de 10% no p da olhada (p = 3.17e-05): 3157339
+B para erro padrão relativo de 10% no p da final (p = 4.94e-03): 20143
+deslocamentos circulares distintos disponíveis: olhada = 846, fim = 8466
+-> com time slides por deslocamento, o p empírico NÃO pode decidir a olhada em nenhum B.
+Erro relativo de V_TS com todos os deslocamentos (aprox. sqrt(2/(M-1))): olhada = 0.049, fim = 0.015
+
+==============================================================================
+4. Nulo por Monte Carlo: taxa de cruzamento (Z >= c) por estatística
+==============================================================================
+bin  = S/sqrt(M n/4) (variância teórica)       sil = S/sqrt(V_SIL) (regra antiga, só SILÊNCIO)
+rand = S/sqrt(sum d_i^2)                       dec = S/sqrt(max(V_bin, V_SIL, V_rand[, V_TS]))
+Valores de referência N(0,1): P(Z>=2.0) = 0.02275, P(Z>=2.58) = 0.00494, P(Z>=3.0) = 0.00135
+
+[A_ideal] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02145, Z>=2.58: 0.00510, Z>=3.0: 0.00175
+  sil   Z>=2.0: 0.02195, Z>=2.58: 0.00490, Z>=3.0: 0.00175
+  rand  Z>=2.0: 0.02175, Z>=2.58: 0.00500, Z>=3.0: 0.00175
+  dec   Z>=2.0: 0.02105, Z>=2.58: 0.00480, Z>=3.0: 0.00170
+
+[A_ideal] escala olhada (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02291, Z>=2.58: 0.00475, Z>=3.0: 0.00133
+  sil   Z>=2.0: 0.02336, Z>=2.58: 0.00495, Z>=3.0: 0.00134
+  rand  Z>=2.0: 0.02311, Z>=2.58: 0.00455, Z>=3.0: 0.00124
+  dec   Z>=2.0: 0.02064, Z>=2.58: 0.00411, Z>=3.0: 0.00099
+
+[B_inflada_4x] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.16225, Z>=2.58: 0.09935, Z>=3.0: 0.06825
+  sil   Z>=2.0: 0.02425, Z>=2.58: 0.00590, Z>=3.0: 0.00150
+  rand  Z>=2.0: 0.02440, Z>=2.58: 0.00595, Z>=3.0: 0.00155
+  dec   Z>=2.0: 0.02370, Z>=2.58: 0.00570, Z>=3.0: 0.00150
+
+[B_inflada_4x] escala olhada (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.15991, Z>=2.58: 0.10070, Z>=3.0: 0.06949
+  sil   Z>=2.0: 0.02312, Z>=2.58: 0.00508, Z>=3.0: 0.00149
+  rand  Z>=2.0: 0.02303, Z>=2.58: 0.00473, Z>=3.0: 0.00144
+  dec   Z>=2.0: 0.02109, Z>=2.58: 0.00423, Z>=3.0: 0.00124
+
+[C_chamada_2x] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.07890, Z>=2.58: 0.03425, Z>=3.0: 0.01585
+  sil   Z>=2.0: 0.07920, Z>=2.58: 0.03440, Z>=3.0: 0.01570
+  rand  Z>=2.0: 0.02250, Z>=2.58: 0.00420, Z>=3.0: 0.00165
+  dec   Z>=2.0: 0.02250, Z>=2.58: 0.00420, Z>=3.0: 0.00165
+
+[C_chamada_2x] escala olhada (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.07787, Z>=2.58: 0.03351, Z>=3.0: 0.01635
+  sil   Z>=2.0: 0.07831, Z>=2.58: 0.03375, Z>=3.0: 0.01673
+  rand  Z>=2.0: 0.02219, Z>=2.58: 0.00503, Z>=3.0: 0.00128
+  dec   Z>=2.0: 0.02219, Z>=2.58: 0.00503, Z>=3.0: 0.00128
+
+[D_estalos] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.03510, Z>=2.58: 0.00920, Z>=3.0: 0.00330
+  sil   Z>=2.0: 0.02130, Z>=2.58: 0.00490, Z>=3.0: 0.00140
+  rand  Z>=2.0: 0.02155, Z>=2.58: 0.00430, Z>=3.0: 0.00130
+  dec   Z>=2.0: 0.02010, Z>=2.58: 0.00390, Z>=3.0: 0.00120
+
+[D_estalos] escala olhada (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.03572, Z>=2.58: 0.01054, Z>=3.0: 0.00370
+  sil   Z>=2.0: 0.02482, Z>=2.58: 0.00620, Z>=3.0: 0.00185
+  rand  Z>=2.0: 0.02234, Z>=2.58: 0.00459, Z>=3.0: 0.00132
+  dec   Z>=2.0: 0.01900, Z>=2.58: 0.00362, Z>=3.0: 0.00091
+
+[E_deriva_ar09] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02395, Z>=2.58: 0.00635, Z>=3.0: 0.00160
+  sil   Z>=2.0: 0.02435, Z>=2.58: 0.00600, Z>=3.0: 0.00195
+  rand  Z>=2.0: 0.02370, Z>=2.58: 0.00610, Z>=3.0: 0.00155
+  dec   Z>=2.0: 0.02180, Z>=2.58: 0.00530, Z>=3.0: 0.00140
+
+[E_deriva_ar09] escala olhada (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02284, Z>=2.58: 0.00527, Z>=3.0: 0.00133
+  sil   Z>=2.0: 0.02658, Z>=2.58: 0.00732, Z>=3.0: 0.00261
+  rand  Z>=2.0: 0.02250, Z>=2.58: 0.00503, Z>=3.0: 0.00125
+  dec   Z>=2.0: 0.01728, Z>=2.58: 0.00344, Z>=3.0: 0.00071
+
+[F_bug_alvo_pares] escala olhada (M = 847), 3000 experimentos nulos, V_TS na máx.: sim
+  bin   Z>=2.0: 0.07367, Z>=2.58: 0.03100, Z>=3.0: 0.01267
+  sil   Z>=2.0: 0.08000, Z>=2.58: 0.03600, Z>=3.0: 0.01800
+  rand  Z>=2.0: 0.07700, Z>=2.58: 0.02967, Z>=3.0: 0.01233
+  dec   Z>=2.0: 0.02033, Z>=2.58: 0.00300, Z>=3.0: 0.00200
+
+[A_ideal] escala olhada (M = 847), 3000 experimentos nulos, V_TS na máx.: sim
+  bin   Z>=2.0: 0.02000, Z>=2.58: 0.00333, Z>=3.0: 0.00167
+  sil   Z>=2.0: 0.02000, Z>=2.58: 0.00300, Z>=3.0: 0.00133
+  rand  Z>=2.0: 0.01967, Z>=2.58: 0.00333, Z>=3.0: 0.00200
+  dec   Z>=2.0: 0.01767, Z>=2.58: 0.00300, Z>=3.0: 0.00067
+
+EP de uma taxa de 0,005 com 20.000 experimentos = 0.00050; com 3.000 = 0.00129
+
+==============================================================================
+5. Previsões e poder (aprox. normal; kappa = inflação da variância do microfone)
+==============================================================================
+Z_esp = 2 eps sqrt(N/kappa) ; P(cruzar c) = Phi(Z_esp - c sqrt(1 + 4 eps^2 n / kappa))
+  eps PEAR 1e-4       kappa 1: olhada: Z_esp =  5.82, P(cruzar) = 0.959 | fim: Z_esp = 18.40, P(cruzar) = 1.000
+  eps PEAR 1e-4       kappa 2: olhada: Z_esp =  4.12, P(cruzar) = 0.530 | fim: Z_esp = 13.01, P(cruzar) = 1.000
+  eps PEAR 1e-4       kappa 4: olhada: Z_esp =  2.91, P(cruzar) = 0.134 | fim: Z_esp =  9.20, P(cruzar) = 1.000
+  eps PortREG 1e-5    kappa 1: olhada: Z_esp =  0.58, P(cruzar) = 0.000 | fim: Z_esp =  1.84, P(cruzar) = 0.230
+  eps PortREG 1e-5    kappa 2: olhada: Z_esp =  0.41, P(cruzar) = 0.000 | fim: Z_esp =  1.30, P(cruzar) = 0.100
+  eps PortREG 1e-5    kappa 4: olhada: Z_esp =  0.29, P(cruzar) = 0.000 | fim: Z_esp =  0.92, P(cruzar) = 0.048
+  eps fracasso 1,5e-5 kappa 1: olhada: Z_esp =  0.87, P(cruzar) = 0.001 | fim: Z_esp =  2.76, P(cruzar) = 0.571
+  eps fracasso 1,5e-5 kappa 2: olhada: Z_esp =  0.62, P(cruzar) = 0.000 | fim: Z_esp =  1.95, P(cruzar) = 0.265
+  eps fracasso 1,5e-5 kappa 4: olhada: Z_esp =  0.44, P(cruzar) = 0.000 | fim: Z_esp =  1.38, P(cruzar) = 0.115
+  P(Sucesso, olhada ou fim), eps PEAR, kappa 1 = 1.000
+  P(Sucesso, olhada ou fim), eps PortREG, kappa 1 = 0.230
+  Monte Carlo com V_TS na máx. (olhada, eps = 0.0001, 1000 exp.): P(cruzar 4,0) = 0.949; V_dec médio / (M n/4) = 1.0807
+
+==============================================================================
+6. Zona de Fracasso em Z (eps_sup < 1,5e-5, 95% unilateral, com V_dec)
+==============================================================================
+  kappa 1: EP(eps) = 5.434e-06; Fracasso <=> Z_dec < 1.116
+  kappa 2: EP(eps) = 7.685e-06; Fracasso <=> Z_dec < 0.307
+  kappa 4: EP(eps) = 1.087e-05; Fracasso <=> Z_dec < -0.265
+  z_0,95 unilateral = 1.6449
+  (Z_dec < 2,58 em todos os casos: Sucesso e Fracasso não se sobrepõem.)
+
+==============================================================================
+7. Injeção cega: tamanho e portão de validade
+==============================================================================
+ciclos injetados = 173, bits = 1.730e+08, EP(eps) = 3.801e-05, z esperado = 5.26
+Portão: IC de 99% (bilateral, z = 2.5758) do eps dos injetados contém 2e-4 e exclui 0
+  P(IC exclui 0 | pipeline correto, kappa 1) = 0.9964
+  P(IC contém 2e-4 | pipeline correto) = 0.99 (cobertura nominal)
+  P(portão reprova um pipeline correto) <= 0.0136 (limite da união)
+  kappa 2: z esperado = 3.72; P(exclui 0) = 0.8738
+  kappa 4: z esperado = 2.63; P(exclui 0) = 0.5218
+Se a olhada incluísse os 17 ciclos injetados do dia 1: viés em Z = +0.231
+  alfa da olhada passaria de 3.17e-05 para 8.21e-05
+
+==============================================================================
+8. Exame de admissão (T-064 / T-157)
+==============================================================================
+5000 experimentos nulos; intervalo binomial de 99% em alfa = 0.005: 13 a 39 rejeições
+  P(dentro | taxa real = 0.00497) = 0.994
+  P(reprovar | taxa real = 2 alfa) = 0.936
+  P(reprovar | taxa real = 0,0025, analisador conservador demais) = 0.519
+Injeção de poder: eps com 99% de poder na final (kappa 1) = 2.666e-05
+  usando eps = 2,7e-5: poder = 0.9916; P(>= 95 de 100 cruzam) = 0.9998
+  se o pipeline perdesse metade do efeito (eps efetivo 1,35e-5): poder = 0.462; P(>= 95 de 100) = 2.26e-14
+Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (esperado 5%)
+  aceitar <= 11: P(reprovar | cobertura correta) = 0.0043; P(reprovar | 20% caem em Fracasso) = 0.987

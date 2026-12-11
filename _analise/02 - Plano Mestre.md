@@ -126,15 +126,32 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 
 ### 3.6 Estatística primária (uma só)
 
-- **Por ciclo:** d = (uns − N/2) no bloco XOR, e s = +1 ou −1 conforme o alvo.
-- **Primário:** Z = Σ sᵢdᵢ / √(Σ V̂ᵢ), somado sobre **todos os ciclos com chamada e fonte física** (PEDIDO + PERGUNTA, ~60% dos ciclos). A hipótese é única: o desvio acompanha o alvo do ciclo.
-- **Variância empírica [correção: informação].** V̂ é estimada nos ciclos SILÊNCIO e em **1.000 time slides** (os blocos reemparelhados com alvos de outros ciclos). A autocorrelação do microfone infla a variância, e usar N/4 daria um Z inflado. O p-valor oficial é o **maior** entre o p normal (com V̂) e o p por time slides.
+> **Corrigido em 11/dez/2026 (contradição achada no teste S3).** A versão anterior mandava usar como p oficial "o maior entre o p normal e o p por 1.000 time slides" e decidia as zonas pelo Z. As duas regras não cabiam juntas: com B time slides, o menor p empírico possível é 1/(B+1) ≈ 1 × 10⁻³, e a olhada pede p ≤ 3,2 × 10⁻⁵, então a olhada nunca cruzaria, nem com o efeito do PEAR. A correção decide por um Z só, calculado com a **maior** de quatro estimativas de variância (proposta P1 do `metodologo-reg`, caso M2). Contas: `analises/poder/regra_decisao_f1.py`, semente 20261211, saída em `analises/poder/regra_decisao_f1.saida.txt` (conta própria).
+
+- **Por ciclo:** d = (uns − n/2) no bloco XOR, com n = 10⁶ bits, e s = +1 ou −1 conforme o alvo do ciclo (seção 3.3: em PEDIDO, a direção pedida, que vem do HMAC; em PERGUNTA, o bit de R\* combinado com a polaridade sorteada).
+- **Ciclos que entram:** todos os ciclos PEDIDO e PERGUNTA com fonte física que passam nas regras prévias (selo anterior a R\*, assinatura drand verificada, health tests aprovados) e **não** são injetados (3.8). M é o número desses ciclos.
+- **Primário:** S = Σ sᵢdᵢ e **Z_dec = S / √V_dec**. A hipótese é única: o desvio acompanha o alvo do ciclo.
+- **Variância de decisão [correção: informação; corrigido em 11/dez/2026 (contradição achada no teste S3)].** V_dec = **max(V_bin, V_SIL, V_rand, V_TS)**:
+  - V_bin = M·n/4, a variância de uma fonte ideal. É o piso: impede que um ε_sup saia mais estreito do que uma fonte perfeita permitiria;
+  - V_SIL = M × (média de d² nos ciclos SILÊNCIO), a variância da fonte sem chamada;
+  - V_rand = Σ dᵢ² nos próprios ciclos primários. Com alvos que são moedas justas e independentes da fonte, é a variância exata de S dados os d. Cobre o caso em que os ciclos com chamada têm variância maior que os de SILÊNCIO (por exemplo, atividade do daemon que só acontece quando há chamada), que V_SIL não vê;
+  - V_TS = média de S_k² sobre **todos os deslocamentos circulares** k = 1, …, M − 1 da sequência de alvos em relação aos blocos (time slides). São ~846 deslocamentos na olhada e ~8.466 no fim. Cobre estrutura serial na sequência de alvos (por exemplo, um bug de derivação que repete alvos) somada à deriva lenta da fonte, que V_rand não vê.
+- **Por que isso controla o falso positivo.** Sob H0, com os alvos independentes da fonte, S/√V_rand segue N(0,1) dados os d, qualquer que seja a autocorrelação do microfone. Como V_dec ≥ V_rand, Z_dec ≤ S/√V_rand sempre que S > 0, então P(Z_dec ≥ c) ≤ P(S/√V_rand ≥ c) ≈ 1 − Φ(c). No Monte Carlo do nulo (20.000 experimentos na escala final, 100.000 na da olhada, 3.000 no cenário com V_TS), a taxa de Z_dec ≥ 2,58 ficou entre 0,0030 e 0,0057 em todos os cenários, contra 0,00494 nominal. O valor mais alto (0,0057) está a ~1,5 erro padrão do Monte Carlo (EP ≈ 0,0005); o cenário ideal e o de variância 4× diferem só pela escala, à qual S/√V_rand é invariante, e mesmo assim deram 0,0050 e 0,0060 nessa estatística, o que mostra o tamanho do ruído. Já o Z com V_SIL sozinho chegou a ~3,4% quando os ciclos com chamada têm o dobro da variância, o Z com M·n/4 chegou a ~10% com variância 4× maior, e o Z com V_rand sozinho chegou a ~3% com alvos repetidos em pares, caso que só a V_TS pegou (conta própria; saída do script, seção 4).
+- **O que não decide:** o p empírico dos time slides é reportado como diagnóstico e nunca decide. Para que um p empírico decidisse a olhada, seriam precisos B ≥ 31.574 slides só para o p mínimo alcançar 3,2 × 10⁻⁵, e ~3,2 × 10⁶ para um erro padrão relativo de 10%; com deslocamentos circulares, a olhada tem só ~846 distintos. Por isso **nenhum p empírico entra na decisão**, e o número de time slides é fixado como "todos os deslocamentos" (conta própria). O p reportado é 1 − Φ(Z_dec).
+- **O que V_dec não cobre:** um artefato que faça d depender de s (por exemplo, processamento do computador que muda conforme o texto da chamada). Contra isso valem o braço PRNG, a testemunha e a troca de Wood (3.3, 4.3, §7 risco 6), não a variância.
 - **Teste:** unilateral, α = 0,005.
-- **Tamanho fixo:** N = **8,6 × 10⁹ bits** primários, ou seja, 864 ciclos/dia × 10⁶ bits × **10 dias** (conta própria).
-- **Uma olhada intermediária, já declarada** **[enxerto: velocidade]**: com 10% da informação (~1 dia), fronteira de Haybittle-Peto em Z ≥ 4,0. O gasto de α nessa olhada é de 3,2 × 10⁻⁵, e a fronteira final fica em **Z ≥ 2,58**, com α total de 0,005 (simulação de Monte Carlo, conta própria). Fora da olhada, ninguém vê o Z.
-- **Previsões:**
-  - Modelo PEAR por bit (ε = 1e-4): Z ≈ 5,9 em 1 dia (97% de chance de cruzar 4,0) e Z ≈ 18,6 no fim.
-  - Modelo PortREG (ε = 1e-5): Z ≈ 1,9 no fim. A F1 não tem poder para essa escala; quem tem é a F2.
+- **Tamanho e fim da coleta:** a coleta tem **calendário fixo de 10 dias** e termina no fim do dia 14, qualquer que seja o N. O N planejado é 864 ciclos/dia × 10⁶ bits × 10 dias = 8,64 × 10⁹ bits; tirando os ~173 ciclos injetados, ficam ~8,47 × 10⁹ bits primários (conta própria). Lacunas e blocos reprovados reduzem o N, mas não mudam as fronteiras.
+- **Uma olhada intermediária, já declarada** **[enxerto: velocidade; corrigido em 11/dez/2026 (contradição achada no teste S3)]**:
+  - quando: no fim do 1º dia de coleta (dia 6), com ~10% da informação (847 ciclos primários não injetados, conta própria);
+  - regra: cruza se **Z_dec ≥ 4,0** (Haybittle-Peto), com V_dec calculada só com os ciclos até o corte;
+  - os ciclos injetados do dia 1 ficam **fora** da olhada. Se ficassem dentro, somariam ~+0,23 ao Z e o α da olhada passaria de 3,2 × 10⁻⁵ para 8,2 × 10⁻⁵ (conta própria). Como tirá-los sem revelar o cronograma do resto da coleta é a T-150;
+  - a olhada roda o script congelado num processo separado, que devolve só "cruzou" ou "não cruzou". Fora dela, ninguém vê o Z;
+  - se cruzar, a zona Sucesso fica fixada, sujeita ao portão de validade da abertura (3.9). A coleta segue cega até o dia 14, porque o portão e as secundárias precisam dos 10 dias, e o Z final não reabre a decisão;
+  - se a T-150 não entregar um mecanismo ensaiado antes do selo, o pré-registro declara que **não há olhada**, e vale só a análise final, com a mesma fronteira.
+- **Fronteira final: Z_dec ≥ 2,58.** α gasto: 3,17 × 10⁻⁵ na olhada + 4,94 × 10⁻³ na final = 4,97 × 10⁻³ ≤ 0,005 pelo limite da união, que vale para qualquer fração de informação na olhada. O Monte Carlo da sequência com fração 0,10 dá 0,00499 (EP 0,00005), compatível com o teto (conta própria).
+- **Previsões** (κ = inflação da variância do microfone em relação a uma fonte ideal; κ sai da calibração, T-060; conta própria):
+  - Modelo PEAR por bit (ε = 1e-4): com κ = 1, Z ≈ 5,8 em 1 dia (~96% de chance de cruzar 4,0 pela aproximação normal e ~95% no Monte Carlo com V_TS na máxima) e Z ≈ 18,4 no fim. Com κ = 2, a chance de cruzar na olhada cai para ~53%, mas o fim continua com poder de ~100%.
+  - Modelo PortREG (ε = 1e-5): Z ≈ 1,8 no fim com κ = 1 (poder de ~23%). A F1 não tem poder para essa escala; quem tem é a F2.
 
 ### 3.7 Secundárias (rotuladas como tal, sem correção nenhuma que as promova a primária)
 
@@ -150,24 +167,34 @@ Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é
 
 ### 3.8 Controles e integridade
 
-- **Exame de admissão (F0), antes de qualquer dado real:**
-  - 10.000 ciclos simulados com PRNG: a taxa de falso positivo tem de bater com α;
-  - 100 arquivos com ε injetado às cegas por um script de chave separada: ≥ 95% têm de ser recuperados.
-  - É o teste que faltou ao `analise_dados.py`.
-- **Injeção cega em produção [enxerto: ia-escala, correção: informação].** O injetor soma ε = 2 × 10⁻⁴ em 2% dos ciclos com chamada (~170 ciclos em 10 dias), o que dá z ≈ 5,3 nesses ciclos (conta própria). O plano original injetava 1e-5 em 3%, o que dava z ≈ 1,5: o pipeline não acharia as injeções e o nulo nunca valeria. Os ciclos injetados saem do primário na abertura, pela chave.
+- **Exame de admissão (F0), antes de qualquer dado real** **[corrigido em 11/dez/2026 (contradição achada no teste S3); critério da T-157]**. Todos os testes rodam o procedimento inteiro (olhada + final, com Z_dec e V_dec de 3.6) sobre experimentos simulados completos, com o modelo de ruído medido na calibração (T-060):
+  - **falso positivo, em experimentos e não em ciclos:** 5.000 experimentos nulos. Passa com 13 a 39 rejeições (intervalo binomial exato de 99% em α = 0,005). A chance de reprovar um analisador com o dobro do falso positivo é de 94% (conta própria, saída do script, seção 8);
+  - **cenários de estresse da variância:** os mesmos 5.000 experimentos nulos com variância 4× maior, com os ciclos com chamada a 2× a variância do SILÊNCIO, com estalos (1% dos ciclos a 25× a variância), com deriva lenta (AR(1), ρ = 0,9) e com o bug de alvos repetidos em pares somado a essa deriva. Aqui só vale o teto: ≤ 39 rejeições em cada cenário. Um procedimento mais conservador que α não reprova nesses cenários;
+  - **poder:** 100 arquivos com ε = 2,7 × 10⁻⁵ × √κ̂ injetado às cegas por um script de chave separada, com o N cheio (M = 8.467 ciclos). Passa se ≥ 95 cruzarem a fronteira final. O poder esperado é de 99%, e um pipeline que perdesse metade do efeito passaria com chance ~2 × 10⁻¹⁴ (conta própria, κ̂ = 1);
+  - **cobertura do ε_sup:** 100 arquivos com ε = 1,5 × 10⁻⁵ (a escala do critério de fracasso). Passa se no máximo 11 caírem na zona Fracasso: o esperado é 5%, e um pipeline que jogasse 20% dos casos em Fracasso reprovaria com chance de 99% (conta própria). É o teste que impede o Fracasso de descartar um ε que existe;
+  - é o teste que faltou ao `analise_dados.py`.
+- **Injeção cega em produção [enxerto: ia-escala, correção: informação].** O injetor soma ε_inj = 2 × 10⁻⁴ × √max(1, κ̂) em 2% dos ciclos com chamada (~173 ciclos em 10 dias). Com κ̂ = 1, isso dá z ≈ 5,3 nesses ciclos (conta própria). O fator √κ̂ **[corrigido em 11/dez/2026 (contradição achada no teste S3)]** mantém o z quando o microfone infla a variância: sem ele, com κ = 4, o portão de validade (3.9) reprovaria um pipeline correto em ~48% das vezes (conta própria). κ̂ e ε_inj são fixados no pré-registro, antes de selar. O plano original injetava 1e-5 em 3%, o que dava z ≈ 1,5: o pipeline não acharia as injeções e o nulo nunca valeria. Os ciclos injetados saem do primário na abertura, pela chave, e saem também da olhada (3.6, T-150).
 - **Health tests contínuos** da fonte (NIST SP 800-90B: repetição e proporção). Um bloco reprovado é marcado inválido automaticamente, antes da abertura. As lacunas (Mac dormindo, drand fora do ar) são excluídas por regra prévia, nunca pelo resultado.
 - **Painel só de saúde** (`/status-cego`): ciclos, selos, assinaturas e taxa de bits. Nunca mostra o Z.
 - **A chave da semente e a chave da injeção** ficam fora da máquina de coleta, com o hash publicado.
 
 ### 3.9 Critérios de decisão (três zonas, sem buraco)
 
-ε_sup = limite superior unilateral de 95% de ε, calculado com V̂ empírica.
+**[Corrigido em 11/dez/2026 (contradição achada no teste S3).]** Tudo é decidido por Z_dec e V_dec (3.6). Não há segunda regra.
+
+- **Estimativa:** ε̂ = S / (M·n), com erro padrão EP = √V_dec / (M·n).
+- **ε_sup** = ε̂ + 1,645 × EP, o limite superior unilateral de 95% de ε. Usa a mesma V_dec da decisão; por isso nunca é mais estreito do que uma fonte ideal permitiria (piso V_bin).
+- **Portão de validade, conferido antes das zonas.** O script congelado calcula o portão e grava o resultado, com hash, **antes** de calcular o Z_dec do primário:
+  - exame de admissão (3.8) aprovado antes do selo, com o hash do analisador conferido;
+  - injeções recuperadas: o intervalo de 99% (bilateral) do ε estimado só nos ciclos injetados, com a V_dec desses ciclos, contém ε_inj e exclui 0. Com κ̂ = 1, um pipeline correto reprova com chance ≤ 1,4% (conta própria);
+  - se o portão falhar, o resultado é **Inválido (artefato)**: nenhuma zona se aplica, o defeito é consertado e a F1 é repetida com dados novos (ramo "artefato" da árvore em 4). O portão não olha o primário, então não serve de saída para um nulo.
+- **Zonas, avaliadas nesta ordem** (a primeira que valer decide; por isso não há buraco nem sobreposição):
 
 | Zona | Condição | Leitura | Ação |
 |---|---|---|---|
-| **Sucesso** | Z ≥ 4,0 no dia 1, ou Z ≥ 2,58 no fim; admissão aprovada; injeções recuperadas | O canal sem humano desvia na direção do alvo. **Não identifica o agente**: pode ser o "outro lado", o dono ou o experimentador no momento de ler (Schmidt, Bancel). Isso fica escrito antes. | Replicação obrigatória na F2, antes de qualquer anúncio |
-| **Fracasso (nulo informativo)** | ε_sup < 1,5 × 10⁻⁵ (equivale a Z < ~1,1 no fim) | O modelo "por bit, sem humano" fica **descartado na escala do PEAR**, com folga de ~7×, nesta forma. "Ninguém quis atender" **não** é saída admitida. | Publicar o limite e seguir para a F2 (escala PortREG) |
-| **Inconclusivo** | Entre as duas | Não decide | Não estende o F1. A F2, já planejada, é o teste seguinte, com outro pré-registro e dados novos |
+| **Sucesso** | Portão aprovado, e a olhada cruzou (Z_dec ≥ 4,0 no dia 1) ou Z_dec ≥ 2,58 no fim | O canal sem humano desvia na direção do alvo. **Não identifica o agente**: pode ser o "outro lado", o dono ou o experimentador no momento de ler (Schmidt, Bancel). Isso fica escrito antes. | Replicação obrigatória na F2, antes de qualquer anúncio |
+| **Fracasso (nulo informativo)** | Portão aprovado, não é Sucesso, e ε_sup < 1,5 × 10⁻⁵ no fim (com o N planejado de 8,47 × 10⁹ bits, equivale a Z_dec < 1,12 com κ = 1, < 0,31 com κ = 2 e < −0,27 com κ = 4; conta própria) | O modelo "por bit, sem humano" fica **descartado na escala do PEAR**, com folga de ~7×, nesta forma. "Ninguém quis atender" **não** é saída admitida. | Publicar o limite e seguir para a F2 (escala PortREG) |
+| **Inconclusivo** | Portão aprovado, e nem Sucesso nem Fracasso | Não decide | Não estende o F1. A F2, já planejada, é o teste seguinte, com outro pré-registro e dados novos |
 
 ### 3.10 Cronograma da F0 e da F1
 
@@ -345,7 +372,7 @@ Toda convergência termina em proposição testável, encaminhada ao `metodologo
 | # | Risco | Neutralização |
 |---|---|---|
 | 1 | **Bug que fabrica significância** (o precedente é o `analise_dados.py`) | Exame de admissão na F0 e injeção cega em produção, dimensionada para ser achada (3.8) |
-| 2 | **Variância mal especificada** (autocorrelação do microfone) | V̂ empírica, time slides e o p conservador (3.6) |
+| 2 | **Variância mal especificada** (autocorrelação do microfone) | Decisão com a maior de quatro variâncias, V_dec = max(V_bin, V_SIL, V_rand, V_TS), e cenários de estresse no exame de admissão (3.6, 3.8; corrigido em 11/dez/2026, contradição achada no teste S3) |
 | 3 | **Vazamento temporal** (lacre depois do alvo) | R0 no registro, horário determinístico de R\*, rejeição automática, OpenTimestamps |
 | 4 | **Parada opcional e espiar o Z** | N fixo, uma única olhada declarada, painel sem Z, abertura única (`/abrir-lacre`) |
 | 5 | **Jardim de bifurcações** (braços, prefixos, tradições) | Um primário. O resto é rotulado como secundário ou exploratório. Exploração nunca é evidência. |
@@ -415,7 +442,7 @@ Toda convergência termina em proposição testável, encaminhada ao `metodologo
 
 | Skill | Execução | Faz | Funde |
 |---|---|---|---|
-| `exame-de-admissao` | fork · sonnet · agente `analista-reg` | 10.000 nulos e injeção cega; falha se o falso positivo ≠ α ou se a recuperação < 95%. Roda a cada mudança no analisador. | `validar-analisador` (skills), `validar-analise-reg` (CC), `/ensaio-nulo` (interfone) |
+| `exame-de-admissao` | fork · sonnet · agente `analista-reg` | 5.000 experimentos nulos (e os cenários de estresse da variância), injeção de poder e cobertura do ε_sup, com os critérios de 3.8 (corrigido em 11/dez/2026, contradição achada no teste S3). Roda a cada mudança no analisador. | `validar-analisador` (skills), `validar-analise-reg` (CC), `/ensaio-nulo` (interfone) |
 | `selar` | fork · haiku · `effort: low` | Nonce, SHA-256, OpenTimestamps e log. Sela pré-registro, script de análise, banco de chamadas, hash da semente e hash da chave de injeção. | `selar-documento`, `proof-of-intent`, `/pre-registrar`, `/registrar-fase` |
 | `status-cego` | fork · haiku · `effort: low` | Saúde do sistema: ciclos, selos, assinaturas, health tests, lacunas. **Nunca mostra o Z.** | `painel-saude`, `auditar-fonte`, `/status-porteiro` |
 | `abrir-lacre` | `disable-model-invocation: true` (só o dono dispara) · fork · sonnet | Confere hashes, revela a semente e a chave de injeção, roda o script congelado uma vez e entrega ao `auditor-de-sinal` | `/abrir-lacre`, `abrir-dados`, `/desblindar`, `placar-selado`, `analisar-lote` |
