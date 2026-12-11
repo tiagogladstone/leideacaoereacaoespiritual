@@ -351,7 +351,7 @@ def descarte(args):
         s d < -t, com t tal que P(s d < -t) = K / ped, até K descartes.
     modo 'congela' (desenho novo: os bits do ciclo só ficam legíveis depois do selo): não vê o
         d do ciclo; descarta o ciclo, de qualquer braço primário, sempre que o Z corrente dos
-        ciclos já selados for >= 2,58, até K descartes.
+        ciclos já selados for >= c_final (2,576), até K descartes.
     Z_dec final = S / sqrt(max(V_bin, V_SIL, V_rand)) (V_TS fora, por custo; ela só aumenta V_dec)."""
     modo, K, ped, R, semente = args
     r = random.Random(semente)
