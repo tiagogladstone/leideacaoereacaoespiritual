@@ -39,6 +39,24 @@ a round(200 sqrt(max(1, kappa_hat))), a fórmula de PM §3.8. Entra a §13 (cort
 teste de aceite: limite superior da chance de 'selo sem bloco' com zero falhas em N cortes).
 As §1 a §11 mantêm sementes e resultados; na §12, as linhas antigas também.
 
+Rodada 5 da auditoria do S3 (11/dez/2026; decisões do lead sobre os achados da rodada 4):
+- a F1 fica SEM olhada intermediária (T-150 resolvida assim): todo registro é trancado para R_fim,
+  e o alfa inteiro (0,005) vai para o teste final. A fronteira final passa a c_final = 2,576, o
+  menor valor com três casas que mantém P(Z >= c) <= alfa (era 2,58 com a olhada em 4,0). Saem
+  c_olhada e dias_ate_olhada; as §2, §5, §9 e §10 deixam de simular a olhada. A escala de 1 dia
+  (M = 847) fica só como teste da estatística em amostra menor (§3 e §4), sem papel na decisão.
+  Uma olhada pode voltar na F2, com desenho e gasto de alfa próprios;
+- §12: o T passa a somar também os PERGUNTA perdidos com registro de sorteio (s = LSB(R*) xor
+  polaridade, calculável na abertura), e d_prev passa a ser o d do último ciclo selado da FONTE
+  FÍSICA (PEDIDO, PERGUNTA ou SILÊNCIO; o PRNG fica fora). A simulação passa a correr sobre o
+  calendário inteiro (14.400 ciclos, os quatro braços, a deriva AR(1) por minuto), com as linhas
+  'preditivo' (os dois braços), 'só PERGUNTA' (o ataque que escapava do T antigo), 'ciente',
+  'invisível' (perdas antes da gravação do registro de sorteio, que o T não vê) e 'honesto';
+- §14 nova: teto próprio para ciclos do calendário com lacre e sem registro de sorteio;
+- §13: o teste dos 60 cortes passa a exigir também cadeia verificável (fsync do log a cada
+  registro e regra de recuperação); só o texto muda.
+Mudam os números das §2 a §5 e §8 a §12 (fronteira nova; §4 e §7 com as mesmas sementes).
+
 Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
@@ -60,12 +78,12 @@ PARAM = {
     "ciclos_por_dia": 1440,             # PM §3.2 (1 por minuto, 24 h)
     "fracao_primario": 0.60,            # PM §3.3 (PEDIDO 30% + PERGUNTA 30%)
     "fracao_silencio": 0.25,            # PM §3.3
+    "fracao_prng": 0.15,                # PM §3.3
     "dias_coleta": 10,                  # PM §3.6 / §3.10
-    "dias_ate_olhada": 1,               # PM §3.6 / §3.10 (olhada no dia 6, coleta desde o dia 5)
+    "dias_escala_reduzida": 1,          # só teste da estatística em amostra menor (§3, §4); a F1 não tem olhada
     "fracao_injetada": 0.02,            # PM §3.8
     "eps_injecao": 2e-4,                # PM §3.8
-    "c_olhada": 4.0,                    # PM §3.6 (Haybittle-Peto)
-    "c_final": 2.58,                    # PM §3.6
+    "c_final": 2.576,                   # PM §3.6 (rodada 5, sem olhada): menor c com 3 casas e P(Z >= c) <= alfa
     "alfa": 0.005,                      # PM §3.6
     "eps_fracasso": 1.5e-5,             # PM §3.9
     "eps_pear": 1e-4,                   # PM cabeçalho (referência PEAR)
@@ -77,6 +95,7 @@ PARAM = {
     "fracao_marcados_pedido": 0.04,     # PM §3.8 / §7.1 item 2
     "kappa_hat": 1.0,                   # valor FICTÍCIO do caso S3; no real vem da T-060
     "limiar_T_preditivo": 3.0,          # PM §3.9 (rodada 4): |T| >= 3 -> Inválido; proposta do auditor-de-sinal, adotada pelo lead
+    "teto_lacre_sem_sorteio": 5,        # PM §3.9 (rodada 5): ciclos com lacre e sem registro de sorteio; proposta do metodologo-reg (§14), dono decide (T-054)
 }
 
 # Rodada 3: contagens absolutas, sem arredondamento a escolher depois.
@@ -92,10 +111,11 @@ SIL_dia = round(PARAM["ciclos_por_dia"] * PARAM["fracao_silencio"])        # 360
 M_plan = M_dia * PARAM["dias_coleta"]                                      # 8640
 M_inj = round(M_plan * PARAM["fracao_injetada"])                           # 173
 M_fim = M_plan - M_inj                                                     # 8467
-M_olh_plan = M_dia * PARAM["dias_ate_olhada"]
-M_olh = M_olh_plan - round(M_olh_plan * PARAM["fracao_injetada"])          # 847
+# Escala reduzida de 1 dia: só para testar a estatística em amostra menor (§3, §4). Não decide nada.
+M_1d_plan = M_dia * PARAM["dias_escala_reduzida"]
+M_1d = M_1d_plan - round(M_1d_plan * PARAM["fracao_injetada"])            # 847
 SIL_fim = SIL_dia * PARAM["dias_coleta"]
-SIL_olh = SIL_dia * PARAM["dias_ate_olhada"]
+SIL_1d = SIL_dia * PARAM["dias_escala_reduzida"]
 
 
 def sf(z):
@@ -209,8 +229,9 @@ def experimento(args):
     return cen, M, R, limiares, com_ts, cont
 
 
-def poder_olhada_com_ts(args):
-    """Poder na olhada com V_dec completo (inclui V_TS), sob efeito eps."""
+def poder_1d_com_ts(args):
+    """Poder na escala reduzida de 1 dia com V_dec completo (inclui V_TS), sob efeito eps, contra c_final.
+    Só mede quanto a V_TS custa em poder numa amostra pequena; a F1 não decide em 1 dia."""
     eps, M, SIL, R, semente = args
     r = random.Random(semente)
     mu = eps * n / math.sqrt(n / 4)        # deslocamento de d por ciclo, em unidades de sqrt(n/4)
@@ -227,7 +248,7 @@ def poder_olhada_com_ts(args):
         V_t = v_ts(d, s)
         V_dec = max(V_bin, V_sil, V_rand, V_t)
         razao.append(V_dec / M)
-        if S / math.sqrt(V_dec) >= PARAM["c_olhada"]:
+        if S / math.sqrt(V_dec) >= PARAM["c_final"]:
             cruz += 1
     return eps, R, cruz, sum(razao) / len(razao)
 
@@ -255,71 +276,40 @@ def portao_mc(args):
     return kappa, R, soma_z, reprova
 
 
-def parada_opcional(args):
-    """Nulo. Quem espia o Z para a coleta quando Z >= 2,58.
-    modo 'diaria': espia no fim de cada dia (10 olhadas), sem regra.
-    modo 'teto': com a regra das lacunas, só pode parar sem invalidar se faltarem
-    no máximo b ciclos primários (contagem absoluta); espia a cada ciclo dessa janela final.
+def parada_diaria(args):
+    """Nulo, sem olhada (rodada 5). Quem espia o Z no fim de cada um dos 10 dias para a coleta
+    quando Z >= c_final, sem regra das lacunas.
     Vale só se a decisão de perder um ciclo não vê os bits do próprio ciclo (§12)."""
-    modo, b, R, semente = args
+    R, semente = args
     r = random.Random(semente)
-    c1, c2 = PARAM["c_olhada"], PARAM["c_final"]
-    t1 = M_olh / M_fim
+    c2 = PARAM["c_final"]
     hit = 0
     for _ in range(R):
-        w1 = r.gauss(0, math.sqrt(t1))
-        if w1 / math.sqrt(t1) >= c1:          # olhada oficial (Haybittle-Peto)
-            hit += 1
-            continue
-        if modo == "diaria":
-            w, t, ok = w1, t1, False
-            for dia in range(2, PARAM["dias_coleta"] + 1):
-                tn = dia / PARAM["dias_coleta"]
-                w += r.gauss(0, math.sqrt(tn - t))
-                t = tn
-                if w / math.sqrt(t) >= c2:
-                    ok = True
-                    break
-            # também a "espiada" no fim do dia 1 com 2,58
-            if ok or w1 / math.sqrt(t1) >= c2:
+        w, t = 0.0, 0.0
+        for dia in range(1, PARAM["dias_coleta"] + 1):
+            tn = dia / PARAM["dias_coleta"]
+            w += r.gauss(0, math.sqrt(tn - t))
+            t = tn
+            if w / math.sqrt(t) >= c2:
                 hit += 1
-        else:
-            passos = max(1, int(b))
-            t0 = 1 - passos / M_fim
-            w = w1 + r.gauss(0, math.sqrt(t0 - t1))
-            ok = w / math.sqrt(t0) >= c2
-            dt = 1 / M_fim
-            k = 0
-            while not ok and k < passos:
-                w += r.gauss(0, math.sqrt(dt))
-                k += 1
-                ok = w / math.sqrt(t0 + k * dt) >= c2
-            if ok:
-                hit += 1
-    return modo, b, R, hit
+                break
+    return R, hit
 
 
 def parada_janelas(args):
-    """Rodada 3: como parada_opcional modo 'teto', mas com o MESMO passeio para todas as janelas
-    (números aleatórios comuns), para que alfa cresça com a janela em cada sorteio.
-    Para cada janela b (ciclos primários), conta o passeio que cruza 2,58 em algum ciclo dos
-    últimos b do plano (ou cruzou 4,0 na olhada)."""
+    """Rodada 3 (sem olhada desde a rodada 5): o MESMO passeio para todas as janelas (números
+    aleatórios comuns), para que alfa cresça com a janela em cada sorteio. Para cada janela b
+    (ciclos primários), conta o passeio que cruza c_final em algum ciclo dos últimos b do plano."""
     janelas, R, semente = args
     r = random.Random(semente)
-    c1, c2 = PARAM["c_olhada"], PARAM["c_final"]
-    t1 = M_olh / M_fim
+    c2 = PARAM["c_final"]
     bmax = max(janelas)
     t0 = 1 - bmax / M_fim
     dt = 1 / M_fim
     hits = {b: 0 for b in janelas}
     for _ in range(R):
-        w1 = r.gauss(0, math.sqrt(t1))
-        if w1 / math.sqrt(t1) >= c1:
-            for b in janelas:
-                hits[b] += 1
-            continue
-        w = w1 + r.gauss(0, math.sqrt(t0 - t1))
-        # guarda o ÚLTIMO ciclo da maior janela em que Z >= 2,58; quem para ali deixa de coletar
+        w = r.gauss(0, math.sqrt(t0))
+        # guarda o ÚLTIMO ciclo da maior janela em que Z >= c_final; quem para ali deixa de coletar
         # 'falta' ciclos, e a janela b admite a parada se falta <= b.
         falta = bmax if w / math.sqrt(t0) >= c2 else None      # k = 0 é o início da maior janela
         sq = math.sqrt(dt)
@@ -335,22 +325,19 @@ def parada_janelas(args):
 
 
 def zonas_mc(args):
-    """Chance de Sucesso, Fracasso e Inconclusivo, com EP de V_dec ~ (kappa + 4 eps^2 n)."""
+    """Chance de Sucesso, Fracasso e Inconclusivo, com EP de V_dec ~ (kappa + 4 eps^2 n). Sem olhada."""
     eps, kappa, R, semente = args
     r = random.Random(semente)
-    c1, c2, ef = PARAM["c_olhada"], PARAM["c_final"], PARAM["eps_fracasso"]
-    N1, N = M_olh * n, M_fim * n
-    t = M_olh / M_fim
-    sd1, sd = math.sqrt(kappa) / (2 * math.sqrt(N1)), math.sqrt(kappa) / (2 * math.sqrt(N))
+    c2, ef = PARAM["c_final"], PARAM["eps_fracasso"]
+    N = M_fim * n
+    sd = math.sqrt(kappa) / (2 * math.sqrt(N))
     infl = math.sqrt(max(1.0, kappa + 4 * eps * eps * n))
-    ep1, ep = infl / (2 * math.sqrt(N1)), infl / (2 * math.sqrt(N))
+    ep = infl / (2 * math.sqrt(N))
     z95 = inv_sf(0.05)
     suc = fra = 0
     for _ in range(R):
-        g1, g2 = r.gauss(0, 1), r.gauss(0, 1)
-        e1 = eps + sd1 * g1
-        ef_ = eps + sd * (math.sqrt(t) * g1 + math.sqrt(1 - t) * g2)
-        if e1 / ep1 >= c1 or ef_ / ep >= c2:
+        ef_ = eps + sd * r.gauss(0, 1)
+        if ef_ / ep >= c2:
             suc += 1
         elif ef_ + z95 * ep < ef:
             fra += 1
@@ -397,45 +384,72 @@ def descarte(args):
 
 
 def descarte_preditivo(args):
-    """§12, rodada 4. Nulo, kappa 1. d dos ciclos primários segue AR(1) com coeficiente rho e
-    variância 1 (deriva entre ciclos; o passeio considera só os ciclos primários em sequência, como
-    na conta da auditoria). Cada ciclo é PEDIDO com prob. ped/M_fim. Quem decide conhece o s do
-    PEDIDO no início do ciclo e o d do último ciclo SELADO (d_prev, em claro depois do selo); não
-    vê o d do próprio ciclo. Um ciclo perdido não muda d_prev do seguinte.
-    modo 'preditivo': perde o PEDIDO quando s d_prev < -t, P(s d_prev < -t) = K/ped, até K perdas.
-    modo 'ciente': conhece o portão. Perde PEDIDO com |d_prev| >= a (P = 1,5 K/ped), aceitando os de
-        s d_prev < 0 enquanto T fica >= -(limiar - 0,3) e os de s d_prev > 0 só para abrir folga
-        quando T < -(limiar - 0,8); até K perdas. Heurística: o ganho de um atacante ótimo pode ser maior.
-    modo 'honesto': perde cada PEDIDO com prob. K/ped, sem olhar nada (perdas independentes de s).
-    T = sum s_c d_prev(c) / sqrt(sum d_prev(c)^2) sobre os PEDIDO perdidos; portão: |T| >= limiar."""
-    modo, rho, K, ped, R, semente = args
+    """§12 (rodada 4; calendário inteiro, T e d_prev novos na rodada 5). Nulo, kappa 1.
+    Calendário: SLOTS_PLANO ciclos de 1 minuto, cada um PEDIDO, PERGUNTA, SILÊNCIO ou PRNG com as
+    frações de PM §3.3; ~4% dos PEDIDO são marcados (injetados) e saem do primário (o efeito
+    injetado fica fora desta conta). A deriva do microfone é AR(1) por minuto, coeficiente rho,
+    variância 1; os ciclos da fonte física (PEDIDO, PERGUNTA, SILÊNCIO) leem d = x do minuto, e o
+    PRNG não lê o microfone. d_prev(c) = d do último ciclo SELADO da fonte física antes de c (o PRNG
+    fica fora). Um ciclo perdido não é selado e não muda d_prev. Quem decide conhece o s de cada
+    primário (PEDIDO não marcado e PERGUNTA) no início do ciclo e não vê o d do próprio ciclo.
+    modos:
+      'preditivo'   perde primário quando s d_prev < -t, P(s d_prev < -t) = K/n_alvo, até K perdas;
+      'so_pergunta' o mesmo só em PERGUNTA (P = K/n_perg): o ataque que o T da rodada 4 (só PEDIDO)
+                    não via;
+      'ciente'      conhece o portão (T novo): perde primário com |d_prev| >= a (P = 1,5 K/n_alvo),
+                    aceitando os de s d_prev < 0 enquanto T fica >= -(limiar - 0,3) e os de
+                    s d_prev > 0 só para abrir folga quando T < -(limiar - 0,8). Heurística;
+      'invisivel'   como 'preditivo', mas interrompe ANTES da gravação do registro de sorteio, então
+                    o T não vê a perda (só o teto de ciclos com lacre e sem registro, §14);
+      'honesto'     perde cada primário com prob. K/n_alvo, sem olhar nada (perdas independentes de s).
+    T     = sum s_c d_prev(c) / sqrt(sum d_prev(c)^2) sobre os PEDIDO não marcados e os PERGUNTA
+            perdidos com registro de sorteio (rodada 5);
+    T_ped = a mesma conta só sobre os PEDIDO (o T da rodada 4), para comparação."""
+    modo, rho, K, R, semente = args
     r = random.Random(semente)
     c2, L = PARAM["c_final"], PARAM["limiar_T_preditivo"]
-    p_ped = ped / M_fim
-    t_pred = inv_sf(K / ped)
-    a_cie = inv_sf(min(0.5, 0.75 * K / ped))      # 2 sf(a) = 1,5 K/ped
-    p_hon = K / ped
+    f_ped = PARAM["fracao_pedido"]
+    f_per = PARAM["fracao_primario"] - PARAM["fracao_pedido"]
+    f_sil = PARAM["fracao_silencio"]
+    f_marc = PARAM["fracao_marcados_pedido"]
+    n_alvo = SLOTS_PLANO * (f_ped * (1 - f_marc) + f_per)
+    n_perg = SLOTS_PLANO * f_per
+    base = n_perg if modo == "so_pergunta" else n_alvo
+    t_pred = inv_sf(K / base)
+    a_cie = inv_sf(min(0.5, 0.75 * K / n_alvo))      # 2 sf(a) = 1,5 K/n_alvo
+    p_hon = K / n_alvo
     inov = math.sqrt(1 - rho * rho)
-    hit = flag = hit_passa = 0
+    lim_ped, lim_per, lim_sil = f_ped, f_ped + f_per, f_ped + f_per + f_sil
+    hit = flag = flag_ped = hit_passa = 0
     soma_z = 0.0
     for _ in range(R):
         x = r.gauss(0, 1)
         d_prev = None
-        S = Vr = A = B = 0.0
+        S = Vr = A = B = Ap = Bp = 0.0
         m = usados = 0
-        for _i in range(M_fim):
-            e_ped = r.random() < p_ped
-            s_ = 1 if r.random() < 0.5 else -1
+        for _i in range(SLOTS_PLANO):
             x = rho * x + inov * r.gauss(0, 1)
-            d = x
+            u = r.random()
+            if u >= lim_sil:                 # PRNG: não lê o microfone, não muda d_prev
+                continue
+            if u >= lim_per:                 # SILÊNCIO: selado, fonte física
+                d_prev = x
+                continue
+            e_ped = u < lim_ped
+            if e_ped and r.random() < f_marc:  # PEDIDO marcado: fora do primário, selado
+                d_prev = x
+                continue
+            s_ = 1 if r.random() < 0.5 else -1
             perde = False
-            if e_ped and usados < K:
+            if usados < K:
                 if modo == "honesto":
                     perde = r.random() < p_hon
                 elif d_prev is not None:
                     v = s_ * d_prev
-                    if modo == "preditivo":
+                    if modo in ("preditivo", "invisivel"):
                         perde = v < -t_pred
+                    elif modo == "so_pergunta":
+                        perde = (not e_ped) and v < -t_pred
                     elif abs(d_prev) >= a_cie:
                         if v < 0:
                             perde = (A + v) / math.sqrt(B + d_prev * d_prev) >= -(L - 0.3)
@@ -443,126 +457,112 @@ def descarte_preditivo(args):
                             perde = B > 0 and A / math.sqrt(B) < -(L - 0.8)
             if perde:
                 usados += 1
-                if d_prev is not None:
+                if modo != "invisivel" and d_prev is not None:
                     A += s_ * d_prev
                     B += d_prev * d_prev
+                    if e_ped:
+                        Ap += s_ * d_prev
+                        Bp += d_prev * d_prev
                 continue
-            S += s_ * d
-            Vr += d * d
+            S += s_ * x
+            Vr += x * x
             m += 1
-            d_prev = d
+            d_prev = x
         Vs = m * sum(r.gauss(0, 1) ** 2 for _ in range(SIL_fim)) / SIL_fim
         z = S / math.sqrt(max(float(m), Vs, Vr))
         T = A / math.sqrt(B) if B > 0 else 0.0
+        Tp = Ap / math.sqrt(Bp) if Bp > 0 else 0.0
         reprova = abs(T) >= L
         soma_z += z
         hit += z >= c2
         flag += reprova
+        flag_ped += abs(Tp) >= L
         hit_passa += (z >= c2) and not reprova
-    return modo, rho, K, R, hit, flag, hit_passa, soma_z
+    return modo, rho, K, R, hit, flag, flag_ped, hit_passa, soma_z
 
 
 def main():
-    c1, c2, alfa = PARAM["c_olhada"], PARAM["c_final"], PARAM["alfa"]
+    c2, alfa = PARAM["c_final"], PARAM["alfa"]
 
     titulo("1. Tamanhos (conta própria a partir de PARAM)")
     print(f"ciclos primários por dia           = {M_dia}")
     print(f"ciclos primários planejados (10 d) = {M_plan}  -> bits = {M_plan * n:.3e}")
     print(f"ciclos injetados (2%)              = {M_inj}")
     print(f"ciclos primários sem injeção, fim  = {M_fim}  -> N = {M_fim * n:.3e} bits")
-    print(f"ciclos primários sem injeção, olhada (1 dia) = {M_olh} -> {M_olh * n:.3e} bits")
-    print(f"fração de informação na olhada     = {M_olh / M_fim:.4f}")
-    print(f"ciclos SILÊNCIO: olhada = {SIL_olh}, fim = {SIL_fim}")
+    print(f"escala reduzida de 1 dia (só teste da estatística, §3 e §4; a F1 não tem olhada) = {M_1d} ciclos")
+    print(f"ciclos SILÊNCIO: 1 dia = {SIL_1d}, fim = {SIL_fim}")
+    print(f"ciclos do calendário no plano = {SLOTS_PLANO}")
 
-    titulo("2. Gasto de alfa (Haybittle-Peto, c1 = 4,0 e c2 = 2,58)")
-    a1, a2 = sf(c1), sf(c2)
-    print(f"P(Z >= 4,0)  = {a1:.3e}")
-    print(f"P(Z >= 2,58) = {a2:.5f}")
-    print(f"limite da união (vale para qualquer fração na olhada) = {a1 + a2:.5f}  (<= {alfa}? {a1 + a2 <= alfa})")
+    titulo("2. Gasto de alfa (rodada 5: sem olhada; o alfa inteiro vai para o teste final)")
+    z_exato = inv_sf(alfa)
+    a2 = sf(c2)
+    print(f"alfa pré-registrado = {alfa}; z_(1-alfa) exato = {z_exato:.5f}")
+    print(f"fronteira final c = {c2} (menor valor com 3 casas e P(Z >= c) <= alfa): "
+          f"P(Z >= {c2}) = {a2:.6f}  (<= {alfa}? {a2 <= alfa}); "
+          f"com {c2 - 0.001:.3f}: {sf(c2 - 0.001):.6f} (<= {alfa}? {sf(c2 - 0.001) <= alfa})")
+    print(f"referência, desenho anterior com olhada (c1 = 4,0; c2 = 2,58): "
+          f"{sf(4.0):.3e} + {sf(2.58):.5f} = {sf(4.0) + sf(2.58):.5f}")
     r = random.Random(SEMENTE)
-    t = M_olh / M_fim
     R = 200000 if RAPIDO else 2000000
-    hit = 0
-    for _ in range(R):
-        g1, g2 = r.gauss(0, 1), r.gauss(0, 1)
-        z1 = g1
-        z2 = math.sqrt(t) * g1 + math.sqrt(1 - t) * g2
-        if z1 >= c1 or z2 >= c2:
-            hit += 1
-    print(f"Monte Carlo exato da sequência (t = {t:.3f}, {R} sorteios, semente {SEMENTE}): "
-          f"alfa total = {hit / R:.5f} (EP {math.sqrt(hit / R * (1 - hit / R) / R):.5f})")
-    print(f"sem olhada (só a final em 2,58): alfa = {a2:.5f}")
+    hit = sum(1 for _ in range(R) if r.gauss(0, 1) >= c2)
+    print(f"Monte Carlo do teste único ({R} sorteios, semente {SEMENTE}): "
+          f"alfa = {hit / R:.5f} (EP {math.sqrt(hit / R * (1 - hit / R) / R):.5f})")
 
-    titulo("3. Por que a regra antiga (p oficial = maior p, com time slides) não decide")
+    titulo("3. Por que o p empírico dos time slides não decide")
     print("Menor p empírico com B time slides = 1/(B+1).")
-    for B in (1000,):
-        print(f"  B = {B}: p mínimo = {1 / (B + 1):.2e}; fronteira da olhada pede p <= {a1:.2e} -> inalcançável")
-    print(f"B mínimo só para a olhada ser alcançável: B >= {math.ceil(1 / a1 - 1)}")
-    for p, nome in ((a1, "olhada"), (a2, "final")):
-        B10 = math.ceil((1 - p) / (p * 0.1 ** 2))
-        print(f"B para erro padrão relativo de 10% no p da {nome} (p = {p:.2e}): {B10}")
-    print(f"deslocamentos circulares distintos disponíveis: olhada = {M_olh - 1}, fim = {M_fim - 1}")
-    print("-> com time slides por deslocamento, o p empírico NÃO pode decidir a olhada em nenhum B.")
+    p_ = a2
+    B10 = math.ceil((1 - p_) / (p_ * 0.1 ** 2))
+    print(f"B para erro padrão relativo de 10% no p da fronteira final (p = {p_:.2e}): {B10}")
+    print(f"deslocamentos circulares distintos disponíveis: fim = {M_fim - 1}; escala de 1 dia = {M_1d - 1}")
+    print(f"-> o p empírico por deslocamento não alcança erro relativo de 10% na fronteira (faltam "
+          f"{B10 - (M_fim - 1)} deslocamentos); decide só o Z_dec.")
+    print(f"Referência para uma olhada futura (F2) com fronteira 4,0: B >= {math.ceil(1 / sf(4.0) - 1)} "
+          f"só para o p mínimo alcançá-la.")
     print(f"Erro relativo de V_TS com todos os deslocamentos (aprox. sqrt(2/(M-1))): "
-          f"olhada = {math.sqrt(2 / (M_olh - 1)):.3f}, fim = {math.sqrt(2 / (M_fim - 1)):.3f}")
+          f"1 dia = {math.sqrt(2 / (M_1d - 1)):.3f}, fim = {math.sqrt(2 / (M_fim - 1)):.3f}")
 
     titulo("4. Nulo por Monte Carlo: taxa de cruzamento (Z >= c) por estatística")
     print("bin  = S/sqrt(M n/4) (variância teórica)       sil = S/sqrt(V_SIL) (regra antiga, só SILÊNCIO)")
     print("rand = S/sqrt(sum d_i^2)                       dec = S/sqrt(max(V_bin, V_SIL, V_rand[, V_TS]))")
+    lims = (2.0, c2, 3.0)
     print("Valores de referência N(0,1): "
-          + ", ".join(f"P(Z>={c}) = {sf(c):.5f}" for c in (2.0, 2.58, 3.0)))
+          + ", ".join(f"P(Z>={c}) = {sf(c):.5f}" for c in lims))
     cens = ["A_ideal", "B_inflada_4x", "C_chamada_2x", "D_estalos", "E_deriva_ar09"]
     R_fim = 2000 if RAPIDO else 20000
-    R_olh = 10000 if RAPIDO else 100000
+    R_1d = 10000 if RAPIDO else 100000
     tarefas = []
     for i, cen in enumerate(cens):
-        tarefas.append((cen, M_fim, SIL_fim, R_fim, (2.0, 2.58, 3.0), False, SEMENTE + 10 + i))
-        tarefas.append((cen, M_olh, SIL_olh, R_olh, (2.0, 2.58, 3.0), False, SEMENTE + 30 + i))
+        tarefas.append((cen, M_fim, SIL_fim, R_fim, lims, False, SEMENTE + 10 + i))
+        tarefas.append((cen, M_1d, SIL_1d, R_1d, lims, False, SEMENTE + 30 + i))
     R_F = 300 if RAPIDO else 3000
-    tarefas.append(("F_bug_alvo_pares", M_olh, SIL_olh, R_F, (2.0, 2.58, 3.0), True, SEMENTE + 50))
-    tarefas.append(("A_ideal", M_olh, SIL_olh, R_F, (2.0, 2.58, 3.0), True, SEMENTE + 51))
+    tarefas.append(("F_bug_alvo_pares", M_1d, SIL_1d, R_F, lims, True, SEMENTE + 50))
+    tarefas.append(("A_ideal", M_1d, SIL_1d, R_F, lims, True, SEMENTE + 51))
     with Pool() as pool:
         res = pool.map(experimento, tarefas)
-        pw = pool.map(poder_olhada_com_ts,
-                      [(PARAM["eps_pear"], M_olh, SIL_olh, 200 if RAPIDO else 1000, SEMENTE + 70)])
+        pw = pool.map(poder_1d_com_ts,
+                      [(PARAM["eps_pear"], M_1d, SIL_1d, 200 if RAPIDO else 1000, SEMENTE + 70)])
     for cen, M, R, lim, com_ts, cont in res:
-        esc = "fim" if M == M_fim else "olhada"
+        esc = "fim" if M == M_fim else "1 dia"
         print(f"\n[{cen}] escala {esc} (M = {M}), {R} experimentos nulos, V_TS na máx.: {'sim' if com_ts else 'não'}")
         for nome in ("bin", "sil", "rand", "dec"):
             taxas = ", ".join(f"Z>={c}: {cont[nome][j] / R:.5f}" for j, c in enumerate(lim))
             print(f"  {nome:5s} {taxas}")
     print("\nEP de uma taxa de 0,005 com 20.000 experimentos = "
-          f"{math.sqrt(0.005 * 0.995 / 20000):.5f}; com 3.000 = {math.sqrt(0.005 * 0.995 / 3000):.5f}")
+          f"{math.sqrt(0.005 * 0.995 / 20000):.5f}; com 100.000 = {math.sqrt(0.005 * 0.995 / 100000):.5f}; "
+          f"com 3.000 = {math.sqrt(0.005 * 0.995 / 3000):.5f}")
 
-    titulo("5. Previsões e poder (aprox. normal; kappa = inflação da variância do microfone)")
-    print("Z_esp = 2 eps sqrt(N/kappa) ; P(cruzar c) = Phi(Z_esp - c sqrt(1 + 4 eps^2 n / kappa))")
+    titulo("5. Previsões e poder no teste final (aprox. normal; kappa = inflação da variância do microfone)")
+    print(f"Z_esp = 2 eps sqrt(N/kappa) ; P(cruzar {c2}) = Phi(Z_esp - c sqrt(1 + 4 eps^2 n / kappa)); N = {M_fim * n:.3e}")
     for eps, nome in ((PARAM["eps_pear"], "PEAR 1e-4"), (PARAM["eps_portreg"], "PortREG 1e-5"),
                       (PARAM["eps_fracasso"], "fracasso 1,5e-5")):
         for kappa in (1, 2, 4):
-            linha = []
-            for M, c, rot in ((M_olh, c1, "olhada"), (M_fim, c2, "fim")):
-                N = M * n
-                z = 2 * eps * math.sqrt(N / kappa)
-                pc = cdf(z - c * math.sqrt(1 + 4 * eps * eps * n / kappa))
-                linha.append(f"{rot}: Z_esp = {z:5.2f}, P(cruzar) = {pc:.3f}")
-            print(f"  eps {nome:15s} kappa {kappa}: " + " | ".join(linha))
-    # probabilidade de sucesso total (olhada ou final) com correlação sqrt(t)
-    for eps, nome in ((PARAM["eps_pear"], "PEAR"), (PARAM["eps_portreg"], "PortREG")):
-        rr = random.Random(SEMENTE + 90)
-        z1m = 2 * eps * math.sqrt(M_olh * n)
-        z2m = 2 * eps * math.sqrt(M_fim * n)
-        k1 = c1 * math.sqrt(1 + 4 * eps * eps * n)
-        k2 = c2 * math.sqrt(1 + 4 * eps * eps * n)
-        RR = 200000
-        h = 0
-        for _ in range(RR):
-            g1, g2 = rr.gauss(0, 1), rr.gauss(0, 1)
-            if z1m + g1 >= k1 or z2m + math.sqrt(t) * g1 + math.sqrt(1 - t) * g2 >= k2:
-                h += 1
-        print(f"  P(Sucesso, olhada ou fim), eps {nome}, kappa 1 = {h / RR:.3f}")
+            N = M_fim * n
+            z = 2 * eps * math.sqrt(N / kappa)
+            pc = cdf(z - c2 * math.sqrt(1 + 4 * eps * eps * n / kappa))
+            print(f"  eps {nome:15s} kappa {kappa}: Z_esp = {z:5.2f}, P(Sucesso) = {pc:.3f}")
     for eps, R, cruz, rz in pw:
-        print(f"  Monte Carlo com V_TS na máx. (olhada, eps = {eps}, {R} exp.): P(cruzar 4,0) = {cruz / R:.3f}; "
-              f"V_dec médio / (M n/4) = {rz:.4f}")
+        print(f"  Monte Carlo com V_TS na máx., escala de 1 dia (eps = {eps}, {R} exp.): P(Z_dec >= {c2}) = "
+              f"{cruz / R:.3f}; V_dec médio / (M n/4) = {rz:.4f}  (só mede o custo da V_TS; não decide)")
 
     titulo("6. Zona de Fracasso em Z (eps_sup < 1,5e-5, 95% unilateral, com V_dec)")
     for kappa in (1, 2, 4):
@@ -570,7 +570,7 @@ def main():
         zf = PARAM["eps_fracasso"] / se - inv_sf(0.05)
         print(f"  kappa {kappa}: EP(eps) = {se:.3e}; Fracasso <=> Z_dec < {zf:.3f}")
     print(f"  z_0,95 unilateral = {inv_sf(0.05):.4f}")
-    print("  (Z_dec < 2,58 em todos os casos: Sucesso e Fracasso não se sobrepõem.)")
+    print(f"  (Z_dec < {c2} em todos os casos: Sucesso e Fracasso não se sobrepõem.)")
 
     titulo("7. Injeção cega: tamanho e portão de validade")
     Ninj = M_inj * n
@@ -608,14 +608,10 @@ def main():
     print("  " + "; ".join(f"kappa_hat {kh}: k_inj = {round(200 * math.sqrt(max(1.0, kh)))}"
                            for kh in (0.8, 1.0, 1.3, 2.0, 4.0))
           + f"  (caso S3: kappa_hat = {PARAM['kappa_hat']}, k_inj = {K_INJ})")
-    inj_olh = round(M_olh_plan * PARAM["fracao_injetada"])
-    vies = PARAM["eps_injecao"] * inj_olh * n / math.sqrt(M_olh_plan * n / 4)
-    print(f"Se a olhada incluísse os {inj_olh} ciclos injetados do dia 1: viés em Z = +{vies:.3f}")
-    print(f"  alfa da olhada passaria de {sf(c1):.2e} para {sf(c1 - vies):.2e}")
 
     titulo("8. Exame de admissão (T-064 / T-157)")
     Nexp = PARAM["n_exp_nulos_exame"]
-    a_proc = a1 + a2          # teto do alfa do procedimento
+    a_proc = a2               # alfa do procedimento: só o teste final (rodada 5)
     lo = 0
     while binom_cdf(lo, Nexp, alfa) < 0.005:
         lo += 1
@@ -641,11 +637,10 @@ def main():
     print(f"  aceitar <= {k}: P(reprovar | cobertura correta) = {1 - binom_cdf(k, 100, 0.05):.4f}; "
           f"P(reprovar | 20% caem em Fracasso) = {1 - binom_cdf(k, 100, 0.20):.3f}")
 
-
     titulo("9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)")
     # Rodada 3: janelas em ciclos primários. Perdas espalhadas por todos os braços tiram
     # ~60% de ciclos primários; quem tem a chave sabe o braço e pode concentrar as perdas
-    # nos primários, e então a janela é o teto inteiro (pior caso).
+    # nos primários, e então a janela é o teto inteiro (pior caso). Rodada 5: sem olhada.
     esp = lambda c: math.floor(c * PARAM["fracao_primario"])
     janelas = {
         esp(TETO_DESVIOS): "teto dos desvios, perdas espalhadas",
@@ -658,11 +653,11 @@ def main():
           f"({PARAM['fracao_teto_desvios']:.0%} de {SLOTS_PLANO}); perdas totais <= {TETO_PERDAS} "
           f"({PARAM['fracao_teto_perdas']:.0%} de {SLOTS_PLANO})")
     with Pool() as pool:
-        _, _, Rd, hd = pool.map(parada_opcional, [("diaria", 0, 50000 if RAPIDO else 200000, SEMENTE + 300)])[0]
+        Rd, hd = pool.map(parada_diaria, [(50000 if RAPIDO else 200000, SEMENTE + 300)])[0]
         rj = pool.map(parada_janelas, [(sorted(janelas), 6250 if RAPIDO else 25000, SEMENTE + 320 + q)
                                        for q in range(8)])
     p = hd / Rd
-    print(f"  sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2,58: alfa = {p:.5f} "
+    print(f"  sem regra, espia no fim de cada um dos 10 dias e para se Z >= {c2}: alfa = {p:.5f} "
           f"(EP {math.sqrt(p * (1 - p) / Rd):.5f}, {Rd} exp.)")
     R = sum(x[0] for x in rj)
     print(f"  com a regra (mesmo passeio para todas as janelas, {R} exp., semente {SEMENTE}+320..327):")
@@ -671,16 +666,17 @@ def main():
         p = hit / R
         print(f"    parar sem invalidar só se faltarem <= {b} ciclos primários ({b / M_fim:.1%} de {M_fim}), "
               f"espiando a cada ciclo [{janelas[b]}]: alfa = {p:.5f} (EP {math.sqrt(p * (1 - p) / R):.5f})")
-    print(f"  referência sem parada opcional: {sf(c1) + sf(c2):.5f} (limite da união)")
+    print(f"  referência sem parada opcional: {a2:.5f}")
     print("  Esta conta supõe quem espia o Z (conhece o s dos ciclos passados) e d independente entre")
     print("  ciclos. Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder o ciclo c não")
     print("  depende de s_c d_c. Isso vale (1) se quem decide não conhece s_c, que é o que a trava de")
-    print("  tempo do drand garante durante a coleta (ninguém tem a chave), ou (2) se, conhecendo s_c, o")
-    print("  d_c não puder ser previsto pelos ciclos já selados. Com deriva entre ciclos (rho > 0) e s_c")
-    print("  conhecido, o passado prediz d_c e a decisão deixa de ser independente: ver §12, linha")
-    print("  'preditivo'. Contra quem edita o log depois do selo, este limite também NÃO vale (§12).")
+    print("  tempo do drand garante durante a coleta (ninguém tem a chave; sem olhada, todo registro")
+    print("  libera só em R_fim), ou (2) se, conhecendo s_c, o d_c não puder ser previsto pelos ciclos já")
+    print("  selados. Com deriva entre ciclos (rho > 0) e s_c conhecido, o passado prediz d_c e a decisão")
+    print("  deixa de ser independente: ver §12, linha 'preditivo'. Contra quem edita o log depois do")
+    print("  selo, este limite também NÃO vale (§12).")
 
-    titulo("10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)")
+    titulo("10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec; sem olhada)")
     tarefas = []
     for i, eps in enumerate((0.0, PARAM["eps_portreg"], PARAM["eps_fracasso"], PARAM["eps_pear"])):
         for kappa in (1, 2, 4):
@@ -696,8 +692,6 @@ def main():
     k_inv = K_INJ                             # inversões por ciclo injetado: round(200 sqrt(kappa_hat)) = 200
     ped_plan = round(PARAM["ciclos_por_dia"] * PARAM["fracao_pedido"]) * PARAM["dias_coleta"]
     ped_nm = ped_plan - M_inj                 # PEDIDO não marcados, que ficam no primário
-    ped_olh = round(PARAM["ciclos_por_dia"] * PARAM["fracao_pedido"]) * PARAM["dias_ate_olhada"]
-    ped_nm_olh = ped_olh - round(M_olh_plan * PARAM["fracao_injetada"])
 
     def z_bug(k, M):
         """Z_dec quando k ciclos primários levam +k_inv em d na direção de s sem marca.
@@ -710,22 +704,15 @@ def main():
     print(f"Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:")
     print(f"  fim: S = {ped_nm} x {k_inv:.0f} = {ped_nm * k_inv:.3e}; Z_dec = {z_bug(ped_nm, M_fim):.1f} "
           f"(com V_bin só: {ped_nm * k_inv / math.sqrt(M_fim * n / 4):.1f})")
-    print(f"  olhada: {ped_nm_olh} PEDIDO não marcados no dia 1; Z_dec = {z_bug(ped_nm_olh, M_olh):.1f} "
-          f"(com V_bin só: {ped_nm_olh * k_inv / math.sqrt(M_olh * n / 4):.1f}); a fronteira é {c1}")
     k = 0
     while z_bug(k, M_fim) < c2:
         k += 1
     print(f"  ciclos não marcados com +{k_inv:.0f} que bastam para Z_dec >= {c2} no fim: {k} "
           f"({k / ped_nm:.1%} dos PEDIDO não marcados)")
-    k = 0
-    while z_bug(k, M_olh) < c1:
-        k += 1
-    print(f"  e para Z_dec >= {c1} na olhada: {k} ({k / ped_nm_olh:.1%} dos PEDIDO não marcados do dia 1)")
     print("  O portão das injeções não vê isso (olha só os marcados), e o exame de admissão roda sobre")
     print("  dados simulados, não sobre o daemon. Daí a contagem popcount(bruto antes XOR bruto depois) e o")
     print("  hash do bruto antes do injetor, no registro cifrado de fim de ciclo, conferidos na abertura:")
     print("  um único ciclo não marcado com contagem != 0 já torna o resultado Inválido (artefato).")
-
 
     titulo("12. Descarte de ciclos depois de os bits existirem (rodada 3; nulo, kappa 1, sem olhada)")
     ped_nm12 = round(PARAM["ciclos_por_dia"] * PARAM["fracao_pedido"]) * PARAM["dias_coleta"] - M_inj
@@ -745,14 +732,14 @@ def main():
         a[1] += hit
         a[2] += sz
     print(f"{M_fim} ciclos primários não injetados, dos quais ~{ped_nm12} PEDIDO; SILÊNCIO = {SIL_fim}; "
-          f"{R12} experimentos por linha; fronteira {PARAM['c_final']}")
+          f"{R12} experimentos por linha; fronteira {c2}")
     for modo, rot in (("seletivo", "desenho antigo (bits legíveis antes do selo): descarta PEDIDO com s d < -t"),
-                      ("congela", "desenho novo (bits só depois do selo): descarta sem ver o d, quando Z corrente >= 2,58")):
+                      ("congela", f"desenho novo (bits só depois do selo): descarta sem ver o d, quando Z corrente >= {c2}")):
         print(f"  {rot}")
         for K in Ks:
             R, hit, sz = agg[(modo, K)]
             p = hit / R
-            print(f"    K = {K:4d} descartes: P(Z_dec >= {PARAM['c_final']}) = {p:.3f} "
+            print(f"    K = {K:4d} descartes: P(Z_dec >= {c2}) = {p:.3f} "
                   f"(EP {math.sqrt(max(p * (1 - p), 1 / R) / R):.3f}); Z_dec médio = {sz / R:.2f}")
     print("  Leitura: com os bits legíveis antes do selo, o teto limita só a parada; o descarte ciclo a")
     print("  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo e d independente")
@@ -761,57 +748,72 @@ def main():
     print("  depois do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo'.")
 
     print()
-    print("Rodada 4: descarte PREDITIVO (o s do ciclo e o d do último ciclo selado; deriva AR(1) entre ciclos)")
-    print(f"  portão: T = sum s d_prev / sqrt(sum d_prev^2) sobre os PEDIDO perdidos; Inválido se |T| >= "
-          f"{PARAM['limiar_T_preditivo']}")
-    print(f"  referência N(0,1): P(|T| >= {PARAM['limiar_T_preditivo']}) = {2 * sf(PARAM['limiar_T_preditivo']):.4f}; "
+    f_marc = PARAM["fracao_marcados_pedido"]
+    f_per = PARAM["fracao_primario"] - PARAM["fracao_pedido"]
+    n_alvo = SLOTS_PLANO * (PARAM["fracao_pedido"] * (1 - f_marc) + f_per)
+    L = PARAM["limiar_T_preditivo"]
+    print("Rodadas 4 e 5: descarte PREDITIVO (o s do ciclo e o d do último ciclo selado; deriva AR(1) por minuto)")
+    print(f"  calendário inteiro: {SLOTS_PLANO} ciclos, braços 30/30/25/15, 4% dos PEDIDO marcados; "
+          f"primários esperados ~{n_alvo:.0f}; d_prev = último ciclo selado da fonte física (sem PRNG)")
+    print(f"  portão: T = sum s d_prev / sqrt(sum d_prev^2) sobre os PEDIDO não marcados e os PERGUNTA perdidos "
+          f"com registro de sorteio; Inválido se |T| >= {L}. T_ped = o T da rodada 4 (só PEDIDO), para comparação")
+    print(f"  referência N(0,1): P(|T| >= {L}) = {2 * sf(L):.4f}; "
           f"limite de Hoeffding, dados os d (vale para qualquer número de perdas): "
-          f"{2 * math.exp(-PARAM['limiar_T_preditivo'] ** 2 / 2):.4f}")
+          f"{2 * math.exp(-L ** 2 / 2):.4f}")
     rhos = (0.05, 0.1, 0.2, 0.9)
     Kp = (TETO_DESVIOS, TETO_PERDAS)
+    Kinv = (3, 5, 10, 20)
     tarefas = []
-    for i, rho in enumerate(rhos):
-        for j, K in enumerate(Kp):
-            for k, modo in enumerate(("preditivo", "ciente")):
-                tarefas += [(modo, rho, K, ped_nm12, R12 // 4, SEMENTE + 700 + 100 * k + 10 * i + 4 * j + q)
-                            for q in range(4)]
+    for k, modo in enumerate(("preditivo", "ciente", "so_pergunta")):
+        off = (700, 800, 1000)[k]
+        for i, rho in enumerate(rhos):
+            for j, K in enumerate(Kp):
+                tarefas += [(modo, rho, K, R12 // 4, SEMENTE + off + 10 * i + 4 * j + q) for q in range(4)]
     for i, rho in enumerate((0.0, 0.9)):
         for j, K in enumerate((10, TETO_DESVIOS, TETO_PERDAS)):
-            tarefas += [("honesto", rho, K, ped_nm12, R12 // 4, SEMENTE + 900 + 20 * i + 4 * j + q)
-                        for q in range(4)]
+            tarefas += [("honesto", rho, K, R12 // 4, SEMENTE + 900 + 20 * i + 4 * j + q) for q in range(4)]
+    for i, rho in enumerate((0.2, 0.9)):
+        for j, K in enumerate(Kinv):
+            tarefas += [("invisivel", rho, K, R12 // 4, SEMENTE + 1100 + 20 * i + 4 * j + q) for q in range(4)]
     with Pool() as pool:
         rp = pool.map(descarte_preditivo, tarefas)
     aggp = {}
-    for modo, rho, K, R, hit, flag, hp, sz in rp:
-        a = aggp.setdefault((modo, rho, K), [0, 0, 0, 0, 0.0])
-        for idx, val in enumerate((R, hit, flag, hp, sz)):
+    for modo, rho, K, R, hit, flag, flag_ped, hp, sz in rp:
+        a = aggp.setdefault((modo, rho, K), [0, 0, 0, 0, 0, 0.0])
+        for idx, val in enumerate((R, hit, flag, flag_ped, hp, sz)):
             a[idx] += val
-    for modo, rot in (("preditivo", "atacante que ignora o portão: perde PEDIDO com s d_prev < -t"),
-                      ("ciente", "atacante que conhece o portão (heurística; o ótimo pode ganhar mais)"),
-                      ("honesto", "perdas honestas, independentes de s (taxa de Inválido por engano)")):
-        print(f"  {rot}")
-        for (mo, rho, K), (R, hit, flag, hp, sz) in sorted(aggp.items()):
+
+    def linhas(modo):
+        for (mo, rho, K), (R, hit, flag, fped, hp, sz) in sorted(aggp.items()):
             if mo != modo:
                 continue
             ep = lambda p: math.sqrt(max(p * (1 - p), 1 / R) / R)
             print(f"    rho = {rho:4.2f}, K = {K:3d}: P(Z_dec >= {c2}) = {hit / R:.3f} (EP {ep(hit / R):.3f}); "
-                  f"P(|T| >= {PARAM['limiar_T_preditivo']:.0f}) = {flag / R:.3f}; "
+                  f"P(|T| >= {L:.0f}) = {flag / R:.3f}; P(|T_ped| >= {L:.0f}) = {fped / R:.3f}; "
                   f"P(portão passa e Z_dec >= {c2}) = {hp / R:.3f} (EP {ep(hp / R):.3f}); "
                   f"Z_dec médio = {sz / R:.2f}  ({R} exp.)")
+
+    for modo, rot in (("preditivo", "atacante que ignora o portão: perde primário (PEDIDO ou PERGUNTA) com s d_prev < -t"),
+                      ("so_pergunta", "o mesmo só em PERGUNTA (achado da rodada 4: escapava do T só de PEDIDO)"),
+                      ("ciente", "atacante que conhece o portão novo (heurística; o ótimo pode ganhar mais)"),
+                      ("honesto", "perdas honestas, independentes de s (taxa de Inválido por engano)")):
+        print(f"  {rot}")
+        linhas(modo)
     print("  Teto aproximado do atacante que conhece o portão (conta normal, sem a mudança da V_rand): ele")
-    print("  perde os K PEDIDO de maior |d_prev|, com sinais ajustados para T = -limiar; o ganho esperado em")
-    print("  S é rho x limiar x sqrt(B), B = K x E[d^2 | |d| > a], P(|d| > a) = K/ped:")
+    print("  perde os K primários de maior |d_prev|, com sinais ajustados para T = -limiar; o ganho esperado")
+    print("  em S é rho x limiar x sqrt(B), B = K x E[d^2 | |d| > a], P(|d| > a) = K/n_alvo:")
     for K in Kp:
-        a_ = inv_sf(K / ped_nm12 / 2)
+        a_ = inv_sf(K / n_alvo / 2)
         phi = math.exp(-a_ * a_ / 2) / math.sqrt(2 * math.pi)
         B_ = K * (1 + a_ * phi / sf(a_))
         for rho in rhos:
-            dz = rho * PARAM["limiar_T_preditivo"] * math.sqrt(B_) / math.sqrt(M_fim)
+            dz = rho * L * math.sqrt(B_) / math.sqrt(M_fim)
             print(f"    rho = {rho:4.2f}, K = {K:3d}: ganho em Z ~ {dz:.2f}; P(Z_dec >= {c2}) ~ {sf(c2 - dz):.3f}")
     print("  Leitura: com deriva, quem conhece o s no início do ciclo ganha sem ver os bits do ciclo, e os")
-    print("  limites da §9 só valem com rho = 0. O T pega o atacante que ignora o portão; o que conhece o")
-    print("  portão ainda ganha, e o ganho cresce com rho. A barreira estrutural é que ninguém conheça o s")
-    print("  durante a coleta (trava de tempo do drand, PM §7.1); o T é rede de segurança.")
+    print("  limites da §9 só valem com rho = 0. O T pega o atacante que ignora o portão, nos dois braços; o")
+    print("  que conhece o portão ainda ganha, e o ganho cresce com rho. A barreira estrutural é que ninguém")
+    print("  conheça o s durante a coleta (trava de tempo do drand, PM §7.1); o T é rede de segurança e só")
+    print("  vê perdas posteriores à gravação do registro de sorteio (as anteriores: §14).")
 
     titulo("13. Cortes de energia no teste de aceite (zero 'selo sem bloco' em N cortes)")
     print("Com zero falhas em N cortes sorteados na janela gravação do bloco -> selo, o limite superior")
@@ -820,8 +822,37 @@ def main():
         ps = 1 - 0.05 ** (1 / Nc)
         print(f"  N = {Nc:3d}: p_sup = {ps:.3f}; se a coleta tiver 5 cortes reais (exemplo), "
               f"P(algum selo sem bloco) <= {1 - (1 - ps) ** 5:.3f}")
-    print("  O teste não prova p = 0: a proteção é o fsync(bloco) + fsync(diretório) e a cópia")
-    print("  redundante antes do selo (PM §7.1 item 3); o teste confere que o código faz isso.")
+    print("  O teste não prova p = 0: a proteção é o fsync(bloco) + fsync(diretório), a cópia redundante")
+    print("  noutro dispositivo físico antes do selo e o fsync do log depois de cada registro (PM §7.1")
+    print("  item 3); o teste confere que o código faz isso. Rodada 5: em cada um dos N cortes exige-se")
+    print("  também cadeia verificável depois do reinício (regra de recuperação: trunca o registro final")
+    print("  incompleto, registra o fato, e o ciclo vira perda comum). O mesmo limite p_sup vale para")
+    print("  'cadeia que não verifica' por corte.")
+
+    titulo("14. Ciclos com lacre e sem registro de sorteio (rodada 5: teto próprio)")
+    tlacre = PARAM["teto_lacre_sem_sorteio"]
+    print("Quem instrumenta o daemon lê o s logo depois do sorteio e pode interromper o ciclo antes de o")
+    print("registro de sorteio ser gravado: a perda não tem registro e o T (§12) não a vê. Ganho desse ataque")
+    print(f"('invisível'; conhece o s, usa d_prev, sem T; nulo, kappa 1, {R12} exp. por linha):")
+    linhas("invisivel")
+    print("Conta normal do ganho esperado (perde os K primários de s d_prev mais negativo; sem a mudança da")
+    print("V_rand): ganho em S ~ rho x K x E[-s d_prev | s d_prev < -t], P(s d_prev < -t) = K/n_alvo:")
+    for K in Kinv:
+        t_ = inv_sf(K / n_alvo)
+        gS = K * math.exp(-t_ * t_ / 2) / math.sqrt(2 * math.pi) / sf(t_)
+        print("    K = %2d: " % K + "; ".join(
+            f"rho = {rho:.1f}: ganho em Z ~ {rho * gS / math.sqrt(M_fim):.2f}, "
+            f"P(Z_dec >= {c2}) ~ {sf(c2 - rho * gS / math.sqrt(M_fim)):.4f}" for rho in (0.2, 0.9)))
+    print(f"Taxa honesta: a janela lacre -> registro de sorteio gravado (sorteio + tlock ~19 ms + fsync do log)")
+    print("tem duração w; uma interrupção em instante uniforme no minuto cai nela com chance w/60 s.")
+    print(f"Teto proposto: <= {tlacre} ciclos do calendário com lacre e sem registro de sorteio (mais -> Inválido).")
+    for w in (0.1, 1.0):
+        for n_int in (20, 100):
+            p_w = w / 60
+            p_ex = 1 - binom_cdf(tlacre, n_int, p_w)
+            print(f"  w = {w:.1f} s, {n_int:3d} interrupções honestas na coleta: esperado {n_int * p_w:.3f} ciclos "
+                  f"nessa condição; P(> {tlacre}) = {p_ex:.2e}")
+    print("  (w e o número de interrupções são exemplos; w é medido no teste de aceite, T-058/T-059.)")
 
 
 if __name__ == "__main__":
