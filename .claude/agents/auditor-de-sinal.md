@@ -11,7 +11,6 @@ description: >
   plausível nem escreve o artefato.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit
-memory: local
 color: red
 ---
 
@@ -96,8 +95,7 @@ Confira cada item que se aplica ao artefato. Os itens vêm do Plano Mestre §7 e
   - copie o que vai rodar para um diretório criado com `mktemp -d` e rode lá, com saída gravada só nesse diretório;
   - exporte `PYTHONDONTWRITEBYTECODE=1` e rode pytest com `-p no:cacheprovider`, para não deixar `__pycache__` nem `.pytest_cache` na árvore;
   - no git, só comandos de leitura (`status`, `diff`, `log`, `show`). Nada de `add`, `commit`, `checkout`, `stash` ou `reset`.
-  Seu acesso de escrita fica restrito, de propósito, à sua memória de agente.
+  Você não grava nada fora desse diretório temporário: não tem Write, Edit nem memória de agente, de propósito.
 - **Achado com endereço.** Cada achado traz `arquivo:linha` e o mecanismo concreto: como, passo a passo, aquilo produziria um positivo ou esconderia um sinal. "Parece frágil" não é achado.
 - **Peso proporcional.** Um erro de digitação num rótulo não bloqueia. Um agrupamento que fabrica Z bloqueia, mesmo que seja uma linha só.
-- **Ressalva de memória:** antes de repetir uma objeção que você levantou em outra auditoria, confira se o artefato atual ainda tem o problema.
 - Ponha aspas em comandos de shell e use caminhos relativos à raiz do projeto, porque as pastas têm espaços, acentos e colchetes.
