@@ -6,7 +6,7 @@
 
 ## Agora (branch `reestruturacao`)
 
-Fila: **dono roda os 3 `mv` do disco** (TXT/PDF do PEAR → `fontes/ciencia/local/pear/`, contatos → `_privado/`) → T-033 (push, com aprovação do dono) → T-034/T-035 (dono) → T-054 (`config/parametros-porteiro.json`, com os tetos propostos) → T-056 a T-062 e T-156 (pipeline com trava de tempo) → T-063/T-064 (analisador e exame). Antes de selar: limiar da League e chave pública da quicknet, `F_FULLFSYNC` no Mac, `tle`×`tlock-js`, folga do OTS (T-149). Feitas em 11/dez: agentes T-019 a T-022 (testes 19/20), skills T-023 a T-026, reorganização das pastas, desenho da F1 auditado (PM §3.6, §3.9, §7.1; ver `decisoes.md`). Pendentes da onda 0: T-013, T-010, `/time-saberes` (T-011, T-016).
+Fila: **3 decisões do dono, com recomendação do lead em `decisoes.md` (11/dez, noite): T-034/T-035 (Plano Mestre e critério de fracasso), T-048 (licença: CC BY 4.0 + MIT) e T-037 (TrueRNG agora ou depois da F1)** → T-054 (`config/parametros-porteiro.json`, com os tetos propostos) → T-056 a T-062 e T-156 (pipeline com trava de tempo) → T-063/T-064 (analisador e exame). Antes de selar: limiar da League e chave pública da quicknet, `F_FULLFSYNC` no Mac, `tle`×`tlock-js`, folga do OTS (T-149). Feitas em 11/dez: os 3 `mv` do disco (dono), T-033 push da `reestruturacao`, agentes T-019 a T-022 (testes 19/20), skills T-023 a T-026, reorganização das pastas, desenho da F1 auditado (PM §3.6, §3.9, §7.1; ver `decisoes.md`). Pendentes da onda 0: T-013, T-010, `/time-saberes` (T-011, T-016).
 
 ## Decisões que só o dono toma
 

@@ -2,6 +2,12 @@
 
 > Uma entrada por sessão, com a mais recente no topo: data, o que foi feito e os commits.
 
+## 11/dez/2026 (noite): arquivos de disco, decisões em aberto e push
+
+- O dono moveu os TXT/PDF do PEAR para `fontes/ciencia/local/pear/` e os contatos para `_privado/`. O lead conferiu os 10 TXT, os 10 PDF e o `check-ignore`, e removeu as pastas antigas vazias.
+- As três decisões em aberto do dono foram registradas em `decisoes.md`, com a recomendação do lead.
+- Push da `reestruturacao` para o GitHub, autorizado pelo dono (T-033).
+
 ## 11/dez/2026 (tarde): testes dos agentes, reorganização e auditoria do desenho da F1
 
 - **Testes dos 4 agentes:** 19/20 (`testes/agentes/resultado-2026-12-11.md`, `095c74b`).

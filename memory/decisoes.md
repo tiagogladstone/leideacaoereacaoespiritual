@@ -3,6 +3,15 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 11/dez/2026 (noite): push da branch e três decisões em aberto do dono
+
+- **Push autorizado pelo dono:** a branch `reestruturacao` vai para o GitHub (T-033). A `main` não muda; o merge é do dono, pelo GitHub (T-050).
+- **Os arquivos só de disco foram movidos pelo dono:** os TXT e PDF do PEAR foram para `fontes/ciencia/local/pear/` e os contatos para `_privado/`. As pastas antigas, vazias, foram removidas, e nada disso entra no git.
+- **Três decisões ficam em aberto, com a recomendação do lead.** Nenhuma foi tomada ainda, e o dono decide quando puder:
+  1. **Aprovar o Plano Mestre e o critério de fracasso** (T-034, T-035). O lead recomenda aprovar: o desenho da F1 (entrada abaixo) passou pelo auditor com ressalvas, sem bloqueio. O fracasso e o nulo se publicam.
+  2. **Licença** (T-048). O lead sugere CC BY 4.0 para os textos e MIT para o código. Por quê: sem `LICENSE` ninguém pode reutilizar o material legalmente (T-031 depende disto).
+  3. **TrueRNG v3 agora ou depois da F1** (T-037). A F1 não precisa dele (microfone, R$ 0), mas a entrega é o gargalo da F2.
+
 ## 11/dez/2026: desenho da F1 (Plano Mestre depois de 5 rodadas de auditoria)
 
 Decidido pelo lead, por delegação do dono, e aprovado pelo `auditor-de-sinal` com ressalvas. O texto está em `plano/plano-mestre.md` §3.6, §3.8, §3.9 e §7.1; as contas estão em `analises/poder/regra_decisao_f1.py`.
