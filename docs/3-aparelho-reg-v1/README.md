@@ -151,7 +151,7 @@ Detector de anomalias estatísticas baseado na metodologia PEAR (Princeton Engin
 ## 📁 Estrutura de Arquivos
 
 ```
-6 - Projeto Tecnico/
+3-aparelho-reg-v1/
 ├── README.md                  ← Você está aqui
 ├── Lista de Equipamentos.md   ← BOM (Bill of Materials)
 ├── V1 - Hardware.md           ← Esquemático lógico
@@ -160,12 +160,12 @@ Detector de anomalias estatísticas baseado na metodologia PEAR (Princeton Engin
 ├── Manual de montagem.md      ← Passo-a-passo físico
 ├── Troubleshooting.md         ← Resolução de problemas
 ├── Controle de Compras.csv    ← Rastreamento de aquisições
+├── otimizacao-do-fator-f.md   ← Otimização do Fator F (era docs/5)
 └── scripts/
-    ├── reg_server.py          ← Servidor UDP v2.0
-    ├── analise_dados.py       ← Análise estatística v2.0
-    ├── gerar_prova.py         ← Hash criptográfico v2.0
-    └── validar_aleatoriedade.py ← Testes NIST (NOVO!)
+    └── reg_server.py          ← Servidor UDP v2.0 (aposentar na T-066)
 ```
+
+Desde 11/dez/2026: `validar_aleatoriedade.py` está em `analises/`; `analise_dados.py` e `gerar_prova.py` estão aposentados em `historico/codigo-aposentado/`.
 
 ---
 

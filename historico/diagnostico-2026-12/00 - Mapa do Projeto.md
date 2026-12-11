@@ -4,6 +4,8 @@
 > Base: leitura de todos os arquivos de `docs/` e do `README.md`, execução dos 4 scripts Python com dados sintéticos e três pesquisas externas, conferidas depois (ver seção 7).
 > Caminhos relativos à raiz do repositório. Os links para `docs/` partem de `_analise/` (`../docs/...`).
 
+> **Nota de 11/dez/2026:** os caminhos citados no texto são os da época (`_analise/`, `docs/1` a `docs/9`). Os links foram atualizados; o de-para está em `memory/movimentacoes.md`.
+
 ---
 
 ## Sumário

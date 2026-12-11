@@ -156,24 +156,18 @@ Onde:
 ## 📁 O Que Você Encontra Aqui
 
 ```
-📂 docs/
-├── 📄 1-3  — Fundamentos teóricos e a T.R.I.
-├── 📄 4    — Protocolos experimentais detalhados
-├── 📄 5-6  — Especificações técnicas e montagem
-├── 📂 7    — Base científica PEAR (15 artigos analisados)
-├── 📄 8    — Análise cruzada T.R.I. × dados PEAR
-└── 📄 9    — Roadmap e revisão estratégica
+docs/                    o caminho do leitor, em ordem
+├── 1-teoria/            a Lei de Ação e Reação Espiritual e a T.R.I.
+├── 2-experimento/       protocolo tripolar do REG v1 (jan/2026)
+├── 3-aparelho-reg-v1/   hardware, firmware, montagem e compras
+└── 4-referencias/       15 artigos do PEAR resumidos
 
-📂 docs/6 - Projeto Tecnico/
-├── 🔧 Hardware.md — Esquemas de circuito
-├── 💻 Software.md — Firmware ESP32 (v2.0)
-├── 📋 Manual de montagem.md
-└── 🐍 scripts/ — Python para análise
-
-📂 docs/7 - Referências Científicas/
-├── 📚 15 artigos PEAR catalogados
-├── 📄 PDFs originais
-└── 📄 Conteúdo extraído (7.749 linhas)
+plano/       Plano Mestre e Backlog: o que está vivo
+pesquisa/    pensadores, interseções e pesquisas históricas
+fontes/      acervo por área (fichas e textos em domínio público)
+analises/    código de análise
+testes/      testes dos agentes
+historico/   documentos originais, diagnósticos e código aposentado
 ```
 
 ---
@@ -195,7 +189,7 @@ Onde:
 ## 🤝 Como Participar
 
 ### 👨‍🔬 Pesquisadores
-- Revise a metodologia em `docs/4 - Experimento.md`
+- Revise a metodologia em `docs/2-experimento/protocolo-tripolar-reg-v1.md`
 - Sugira melhorias nos protocolos
 - Replique o experimento independentemente
 
@@ -221,7 +215,7 @@ Onde:
 3. **Radin & Nelson** (1989). *Evidence for Consciousness-Related Anomalies in Random Physical Systems*
 4. **Nelson et al.** (1996). *FieldREG Anomalies in Group Situations*
 
-> 📖 Veja todos os 15 artigos catalogados em `docs/7 - Referências Científicas/`
+> 📖 Veja todos os 15 artigos catalogados em `docs/4-referencias/`
 
 ---
 

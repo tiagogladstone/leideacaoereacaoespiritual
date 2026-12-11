@@ -25,10 +25,10 @@ Esta pasta contém material de estudo e referências acadêmicas que embasam o p
     ├── 11 - Physical Basis of Intentional Healing.md ⭐⭐⭐ RENOMEADO
     ├── 12 - Acoustical Resonances of Ancient Structures.md ⭐⭐ RENOMEADO
     ├── 13 - Global REG Music Event.md ⭐⭐
-    ├── 14 - Scientific Anomalies and the Mind.md ⭐⭐⭐
-    ├── pdfs/                    ← PDFs originais
-    └── txts/                    ← Transcrições dos PDFs
+    └── 14 - Scientific Anomalies and the Mind.md ⭐⭐⭐
 ```
+
+Os PDFs e TXTs originais ficam só no disco, em `fontes/ciencia/local/pear/` (fora do git).
 
 **Legenda:** ⭐⭐⭐ Fundamental | ⭐⭐ Importante | ⭐ Contexto
 

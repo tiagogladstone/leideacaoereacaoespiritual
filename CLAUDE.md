@@ -12,7 +12,7 @@ Investigar com instrumentos de hoje uma pergunta antiga: **a intenção de uma c
 
 ## Tese central
 
-Religião, espiritualidade e ciência têm uma **interseção**, e é nela que se busca a verdade. Todo trabalho olha pelas três frentes e pelos seus maiores pensadores (`_analise/pensadores/`) e procura onde elas convergem. Convergência é pista a investigar, não prova.
+Religião, espiritualidade e ciência têm uma **interseção**, e é nela que se busca a verdade. Todo trabalho olha pelas três frentes e pelos seus maiores pensadores (`pesquisa/pensadores/`) e procura onde elas convergem. Convergência é pista a investigar, não prova.
 
 ## Foco: construir e descobrir como fazer funcionar
 
@@ -57,7 +57,7 @@ Skills P0 (`.claude/skills/`):
 4. **Toda afirmação nova da T.R.I. diz se é testável, metafísica ou analogia.** Se for testável, diz também que resultado a refutaria.
 5. **Critério de sucesso e de fracasso são fixados antes da coleta.** "Nada aconteceu porque a contraparte não quis" não serve para explicar um nulo depois do fato.
 6. **Resultado nulo é resultado** e se publica.
-7. **Fonte única:** cada parâmetro do experimento (taxa, trial, custo, comandos) vive num lugar só, e os outros documentos apontam para ele. Hoje os documentos divergem: ver `_analise/00 - Mapa do Projeto.md`, seção 4.5.
+7. **Fonte única:** cada parâmetro do experimento (taxa, trial, custo, comandos) vive num lugar só, e os outros documentos apontam para ele. Hoje os documentos divergem: ver `historico/diagnostico-2026-12/00 - Mapa do Projeto.md`, seção 4.5.
 
 ## Estágio atual
 
@@ -67,14 +67,17 @@ Pesquisa e documentação avançadas; a execução física ainda não começou. 
 
 | Pasta | Conteúdo |
 |---|---|
-| `docs/1` a `docs/3` | Teoria (T.R.I.); boa parte é transcrição de conversa com IA |
-| `docs/4`, `docs/5` | Protocolo experimental e equipamento |
-| `docs/6 - Projeto Tecnico/` | Hardware, firmware (ainda dentro de `.md`), manual, compras, `scripts/` em Python |
-| `docs/7 - Referências Científicas/` | Resumos dos artigos do PEAR. PDFs e TXTs ficam **só no disco** |
-| `docs/8`, `docs/9` | Análise cruzada T.R.I. x PEAR e revisão estratégica |
-| `_analise/` | Mapa do projeto, avaliações, pesquisas, pensadores, registro de movimentações |
-| `memory/` | Memória do projeto: `MEMORY.md`, `decisoes.md`, `pendentes.md`, `sessoes.md` |
-| `.claude/` | `settings.json` (permissões e hooks), `hooks/`, depois `agents/` e `skills/` |
+| `docs/` | O caminho do leitor, em ordem: `1-teoria/` (a Lei de Ação e Reação Espiritual, a revisão dela e a T.R.I.; boa parte é transcrição de conversa com IA), `2-experimento/` (protocolo do REG v1, anterior ao Plano Mestre), `3-aparelho-reg-v1/` (hardware, firmware ainda dentro de `.md`, manual, compras, `scripts/reg_server.py`) e `4-referencias/` (resumos do PEAR; os PDFs e TXTs ficam **só no disco**, em `fontes/ciencia/local/pear/`) |
+| `plano/` | O que está vivo: `plano-mestre.md`, `backlog.md`, `divulgacao/` e, quando existir, `pareceres/` (o `/controle-de-qualidade`) |
+| `pesquisa/` | O que se estudou a partir das fontes: `pensadores/`, `intersecoes/` (o `/time-saberes` grava aqui), `ideias-ia/` e as pesquisas históricas `pesquisa-*.md` |
+| `fontes/` | Acervo por área: `INDICE.md`, `fichas/`, `pd/` (domínio público) e `local/` (só no disco) |
+| `analises/` | Código de análise: `poder/`, `validar_aleatoriedade.py` e, quando existir, `analisador/` (T-063) |
+| `testes/` | Testes reexecutáveis: `agentes/` (casos, insumos e o resultado de cada rodada) |
+| `historico/` | Registro que não se reescreve: `documentos-originais/` (docs 1, 8 e 9, de jan/2026), `diagnostico-2026-12/` (Mapa, avaliações 1b, desenho 1c) e `codigo-aposentado/` (`analise_dados.py`, `gerar_prova.py`) |
+| `memory/` | Memória do projeto: `MEMORY.md`, `decisoes.md`, `pendentes.md`, `sessoes.md`, `movimentacoes.md` |
+| `.claude/` | `settings.json` (permissões e hooks), `hooks/`, `agents/` e `skills/` |
+
+Pastas futuras, já citadas por agentes e skills: `config/` (`parametros-porteiro.json`), `porteiro/` (daemon), `dados/` (`brutos/` fora do git), `selos/`, `resultados/`.
 
 Os caminhos têm espaços e acentos: use sempre aspas em comandos.
 
@@ -82,13 +85,13 @@ Os caminhos têm espaços e acentos: use sempre aspas em comandos.
 
 O repositório no GitHub é **público**.
 
-- Contatos de terceiros (`docs/email_contacts.md`) e qualquer dado pessoal
-- PDFs e textos integrais de obras protegidas (`docs/7/.../pdfs/`, `docs/7/.../txts/`)
+- Contatos de terceiros (`_privado/email_contacts.md`) e qualquer dado pessoal
+- PDFs e textos integrais de obras protegidas (`fontes/<área>/local/`, inclusive os do PEAR em `fontes/ciencia/local/pear/`)
 - `.env` e qualquer segredo; `_privado/`
-- Dados brutos de coleta (`data/raw/`)
+- Dados brutos de coleta (`dados/brutos/`)
 - `.DS_Store` e arquivos de sistema
 
-A regra está no `.gitignore`. O hook H1 barra o commit e `git add -f` desses arquivos. Antes de tirar ou mover arquivo do git, registre a lista e o motivo em `_analise/movimentacoes.md`.
+A regra está no `.gitignore`. O hook H1 barra o commit e `git add -f` desses arquivos. Antes de tirar ou mover arquivo do git, registre a lista e o motivo em `memory/movimentacoes.md`.
 
 ## Git
 
@@ -109,7 +112,7 @@ Ao fim de cada etapa, de cada push ou quando o próximo passo mudar, atualize os
 
 ```bash
 # análise (Python 3; requirements.txt ainda a criar)
-python3 "docs/6 - Projeto Tecnico/scripts/validar_aleatoriedade.py" <arquivo.csv> [n_bits]
+python3 analises/validar_aleatoriedade.py <arquivo.csv> [n_bits]
 ```
 
 Para selar arquivos, use `/selar` (o `gerar_prova.py` ficou só como registro histórico). O `analise_dados.py` está aposentado (ver "Agentes do projeto").
