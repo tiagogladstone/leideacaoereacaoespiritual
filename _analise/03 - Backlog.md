@@ -3,7 +3,7 @@
 > **Data:** 11/12/2026.
 > **O que é:** todas as tarefas que saem dos achados do projeto, numa lista só, com ID estável. O `memory/pendentes.md` traz a versão curta (decisões do dono e ondas 0 e 1) e aponta para cá.
 > **Base:** `02 - Plano Mestre.md` (o plano que manda), `00 - Mapa do Projeto.md`, as três avaliações `1b`, `1c - desenho-time-saberes.md`, `pensadores/00`, `intersecoes/00`, `ideias-ia/00`, `pesquisa-tci.md` §4 e o `memory/pendentes.md` de 11/dez.
-> **Regra de manutenção:** o ID nunca muda nem é reaproveitado. Ao concluir, marque **feito** na coluna Tarefa e registre em `memory/sessoes.md`. Tarefa nova entra no fim da subseção da sua onda, com o próximo ID livre (a partir de T-156).
+> **Regra de manutenção:** o ID nunca muda nem é reaproveitado. Ao concluir, marque **feito** na coluna Tarefa e registre em `memory/sessoes.md`. Tarefa nova entra no fim da subseção da sua onda, com o próximo ID livre (a partir de T-160).
 > **Revisão de completude (11/12/2026):** as linhas marcadas **[crítico]** foram acrescentadas ou corrigidas pelo crítico de completude depois de comparar este backlog com todos os arquivos de `_analise/` e com o estado do disco. O resumo das mudanças está na seção final "Revisão do crítico".
 
 ---
@@ -49,10 +49,10 @@
 | Onda | Tarefas | Feitas | Em andamento | Só do dono |
 |---|---|---|---|---|
 | 0 | 54 (T-001 a T-053, T-148) | 11 | 2 | 20 |
-| 1 | 33 (T-054 a T-082, T-149 a T-152) | 0 | 0 | 1 |
+| 1 | 37 (T-054 a T-082, T-149 a T-152, T-156 a T-159) | 0 | 0 | 2 |
 | 2 | 43 (T-083 a T-122, T-153 a T-155) | 0 | 0 | 2 |
 | 3 | 25 (T-123 a T-147) | 0 | 0 | 2 |
-| **Total** | **155** | **11** | **2** | |
+| **Total** | **159** | **11** | **2** | |
 
 ---
 
@@ -191,6 +191,9 @@ Recomendação de cada uma em PM §9.
 | T-069 | Skill `/status-cego` (fork, haiku, `effort: low`): ciclos, selos, assinaturas, health tests, lacunas. Nunca mostra o Z | P0 | T-056, T-023 **[crítico]** | criador-de-skills | A saída não contém nenhuma estatística de desvio (teste automatizado) | PM §3.8, §8.3 |
 | T-070 | Skill `/abrir-lacre` (`disable-model-invocation: true`, só o dono dispara): confere hashes, recebe do guardião (T-042) a semente e a chave de injeção, roda o script congelado uma vez e entrega ao `auditor-de-sinal` | P0 | T-063, T-024, T-023 **[crítico]** | criador-de-skills | Ensaio com dados simulados abre uma única vez e recusa uma segunda abertura | PM §8.3; SK #11 |
 | T-150 | **[crítico, nova]** Mecanismo da olhada intermediária. Para saber se Z ≥ 4,0 no dia 6, o script precisa da semente do HMAC (para saber condição e alvo) e da chave de injeção (para tirar os ciclos injetados, que sozinhos somam ~0,24 σ ao Z no primeiro dia e ~0,74 σ no fim; conta própria com 864 ciclos com chamada por dia, 2% injetados, ε = 2 × 10⁻⁴). As duas ficam fora da máquina até a abertura (PM §3.8), e nenhuma tarefa dizia como a olhada as usa sem quebrar o cegamento do resto da coleta. Desenho sugerido para avaliar: chaves derivadas por ciclo (ou por dia), para que o guardião entregue só o trecho até o dia 6; o script congelado devolve só "cruzou" ou "não cruzou" | P0 | T-042, T-062, T-063 | `metodologo-reg` (desenho) + `engenheiro-pipeline` (derivação de chaves) + criador-de-skills (se virar modo da `/abrir-lacre`) | Ensaio com dados simulados: a olhada devolve só o booleano, e as chaves dos ciclos depois do dia 6 continuam desconhecidas; desenho descrito no pré-registro | PM §3.6, §3.8, §7 risco 4 |
+| T-156 | **[nova]** Cegamento do log. A condição do ciclo, a direção do PEDIDO e o texto da chamada não podem ficar em claro no log até a abertura. Em claro, quem acessa a máquina calcula um Z parcial ~60 s depois de cada ciclo, assim que o drand publica a rodada. Cifrar esses campos com chave guardada fora da máquina, ou gravar só o compromisso (hash com nonce) e revelar na abertura | P0 | T-056, T-042 | `metodologo-reg` (desenho) + `engenheiro-pipeline` (implementação) | Teste: com acesso só à máquina e às rodadas públicas do drand, um script não recupera a condição nem a direção de nenhum ciclo; o `/status-cego` segue funcionando sem esses campos | criador-de-skills 11/dez; PM §3.8 |
+| T-157 | **[nova]** Exame de admissão medido em EXPERIMENTOS nulos, não em ciclos. 10.000 ciclos formam um único experimento e não medem a taxa de falso positivo do teste final. Com 5.000 experimentos nulos simulados, a chance de pegar um analisador com falso positivo 2× acima de α é de 94% (tabela no `SKILL.md` de `/exame-de-admissao`; o padrão de 2.000 deixa passar cerca de metade desses casos). Ajusta o critério e o entregável de T-064 | P0 | T-063, T-054 | `metodologo-reg` (critério e número de experimentos no arquivo de parâmetros) + `analista-reg` (execução) | Critério de T-064 reescrito em experimentos nulos, com o poder declarado; o relatório do exame traz a taxa observada e o intervalo aceito | criador-de-skills 11/dez; `.claude/skills/exame-de-admissao/SKILL.md` |
+| T-159 | **[nova]** Pastas de saída: `selos/` (log encadeado e recibos do `/selar`) entra no git; `resultados/<experimento>/` entra ou não conforme o caso (o que só pode ser visto depois da abertura fica no `.gitignore` até ela). Regra escrita no `.gitignore` e num README curto | P1 | T-024, T-068 | `engenheiro-pipeline` | `git check-ignore` confirma a regra para cada pasta; README com a política de cada uma | criador-de-skills 11/dez |
 
 ### 1.3 Pré-registro e coleta (F1)
 
@@ -206,6 +209,7 @@ Recomendação de cada uma em PM §9.
 | T-078 | Abertura única (dia 15) com `/abrir-lacre`: tira os ciclos injetados pela chave, confirma a recuperação das injeções, classifica nas três zonas | P0 | T-076, T-070 | dono dispara; `analista-reg`; `auditor-de-sinal` | Relatório com Z, ε_sup, zona e taxa de injeções recuperadas | PM §3.9 |
 | T-079 | Publicar o resultado da F1, qualquer que seja (o nulo com o limite de ε), e registrar em `decisoes.md` e `sessoes.md` | P0 | T-078 | `metodologo-reg` (texto) + `auditor-de-sinal` (parecer) + dono (publica) | Texto publicado no OSF e no repositório | PM §3.9; CLAUDE.md regra 6 |
 | T-080 | Decidir a passagem F1 → F2 pela árvore escrita antes | P0 | T-079 | dono + `metodologo-reg` | Decisão registrada, citando o ramo da árvore | PM §4.2 |
+| T-158 | **[nova]** Instalar o cliente `ots` do OpenTimestamps (pacote `opentimestamps-client`, PyPI), com a instalação conferida. Sem ele, o `/selar` grava o compromisso mas deixa o recibo `.ots` pendente | P0 | T-024 | dono (autoriza e instala) | `ots --version` responde, e um selo de teste gera o recibo `.ots` | criador-de-skills 11/dez; `.claude/skills/selar/SKILL.md` |
 
 ### 1.4 Trilha M (paralela, desde a F0)
 

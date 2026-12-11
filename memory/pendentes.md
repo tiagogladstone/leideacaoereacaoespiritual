@@ -1,7 +1,7 @@
 # Pendentes
 
 > O hook de SessionStart injeta as primeiras 60 linhas: este arquivo fica com no máximo 60.
-> Backlog completo (155 tarefas, ondas 0 a 3, com dependências, entregáveis e origem): `_analise/03 - Backlog.md`. Plano: `_analise/02 - Plano Mestre.md`.
+> Backlog completo (159 tarefas, ondas 0 a 3, com dependências, entregáveis e origem): `_analise/03 - Backlog.md`. Plano: `_analise/02 - Plano Mestre.md`.
 > Ao concluir, marque **feito** no backlog, risque aqui e registre em `sessoes.md` (decisão também em `decisoes.md`).
 
 ## Agora (branch `reestruturacao`)
@@ -29,6 +29,7 @@ Fila: T-013 → T-010 → T-033 (commit e push) → T-034 e T-035 (dono) → T-0
 - [ ] T-050 Revisar e fazer o merge da `reestruturacao` no GitHub
 - [ ] T-051 Mover o repositório para fora do Google Drive · T-052 `_privado/`: negar também a leitura?
 - [ ] T-053 **Toolchain do firmware** (`arduino-cli` ou PlatformIO): congelada com o REG, só volta na F5
+- [ ] T-158 Instalar o cliente `ots` (OpenTimestamps): sem ele o `/selar` deixa o recibo pendente
 
 ## Onda 0: alicerce (o que falta)
 
@@ -43,9 +44,9 @@ Fila: T-013 → T-010 → T-033 (commit e push) → T-034 e T-035 (dono) → T-0
 ## Onda 1: primeiro experimento (F0 + F1 com microfone, Trilha M)
 
 - Desenho: T-149 selo antes de R\* (OpenTimestamps não tem precisão de 60 s) · T-054 fonte única de parâmetros · T-055 modelos rivais, árvore e encerramento · T-151 multilimiar no microfone
-- Pipeline: T-056 daemon com `os.urandom` · T-057 drand com assinatura · T-058 selo (carimbo decidido em T-149) e rejeição de ciclo tardio
+- Pipeline: T-056 daemon com `os.urandom` · T-057 drand com assinatura · T-058 selo (carimbo decidido em T-149) e rejeição de ciclo tardio · **T-156 cegamento do log** (condição, direção e chamada não ficam em claro até a abertura)
 - Fonte: T-059 leitor do microfone · T-060 calibração (AGC, autocorrelação; plano B webcam) · T-061 health tests · T-062 injetor cego
-- Análise: T-063 analisador novo · T-064 exame de admissão (10.000 nulos, 100 injeções) · T-065 hook H5 · T-066 aposentar `analise_dados.py` e `reg_server.py` · T-067 `validar_aleatoriedade.py` · T-068 `data/`
+- Análise: T-063 analisador novo · T-064 exame de admissão (100 injeções) · **T-157 exame medido em experimentos nulos** (5.000 dão 94% de chance de pegar falso positivo 2×) · T-065 hook H5 · T-066 aposentar `analise_dados.py` e `reg_server.py` · T-067 `validar_aleatoriedade.py` · T-068 `data/`
 - Skills: T-069 `/status-cego` (nunca mostra Z) · T-070 `/abrir-lacre` (só o dono dispara) · T-150 mecanismo da olhada do dia 6 (chaves fora da máquina)
 - Pré-registro: T-071 banco de ~40 chamadas · T-072 texto do OSF · T-073 parecer do auditor · T-074 selar e publicar
 - Coleta: T-075 Mac 24/7, sem som de saída · T-076 10 dias · T-077 olhada no dia 6 · T-078 abertura no dia 15 · T-079 publicar qualquer resultado · T-080 decidir F1 → F2
