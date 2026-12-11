@@ -5,7 +5,8 @@
 
 ## 11/dez/2026: agentes da primeira onda
 
-- **Criados em `.claude/agents/`:** `metodologo-reg`, `engenheiro-pipeline`, `analista-reg` e `auditor-de-sinal` (T-019 a T-022). Sem `model` no arquivo: o modelo vem no spawn (opus para o metodólogo e o auditor, sonnet para os outros dois). Todos com `memory: local`, fora do git. O auditor tem `disallowedTools: Write, Edit`, para continuar só leitura mesmo com a memória ligada. Casos de teste em `_analise/agentes-casos-de-teste.md`.
+- **Criados em `.claude/agents/`:** `metodologo-reg`, `engenheiro-pipeline`, `analista-reg` e `auditor-de-sinal` (T-019 a T-022). Sem `model` no arquivo: o modelo vem no spawn (opus para o metodólogo e o auditor, sonnet para os outros dois). Os três agentes que escrevem (metodólogo, engenheiro e analista) usam `memory: local`, fora do git. O `auditor-de-sinal` não tem memória e tem `disallowedTools: Write, Edit`. Casos de teste em `_analise/agentes-casos-de-teste.md`.
+- **Regra: agente que só lê não leva `memory:`.** Com a memória ligada e a escrita bloqueada, o agente tenta gravar a memória e recebe erro. Isso aconteceu nos casos S2, S3 e S5 dos testes (`_analise/testes-agentes-resultado.md`) e foi corrigido no commit `85c56f5`.
 - **Fonte única de parâmetros do Porteiro:** `config/parametros-porteiro.json`. É JSON porque o Python lê sem dependência extra. O dono do arquivo é o `metodologo-reg`; o daemon e o analisador leem dele e não trazem número de protocolo solto no código (T-054).
 
 ## 11/dez/2026: organização do repositório

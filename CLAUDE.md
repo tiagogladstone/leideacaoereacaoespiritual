@@ -26,7 +26,7 @@ O objetivo é fazer o aparelho e o experimento funcionarem e descobrir o que dá
 
 ### Agentes do projeto
 
-Primeira onda (11/dez/2026). O modelo vai **na chamada** do spawn; os arquivos de `.claude/agents/` não fixam modelo e usam `memory: local`.
+Primeira onda (11/dez/2026). O modelo vai **na chamada** do spawn; os arquivos de `.claude/agents/` não fixam modelo e usam `memory: local`, exceto o `auditor-de-sinal`, que só lê e não tem memória.
 
 | Frente | Quem | Modelo no spawn | Faz |
 |---|---|---|---|
