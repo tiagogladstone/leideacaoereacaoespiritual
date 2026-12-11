@@ -6,7 +6,7 @@
 
 ## Agora (branch `reestruturacao`)
 
-Fila: T-013 → T-010 → T-033 (commit e push) → T-034 e T-035 (dono) → T-037 (dono) → T-019 a T-022 (agentes) → T-023 a T-025 (skills) → T-149 (selo antes de R\*). Feitas: T-001 a T-009, T-012 e T-014. Em andamento: acervo `fontes/` (T-010) e `/time-saberes` (T-011). Revisão do crítico (11/dez): itens **[crítico]** no backlog.
+Fila: **dono roda os 3 `mv` do disco** (TXT/PDF do PEAR → `fontes/ciencia/local/pear/`, contatos → `_privado/`) → T-033 (push, com aprovação do dono) → T-034/T-035 (dono) → T-054 (`config/parametros-porteiro.json`, com os tetos propostos) → T-056 a T-062 e T-156 (pipeline com trava de tempo) → T-063/T-064 (analisador e exame). Antes de selar: limiar da League e chave pública da quicknet, `F_FULLFSYNC` no Mac, `tle`×`tlock-js`, folga do OTS (T-149). Feitas em 11/dez: agentes T-019 a T-022 (testes 19/20), skills T-023 a T-026, reorganização das pastas, desenho da F1 auditado (PM §3.6, §3.9, §7.1; ver `decisoes.md`). Pendentes da onda 0: T-013, T-010, `/time-saberes` (T-011, T-016).
 
 ## Decisões que só o dono toma
 
@@ -18,7 +18,7 @@ Fila: T-013 → T-010 → T-033 (commit e push) → T-034 e T-035 (dono) → T-0
 - [ ] T-039 Mac 24/7 por ~4 semanas ou Raspberry Pi
 - [ ] T-040 Conta no OSF; pré-registro público ou com embargo; nome do dono público ou não
 - [ ] T-041 Chave da API no `.env` (o dono cola o valor) e teto de gasto. A F1 não depende dela (o banco sai do `/time-saberes`)
-- [ ] T-042 Quem guarda a semente e a chave de injeção fora da máquina
+- [ ] T-042 Confirmar a trava de tempo do drand no lugar do guardião de chave (decisão do lead em 11/dez; ninguém tem a chave durante a coleta)
 - [ ] T-043 Banco de chamadas: evocação nominal de mortos sim ou não; Umbanda só com praticantes
 - [ ] T-044 Fazer a Trilha M (8 semanas); usar wearable ou não
 - [ ] T-045 Separar publicamente o REG da TCI e reposicionar o README (executa na onda 2)
@@ -47,9 +47,9 @@ Fila: T-013 → T-010 → T-033 (commit e push) → T-034 e T-035 (dono) → T-0
 - Pipeline: T-056 daemon com `os.urandom` · T-057 drand com assinatura · T-058 selo (carimbo decidido em T-149) e rejeição de ciclo tardio · **T-156 cegamento do log** (condição, direção e chamada não ficam em claro até a abertura)
 - Fonte: T-059 leitor do microfone · T-060 calibração (AGC, autocorrelação; plano B webcam) · T-061 health tests · T-062 injetor cego
 - Análise: T-063 analisador novo · T-064 exame de admissão (100 injeções) · **T-157 exame medido em experimentos nulos** (5.000 dão 94% de chance de pegar falso positivo 2×) · T-065 hook H5 · T-066 aposentar `analise_dados.py` e `reg_server.py` · T-067 `validar_aleatoriedade.py` · T-068 `dados/`
-- Skills: T-069 `/status-cego` (nunca mostra Z) · T-070 `/abrir-lacre` (só o dono dispara) · T-150 mecanismo da olhada do dia 6 (chaves fora da máquina)
+- Skills: T-069 `/status-cego` (nunca mostra Z) · T-070 `/abrir-lacre` (só o dono dispara) · ~~T-150~~ resolvida: F1 sem olhada
 - Pré-registro: T-071 banco de ~40 chamadas · T-072 texto do OSF · T-073 parecer do auditor · T-074 selar e publicar
-- Coleta: T-075 Mac 24/7, sem som de saída · T-076 10 dias · T-077 olhada no dia 6 · T-078 abertura no dia 15 · T-079 publicar qualquer resultado · T-080 decidir F1 → F2
+- Coleta: T-075 Mac 24/7, sem som de saída · T-076 10 dias · ~~T-077~~ cancelada · T-078 abertura no dia 15 · T-079 publicar qualquer resultado · T-080 decidir F1 → F2
 - Trilha M: T-081 protocolo · T-152 diário, sorteio e script · T-082 8 semanas (dono)
 
 ## Itens técnicos antigos

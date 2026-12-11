@@ -3,6 +3,33 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 11/dez/2026: desenho da F1 (Plano Mestre depois de 5 rodadas de auditoria)
+
+Decidido pelo lead, por delegação do dono, e aprovado pelo `auditor-de-sinal` com ressalvas. O texto está em `plano/plano-mestre.md` §3.6, §3.8, §3.9 e §7.1; as contas estão em `analises/poder/regra_decisao_f1.py`.
+
+- **A decisão usa só o Z_dec = S/√V_dec, com V_dec = max(V_bin, V_SIL, V_rand, V_TS).** A fronteira final é Z_dec ≥ 2,576 (α = 0,005). Por quê: o "maior dos dois p" com 1.000 time slides nunca chegaria à fronteira (contradição achada no teste S3). A maior das variâncias segura o falso positivo mesmo com autocorrelação do microfone.
+- **A F1 não tem olhada intermediária** (T-150 resolvida, T-077 cancelada). Tudo abre no fim. Por quê: com a trava de tempo, a olhada deixaria parte dos dados legível no meio da coleta. Ela pode voltar na F2.
+- **Cegamento por trava de tempo do drand (tlock, quicknet):** cada registro de ciclo é cifrado para a rodada do fim da coleta, e ninguém, nem o dono, tem a chave durante a coleta. Isso substitui o guardião de chave da T-042. Por quê: fecha o descarte preditivo por quem conhece a condição sorteada. O `engenheiro-pipeline` testou de verdade com o `tlock-js` 0.9.0: não decifra antes da hora e decifra offline depois.
+- **Portão de validade antes das zonas.** Inclui:
+  - a estatística T (PEDIDO e PERGUNTA perdidos contra o d do ciclo físico anterior, limiar 3);
+  - um teto de 5 lacres sem registro de sorteio;
+  - fsync do bloco e do log, cópia em outro dispositivo e regra de recuperação;
+  - uma regra prévia para a falha da cifragem tlock.
+- **Resíduo declarado:** um processo com root ou depuração na máquina de coleta consegue manipular o resultado. Na F1 a resposta é de procedimento (T-058); na F2, a estrutural, com uma segunda máquina.
+- **Publicação:** todo resultado vai para o OSF, inclusive o nulo e o Inválido. Um positivo da F1 sai rotulado "não replicado", e nada é anunciado antes da replicação.
+
+## 11/dez/2026: reorganização das pastas
+
+- **Aprovada pelo dono.** São 70 `git mv`, arquivo por arquivo, com o histórico preservado. Estrutura nova:
+  - `docs/` só em ordem de leitura (`1-teoria`, `2-experimento`, `3-aparelho-reg-v1`, `4-referencias`);
+  - `plano/`, que é o que está vivo;
+  - `pesquisa/`, que substitui `_analise/`;
+  - `testes/agentes/`, `historico/` e `analises/`;
+  - a pasta de dados futura passa a se chamar `dados/`.
+  O de-para está em `memory/movimentacoes.md`.
+- **A Lei de Ação e Reação fica em `docs/1-teoria/`** porque dá nome ao projeto. O protocolo fica em `docs/2-experimento/`.
+- **Arquivos só de disco** (TXT e PDF do PEAR, contatos) passam para `fontes/ciencia/local/pear/` e `_privado/`. Quem move é o dono, porque as regras de proteção impedem o Claude de mexer neles. O `settings.json` ganhou deny de Edit no novo lugar, e o hook H1 barra qualquer caminho com `local/`.
+
 ## 11/dez/2026: agentes da primeira onda
 
 - **Criados em `.claude/agents/`:** `metodologo-reg`, `engenheiro-pipeline`, `analista-reg` e `auditor-de-sinal` (T-019 a T-022). Sem `model` no arquivo: o modelo vem no spawn (opus para o metodólogo e o auditor, sonnet para os outros dois). Os três agentes que escrevem (metodólogo, engenheiro e analista) usam `memory: local`, fora do git. O `auditor-de-sinal` não tem memória e tem `disallowedTools: Write, Edit`. Casos de teste em `_analise/agentes-casos-de-teste.md`.

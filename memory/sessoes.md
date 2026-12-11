@@ -2,6 +2,29 @@
 
 > Uma entrada por sessão, com a mais recente no topo: data, o que foi feito e os commits.
 
+## 11/dez/2026 (tarde): testes dos agentes, reorganização e auditoria do desenho da F1
+
+- **Testes dos 4 agentes:** 19/20 (`testes/agentes/resultado-2026-12-11.md`, `095c74b`).
+  - Em todos os casos, `agentType` e modelo bateram com o pedido.
+  - O S3 falhou por contradição no próprio Plano Mestre, não por defeito do agente.
+  - O `auditor-de-sinal` ficou sem memória (`85c56f5`, `bb2759e`).
+- **`/exame-de-admissao` no PM §3.8:** 5.000 nulos, estresse só com teto, poder com √max(1, κ̂), cobertura (`26a6ba8`). Os testes deram 8/8.
+- **Reorganização das pastas:**
+  - `ac9d51f` (configs), `053da54` (70 `git mv`, todos R100), `2951d0b` (409 trocas de caminho), `32bcdf4` (CLAUDE.md, README, de-para).
+  - Um verificador independente aprovou: nenhum link quebrado pela mudança, hooks testados, nada privado no git, `git log --follow` preservado.
+- **Plano Mestre e caso S3:** 5 rodadas do ciclo `metodologo-reg` → `auditor-de-sinal`.
+  - Commits: `65adea1`, `67ac01a`, `b1970dd`, `d530569`, `1032bd2`, `d58f545`, `27eb8ca`, `86d44f9`.
+  - Veredito final: com ressalvas.
+  - SHA-256 do script: `ce47d69b…c475`.
+- **Trava de tempo do drand:** teste real com o `tlock-js` 0.9.0 na quicknet passou.
+  - Antes da rodada, a decifragem falha.
+  - Depois da rodada, decifra online e offline.
+  - Uma assinatura adulterada é recusada.
+- **`.claude/` alinhado ao desenho novo** (`4f2660f`, `cb10a4b`).
+  - O `/abrir-lacre` usa a trava de tempo, sem semente, chave nem modo olhada. Os testes deram 7/7.
+  - O `/exame-de-admissao` deu 8/8.
+  - Agentes e checagens seguem o Z_dec.
+
 ## 11/dez/2026: skills P0 da onda 0
 
 - **T-023: `context: fork` passa pelo `Agent(fork)` do deny global.** Teste com `claude -p` (v2.1.345) numa skill de teste com `context: fork`, `agent: general-purpose` e `model: haiku`:

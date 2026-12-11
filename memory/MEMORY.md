@@ -7,12 +7,13 @@
 - [pendentes.md](pendentes.md): próximo passo, decisões que só o dono toma e o que trava o experimento. É injetado no início de cada sessão.
 - [decisoes.md](decisoes.md): decisões datadas, com o motivo de cada uma.
 - [sessoes.md](sessoes.md): o que foi feito em cada sessão.
+- [movimentacoes.md](movimentacoes.md): arquivos que saíram do git ou mudaram de lugar, com o de-para da reorganização de 11/dez.
 
 ## Estado em 11/dez/2026
 
 - **Estágio:** pesquisa e documentação avançadas. A execução física ainda não começou: 2 de 33 itens de hardware comprados, firmware nunca compilado, nenhum dado coletado.
-- **Bloqueio técnico nº 1:** o `analise_dados.py` fabrica resultado significativo com dado aleatório. Corrigir antes de qualquer coleta.
-- **Reestruturação em curso** na branch `reestruturacao`: etapa 2 (organização) feita; próximas são o backlog e a etapa 3 (agentes e skills).
+- **Desenho da F1 (Porteiro) auditado:** decisão por Z_dec, sem olhada, cegamento por trava de tempo do drand. Plano em `plano/plano-mestre.md`, decisões em `decisoes.md`. O `analise_dados.py` está aposentado (fabrica significância); o substituto é a T-063.
+- **Reestruturação** na branch `reestruturacao`: pastas reorganizadas, 4 agentes e 6 skills P0 testados. Falta o push (dono aprova).
 
 ## Onde está o resto
 
