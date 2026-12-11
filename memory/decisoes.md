@@ -9,7 +9,7 @@
 - **O histórico antigo não foi limpo.** Os arquivos acima continuam nos commits anteriores. Limpar o histórico é decisão do dono, ainda pendente.
 - **`_analise/` entra no git**, inclusive `_analise/fontes/nostradamus/`, que é de domínio público.
 - **Fluxo de git:** o trabalho vai para a branch `reestruturacao`, nunca direto na `main`. Os commits são granulares, com mensagens claras em português. O dono revisa no GitHub e faz o merge.
-- **O dono revisa pouco volume e confia no lead; o git é o histórico.** Docs podem ser editados ou recriados direto. Arquivos podem ser movidos, desde que a lista seja registrada antes em `_analise/movimentacoes.md`.
+- **Revisão humana enxuta; o git é o histórico.** Docs podem ser editados ou recriados direto. Arquivos podem ser movidos, desde que a lista seja registrada antes em `_analise/movimentacoes.md`.
 - **Proteções do projeto** (`.claude/settings.json`):
   - leitura de `.env` negada;
   - edição de `_privado/` e dos PDFs e TXTs de `docs/7` negada;

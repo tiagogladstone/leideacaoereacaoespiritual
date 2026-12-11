@@ -22,7 +22,7 @@ O objetivo é fazer o aparelho e o experimento funcionarem e descobrir o que dá
 
 - **O lead é o CEO.** Ele decide, quebra o trabalho, escreve os briefs, consolida e reporta ao dono. Não executa: leitura, análise, escrita de docs, correções e git vão para agentes, teammates ou workflows.
 - Agente spawnado leva `model` explícito na chamada. Use opus para julgamento, síntese e revisão adversarial; sonnet para redação e extração; haiku para conferência mecânica. Os arquivos de agente não fixam modelo.
-- O dono revisa pouco volume e confia no lead. O que chega a ele já vem conferido.
+- A revisão humana é enxuta: o que chega ao dono já vem conferido.
 
 ### Agentes do projeto
 

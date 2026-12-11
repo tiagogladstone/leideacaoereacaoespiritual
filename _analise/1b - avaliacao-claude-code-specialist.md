@@ -230,7 +230,7 @@ Complemento possível: pedido de remoção de dado sensível ao suporte do GitHu
 ### 4.2 Tudo em `.claude/` e `memory/` vira público
 Agentes, skills, rules, settings, hooks e `memory/` vão para o GitHub. Isso combina com a promessa de transparência, mas:
 - nenhum caminho absoluto da máquina, e-mail ou nome de terceiro dentro desses arquivos;
-- `sessoes.md` e `decisoes.md` não devem trazer o lado pessoal da missão ("missão de vida", família, finanças): isso vai para o auto-memory;
+- `sessoes.md` e `decisoes.md` não devem trazer o lado pessoal da missão (motivações, vida pessoal, finanças): isso vai para o auto-memory;
 - os scripts de hook ficam legíveis por qualquer um (o que não é problema, desde que não carreguem segredo).
 
 ### 4.3 Memória dos agentes
@@ -249,4 +249,4 @@ Afeta hooks, regras de permissão e `paths:`. Sempre aspas nos scripts. Regra de
 Toda referência acima é da doc v2.1.341. A versão instalada é a 2.1.345. Antes da etapa 2, vale rodar `/update-docs-claude-code` e reconferir hooks e permissões.
 
 ### 4.8 Risco de método amplificado por agentes
-Com 8 agentes produzindo texto, a tendência é multiplicar o volume e as afirmações infladas que o mapa já apontou. As travas são o `cetico-interno` obrigatório antes de commit em `docs/` e `README.md`, o H4 e a regra de rótulos no CLAUDE.md. O dono revisa pouco volume, então o que chega a ele precisa já ter passado pelo cético.
+Com 8 agentes produzindo texto, a tendência é multiplicar o volume e as afirmações infladas que o mapa já apontou. As travas são o `cetico-interno` obrigatório antes de commit em `docs/` e `README.md`, o H4 e a regra de rótulos no CLAUDE.md. Como a revisão humana é enxuta, o que chega ao dono precisa já ter passado pelo cético.

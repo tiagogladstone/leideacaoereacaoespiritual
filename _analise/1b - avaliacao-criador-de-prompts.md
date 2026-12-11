@@ -10,7 +10,7 @@
 - **Das 14 frentes, 9 viram agente e 5 não.** Algumas são trabalho pontual ou mecânico, e se resolvem melhor com skill ou com uma tarefa única.
 - **Ficam 9 executores e 1 gestor**, além do lead. O lead é o CEO e coordena por tasks. Não proponho nenhum "gerente de área" intermediário: num time deste tamanho ele só repetiria o lead e gastaria tokens.
 - **O único gestor é o `conselho-intersecao`.** Ele faz uma síntese que nenhum executor faz: põe religião, espiritualidade e ciência diante da mesma pergunta e devolve onde elas convergem, onde divergem e o que dá para testar.
-- **O `cetico-interno` faz a revisão que o dono não tem tempo de fazer.** O dono avisou que não consegue revisar muito volume. Por isso, nenhum texto que afirme algo para fora entra no git sem o parecer desse agente.
+- **O `cetico-interno` faz a revisão detalhada que a revisão humana não cobre.** A revisão humana do projeto é enxuta. Por isso, nenhum texto que afirme algo para fora entra no git sem o parecer desse agente.
 - **Primeira onda (construir e fazer funcionar):** `analista-reg`, `metodologo-reg`, `engenheiro-reg` e `cetico-interno`. Os consultores e o conselho entram na segunda onda, junto com a frente teórica.
 
 ---

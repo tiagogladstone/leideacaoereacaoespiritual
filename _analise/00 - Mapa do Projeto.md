@@ -31,7 +31,7 @@ Tem duas camadas:
 
 ### Missão
 
-Segundo o `README.md` e o doc 9, a missão é replicar o efeito PEAR com baixo custo e de forma aberta, testar a pergunta nova (outras consciências) e atrair pesquisadores e colaboradores. Para o dono, é a missão de vida dele. Isso explica a energia investida e também torna importante que o projeto seja defensável diante de um leitor cético.
+Segundo o `README.md` e o doc 9, a missão é replicar o efeito PEAR com baixo custo e de forma aberta, testar a pergunta nova (outras consciências) e atrair pesquisadores e colaboradores. É o objetivo central do projeto, e por isso os resultados precisam ser sólidos o bastante para orientar as próximas decisões.
 
 ### Em que estágio está
 
@@ -232,7 +232,7 @@ Consequência prática: frases como "o fenômeno já foi provado" (doc 9), "o PE
 - **Divulgação prematura:** e-mails para instituições e pesquisadores conhecidos antes de haver protótipo e dados desgastam uma credibilidade que é difícil recuperar.
 - **Privacidade:** e-mails de terceiros num repositório público e no histórico git.
 - **Direitos autorais:** o livro *Margins of Reality* e artigos pagos redistribuídos em PDF e TXT num repositório público.
-- **Pessoal:** como o projeto é missão de vida, há risco de ler ruído como sinal, ou de abandonar o projeto após um nulo. Um critério de fracasso definido antes protege o dono nos dois sentidos.
+- **Interpretação dos resultados:** como o projeto concentra muito investimento, há risco de ler ruído como sinal ou de abandoná-lo após um nulo. Um critério de fracasso definido antes protege o projeto nos dois sentidos.
 
 ---
 

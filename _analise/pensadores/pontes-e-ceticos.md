@@ -178,11 +178,11 @@ A boa notícia é que existe uma tradição de 140 anos (SPR, PEAR, NUPES, IBPP)
   - "If psi does exist then one day one of them will find a way to demonstrate it and a theory to explain it." [Se o psi existe, um dia alguém achará um jeito de demonstrá-lo e uma teoria para explicá-lo.]
 - **(2)/(4) EQM e experiências fora do corpo:** em *Dying to Live* (1993) propõe a hipótese do **cérebro moribundo**: a EQM seria produto de um cérebro sob anóxia e estresse. Hoje há indução laboratorial de experiência fora do corpo, o que, segundo ela, a dispensa de acreditar que "a alma saiu do corpo", sem negar a vivacidade da experiência ([susanblackmore.uk, "Giving up ghosts and gods"](https://www.susanblackmore.uk/Chapters/Disbelief.htm)) **[paráfrase]**.
 
-**Resposta que já existe.** Blackmore é o **espelho do dono do projeto**: alguém que tratou isso como missão de vida e mudou de posição pelos dados. A lição dela não é "desista". É **definir de antemão o que faria você mudar de ideia**. E ela formula exatamente o que falta à T.R.I.: demonstração **e** teoria.
+**Resposta que já existe.** Blackmore é o **espelho deste projeto**: alguém que dedicou anos à mesma pergunta e mudou de posição pelos dados. A lição dela não é "desista". É **definir de antemão o que faria você mudar de ideia**. E ela formula exatamente o que falta à T.R.I.: demonstração **e** teoria.
 
 **Força e limite.** Força: conhece o campo por dentro e reconhece a possibilidade do psi. Limite: os próprios parapsicólogos dizem que ela testou com amostras pequenas e que seus nulos não pesam contra a literatura toda. A hipótese do cérebro moribundo tem dificuldade com os dados de van Lommel (ver A4).
 
-**Agente de consulta?** **Sim, dentro da banca cética**, com papel específico de "teste de honestidade pessoal" e de crítica às EQM.
+**Agente de consulta?** **Sim, dentro da banca cética**, com papel específico de "teste de honestidade diante dos dados" e de crítica às EQM.
 
 ---
 
@@ -319,7 +319,7 @@ Legenda: **●** contribuição direta · **◐** contribuição indireta ou par
 
 # Recomendação de agentes de consulta (estudo interno, não imitação pública)
 
-1. **Banca Cética** (1 agente com várias óticas): Hyman como líder (critica construindo protocolo), Jeffers (hardware e física), Alcock (falseabilidade e integridade), Wiseman (engano e efeito experimentador), French (TCI e pareidolia), Blackmore (teste de honestidade pessoal). Uso: revisar **cada versão do protocolo** antes de qualquer coleta. **Prioridade máxima.**
+1. **Banca Cética** (1 agente com várias óticas): Hyman como líder (critica construindo protocolo), Jeffers (hardware e física), Alcock (falseabilidade e integridade), Wiseman (engano e efeito experimentador), French (TCI e pareidolia), Blackmore (teste de honestidade diante dos dados). Uso: revisar **cada versão do protocolo** antes de qualquer coleta. **Prioridade máxima.**
 2. **Hernani/IBPP**: confronto entre T.R.I. e MOB/Teoria Corpuscular. Exige leitura das obras.
 3. **NUPES (Moreira-Almeida)**: desenho de estudos com médiuns e TCI no padrão acadêmico brasileiro.
 4. **Sidgwick/SPR**: guardião do padrão de evidência, com Myers como ótica teórica.
