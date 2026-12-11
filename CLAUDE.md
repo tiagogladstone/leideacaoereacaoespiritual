@@ -96,6 +96,7 @@ A regra está no `.gitignore`. O hook H1 barra o commit e `git add -f` desses ar
 ## Git
 
 - Trabalhe na branch `reestruturacao` ou em outra branch de trabalho. **Nunca na `main`.** O hook H2 barra push para a `main`, e o dono faz o merge pelo GitHub.
+- **Credencial:** o push usa um token fine-grained restrito a este repositório. O valor fica em `GH_TOKEN_REPO` no `.env`, que só o dono edita, e o git o lê por um credential helper local. Para o `gh`, use `.claude/bin/gh-projeto` no lugar do `gh` (ex.: `.claude/bin/gh-projeto pr create ...`). Nunca rode `gh auth token`, `git credential fill`, `env` ou `printenv`.
 - Commits granulares, um assunto por commit, mensagem clara em português.
 - Nada destrutivo (reescrever histórico, `reset --hard`, push forçado) sem pedido explícito do dono.
 

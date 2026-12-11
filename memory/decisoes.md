@@ -3,6 +3,14 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 11/dez/2026 (noite): token do GitHub isolado neste repositório
+
+- **Decidido pelo dono, com a recomendação do `claude-code-specialist`.** O token é fine-grained e só alcança este repositório: Contents e Pull requests em Read and write, Metadata em Read-only, validade de 90 dias (até 11/mar/2027).
+- O valor fica em `GH_TOKEN_REPO` no `.env`, que está no `.gitignore`; o nome da variável está no `.env.example`. O git usa o token por um credential helper local, que o dono configurou, e o `gh` por `.claude/bin/gh-projeto`.
+- Por quê: a conta ativa do `gh` na máquina é outra e não tem acesso a este repositório. O token restrito evita trocar a conta global e não dá acesso aos outros repositórios.
+- Teste: push e remoção de uma branch `teste-credencial` passaram, e `gh-projeto auth status` mostra a conta certa com o token mascarado.
+- Quando vencer, o dono gera outro token com as mesmas permissões e troca o valor no `.env`.
+
 ## 11/dez/2026 (noite): push da branch e três decisões em aberto do dono
 
 - **Push autorizado pelo dono:** a branch `reestruturacao` vai para o GitHub (T-033). A `main` não muda; o merge é do dono, pelo GitHub (T-050).
