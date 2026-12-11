@@ -3,6 +3,11 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 11/dez/2026: agentes da primeira onda
+
+- **Criados em `.claude/agents/`:** `metodologo-reg`, `engenheiro-pipeline`, `analista-reg` e `auditor-de-sinal` (T-019 a T-022). Sem `model` no arquivo: o modelo vem no spawn (opus para o metodólogo e o auditor, sonnet para os outros dois). Todos com `memory: local`, fora do git. O auditor tem `disallowedTools: Write, Edit`, para continuar só leitura mesmo com a memória ligada. Casos de teste em `_analise/agentes-casos-de-teste.md`.
+- **Fonte única de parâmetros do Porteiro:** `config/parametros-porteiro.json`. É JSON porque o Python lê sem dependência extra. O dono do arquivo é o `metodologo-reg`; o daemon e o analisador leem dele e não trazem número de protocolo solto no código (T-054).
+
 ## 11/dez/2026: organização do repositório
 
 - **O repositório no GitHub é público.** Por isso saíram do índice do git, sem sair do disco: `.DS_Store`, `docs/email_contacts.md` (privacidade de terceiros) e todos os PDFs e TXTs de texto integral de `docs/7` (direito autoral, inclusive o livro *Margins of Reality*). A lista completa está em `_analise/movimentacoes.md`.
