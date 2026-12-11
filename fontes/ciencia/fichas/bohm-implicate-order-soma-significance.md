@@ -3,7 +3,7 @@
 - **Referências:** Bohm, D. *Wholeness and the Implicate Order*. Routledge, 1980. Bohm, D.; Hiley, B. J. *The Undivided Universe*. Routledge, 1993. Bohm, D. "A new theory of the relationship of mind and matter". *Philosophical Psychology* 3(2):271-286, 1990. Ensaio "Soma-Significance: A New Notion of the Relationship Between the Physical and the Mental" (texto reproduzido em goertzel.org/dynapsyc/1995/bohm.html; veículo original não indicado na página).
 - **Licença:** protegidas (Bohm morreu em 1992: domínio público no Brasil só em 2063). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.** A página de goertzel.org é reprodução de terceiro, sem licença clara: não baixei.
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/ciencia.md` §9, que conferiu o ensaio no texto da página de goertzel.org (`[primária conferida no texto reproduzido]`). Não reabri nesta sessão.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/ciencia.md` §9, que conferiu o ensaio no texto da página de goertzel.org (`[primária conferida no texto reproduzido]`). Não reabri nesta sessão.
 
 ## Pontos relevantes (conforme ciencia.md §9)
 - Mente e matéria como dois aspectos de uma totalidade: a realidade visível ("ordem explicada") se desdobra de uma ordem "implicada".

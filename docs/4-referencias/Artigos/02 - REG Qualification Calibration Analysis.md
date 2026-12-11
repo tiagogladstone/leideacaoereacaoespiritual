@@ -182,7 +182,7 @@ O artigo inclui código fonte em C no Apêndice A. Funcionalidades:
 ## 📥 Como Acessar
 
 1. **PDF:** https://icrl.org/papers/ (cadastro gratuito)
-2. **TXT disponível:** [txts/03 - REG Qualification Calibration Analysis.txt](txts/03%20-%20REG%20Qualification%20Calibration%20Analysis.txt)
+2. **TXT disponível:** [txts/03 - REG Qualification Calibration Analysis.txt](../../../fontes/ciencia/local/pear/txts/03%20-%20REG%20Qualification%20Calibration%20Analysis.txt)
 
 ---
 

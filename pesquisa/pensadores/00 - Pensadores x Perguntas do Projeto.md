@@ -6,7 +6,7 @@
 > - `ciencia.md`: Schmidt, PEAR, consórcio de 2000, Bösch, Lucadou, GCP, Radin, Wigner, Bohm, Penrose, Sheldrake, Stevenson, Bem e a pesquisa de TCI;
 > - `pontes-e-ceticos.md`: Hernani G. Andrade, Moreira-Almeida, SPR, EQM, Teilhard, Barbour/Collins e a banca cética (Alcock, Blackmore, French, Wiseman, Hyman, Jeffers).
 >
-> Também foram lidos os documentos de base: `docs/1 - Reflexao.md`, `docs/2 - Lei de Ação e Reação.md`, `docs/3 - Teoria da Ressonância Intencional.md` e, para o tamanho de amostra, `docs/4 - Experimento.md`.
+> Também foram lidos os documentos de base: `historico/documentos-originais/1 - Reflexao.md`, `docs/1-teoria/lei-de-acao-e-reacao.md`, `docs/1-teoria/teoria-da-ressonancia-intencional.md` e, para o tamanho de amostra, `docs/2-experimento/protocolo-tripolar-reg-v1.md`.
 >
 > **Regra de citação.** Este arquivo não traz nenhuma citação literal nova. As frases entre aspas foram conferidas na seção "## Verificação" de cada arquivo de origem, indicado ao lado. Onde o arquivo de origem marca **[via secundária]**, **[sem citação literal localizada]** ou **[fonte não localizada]**, a marca é mantida aqui.
 
@@ -175,7 +175,7 @@
 - **O que segue em aberto e onde o projeto pode contribuir.** Um REG brasileiro **pré-registrado, com colaboração adversarial e transparência no nível do Transparent Psi**, com testes de média **e** de estrutura (variância, correlações) definidos antes da coleta.
 - **Escala: há uma divergência entre os arquivos.** `ciencia.md` §17 usa ε ≈ 1,3×10⁻⁴ por bit, que é o valor medido na intenção HI (Δμ = 0,026 em 200 bits, conferido na Tabela do TXT 04). `pontes-e-ceticos.md` B8, linha 7, usa 3×10⁻⁴ e por isso chega a apenas 2,2×10⁷ bits. **O valor medido é o mais seguro.** Refazendo a conta com ele (cálculo meu, 80% de poder, α = 0,05 bilateral):
   - N ≈ [(1,96 + 0,84) × 0,5 / 1,3×10⁻⁴]² ≈ **1,2×10⁸ bits sob intenção**, ou cerca de **580 mil trials de 200 bits**;
-  - no desenho do `docs/4 - Experimento.md` (50 trials HI por série), isso dá cerca de **11.600 séries**;
+  - no desenho do `docs/2-experimento/protocolo-tripolar-reg-v1.md` (50 trials HI por série), isso dá cerca de **11.600 séries**;
   - se o efeito real for o do consórcio (10 vezes menor), N fica 100 vezes maior: **≈ 10¹⁰ bits**.
   - Conclusão: são anos de coleta e muitos operadores, ou então mudar o alvo para efeitos de estrutura e correlação pré-registrados.
 
@@ -299,7 +299,7 @@ Ficaram de fora, com nota: Myers (vai para "Pontes", junto com a SPR), Blavatsky
 
 | # | Pensador | Por que é indispensável | Origem |
 |---|---|---|---|
-| 1 | **Robert Jahn & Brenda Dunne (PEAR)** | São o paradigma que o projeto copia. Deram o tamanho do efeito (10⁻⁴ por bit), usaram a palavra "**ressonância**" e registraram o efeito ~7 vezes maior das duplas com vínculo afetivo. O projeto já tem os textos deles em `docs/7`. | `ciencia.md` §2 |
+| 1 | **Robert Jahn & Brenda Dunne (PEAR)** | São o paradigma que o projeto copia. Deram o tamanho do efeito (10⁻⁴ por bit), usaram a palavra "**ressonância**" e registraram o efeito ~7 vezes maior das duplas com vínculo afetivo. O projeto já tem os textos deles em `fontes/ciencia/local/pear/txts/`. | `ciencia.md` §2 |
 | 2 | **Eugene Wigner** (Nobel de 1963) | Deu o argumento científico mais próximo da "Lei de Ação e Reação": nada influencia sem ser influenciado (p. 181). Também mostra o limite da física quântica como apoio, porque ele abandonou a tese depois e hoje só 6% dos especialistas a escolhem. Funciona junto com **Carroll**, como contraponto. | `ciencia.md` §8 |
 | 3 | **Walter von Lucadou** (MPI) | É a teoria simpática ao fenômeno que **prevê o declínio** e diz que **um canal confiável é impossível**. Desafia diretamente a P8 e o "rádio" do doc 1, e propõe a matriz de correlações como teste. | `ciencia.md` §5 |
 | 4 | **Ian Stevenson** (com Tucker e Matlock) | É o único acervo científico que **testou o karma**. O resultado contraria a versão retributiva e sustenta a "processual". | `ciencia.md` §12 |
@@ -328,7 +328,7 @@ Os quatro arquivos sugerem, somados, cerca de 20 agentes. Abaixo eles estão **c
 | # | Agente | Ótica (pensadores) | O que responderia | Fontes primárias | Prioridade |
 |---|---|---|---|---|---|
 | 1 | **Banca Cética** | Hyman (líder), Jeffers (hardware), Alcock (falseabilidade), Wiseman (engano e efeito do experimentador), French (TCI e pareidolia), Blackmore (honestidade diante dos dados), mais o "metodólogo" de `ciencia.md` (consórcio 2000, Bösch, Tremblay, Transparent Psi) | "Como este protocolo poderia dar positivo sem haver fenômeno? O que o derrubaria? O N basta?" Revisa **cada versão do protocolo** antes de qualquer coleta. | Hyman 1995 (UC Irvine); Hyman & Honorton 1986; Jeffers, *Skeptical Inquirer* 30(3), 2006; Alcock 2003; Milton & Wiseman 1999; Bösch et al. 2006; Kekecs et al. 2023; Ritchie et al. 2012 | **Máxima** |
-| 2 | **Experimentalista REG** | Jahn & Dunne, Schmidt, Nelson, Radin | Desenho do protocolo, calibração, FieldREG, hipóteses de "ressonância" e de vínculo, sessões intercaladas | TXTs 01-08 em `docs/7`; Schmidt 1970/1976; Bancel & Nelson 2008; Radin et al. 2012 | **Máxima** |
+| 2 | **Experimentalista REG** | Jahn & Dunne, Schmidt, Nelson, Radin | Desenho do protocolo, calibração, FieldREG, hipóteses de "ressonância" e de vínculo, sessões intercaladas | TXTs 01-08 em `fontes/ciencia/local/pear/txts/`; Schmidt 1970/1976; Bancel & Nelson 2008; Radin et al. 2012 | **Máxima** |
 | 3 | **Espírita** (em 3 camadas marcadas) | A: Kardec (codificação). B: André Luiz/Emmanuel (literatura mediúnica). C: Hernani G. Andrade (pesquisa espírita brasileira) | Fundamentar P1, P4, P6 e P7 na doutrina e dizer o que Kardec já previu (LM 74, 143, 318), sem misturar as camadas | Kardec, 5 obras (PDFs FEB, domínio público); *Ação e Reação*; *Mecanismos da Mediunidade*; *Pinga-Fogo* (1971); obras de Hernani (a ler) | **Alta** |
 | 4 | **Físico de fundamentos** | Wigner, von Neumann, Bohm, Lucadou, com **Carroll** como advogado do diabo | Revisar toda afirmação de física dos docs 2, 3 e 8; reformular a T.R.I. como informação em vez de força; dizer onde a T.R.I. discorda do MPI | Wigner 1961 (PDF Yale); Schlosshauer et al. 2013; Bohm, "Soma-Significance"; Lucadou 1995 e 2001; Carroll 2011 | **Alta** |
 | 5 | **James & Myers (SPR clássica)**, com Sidgwick | James (filósofo do axioma), Myers (protocolos de sobrevivência), Sidgwick (padrão de evidência) | "Isso enterra o ceticismo sob fatos ou só é compatível com a hipótese?" Também desenha cross-correspondences | *Human Immortality*; *The Will to Believe*; "Final Impressions"; *Human Personality* (1903); *Presidential Addresses* (1912), tudo em domínio público | Alta |
@@ -358,7 +358,7 @@ Base: a tabela B8 de `pontes-e-ceticos.md`, ampliada com `ciencia.md` e `espirit
 |---|---|---|---|---|
 | 1 | **Irrefutabilidade**: o nulo vira "ninguém atendeu" | Sidgwick (1887); Alcock (2003); James como exemplo | Doc 3, §4 | Pré-registrar (por exemplo, no OSF) a hipótese, o efeito esperado, o N, a análise e **o critério de falha**. Um nulo com poder adequado conta **contra** a T.R.I. |
 | 2 | **Fator F como escudo** *ad hoc* | Alcock; Wiseman–Schlitz (dado real) | Doc 3, 2ª Lei | Tratar F como variável: operador convidativo × neutro × cético; duplas com vínculo × sozinho; previsão de direção pré-registrada; colaboração adversarial |
-| 3 | **Linha de base mal calibrada ou "boa demais"** | Jeffers (2006) | `docs/4` e `docs/5` | Sessão de intenção seguida logo de uma de "ignorar"; calibração contínua da **média e da variância**; bateria de testes de aleatoriedade (por exemplo, NIST SP 800-22) publicada |
+| 3 | **Linha de base mal calibrada ou "boa demais"** | Jeffers (2006) | `docs/2-experimento/` e `docs/3-aparelho-reg-v1/` | Sessão de intenção seguida logo de uma de "ignorar"; calibração contínua da **média e da variância**; bateria de testes de aleatoriedade (por exemplo, NIST SP 800-22) publicada |
 | 4 | **Parada opcional, seleção de dados, análises múltiplas** | Alcock (NRC 1988); Hyman–Honorton (1986) | Coleta e análise | N e regra de parada fixos; **um** desfecho primário; script de análise congelado e publicado antes; análise cega |
 | 5 | **Fraude ou falha de integridade dos dados** | Alcock | Todo o projeto | Ferramentas do Transparent Psi: dados brutos com *hash* e carimbo de tempo em repositório público, vídeo das sessões, auditor externo |
 | 6 | **Efeito concentrado em poucos operadores** | Crítica ao PEAR ("Operator 10", McCrone **[via secundária]**) | REG | Análise por operador definida antes; ninguém da equipe como operador principal; resultado relatado com e sem o "melhor" operador |

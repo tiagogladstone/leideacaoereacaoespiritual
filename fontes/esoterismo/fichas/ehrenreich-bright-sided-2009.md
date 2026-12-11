@@ -4,7 +4,7 @@
 
 **Situação de licença.** Protegida. **Não baixada; só ficha.**
 
-**Pontos relevantes ao projeto** (`[via secundária]`, a partir de `_analise/pensadores/espiritualidade.md` §8; o livro não foi aberto):
+**Pontos relevantes ao projeto** (`[via secundária]`, a partir de `pesquisa/pensadores/espiritualidade.md` §8; o livro não foi aberto):
 
 - É a crítica clássica ao Novo Pensamento e à "lei da atração": o lado moral perverso de culpar a vítima ("você atraiu sua doença"). Relevância: alerta para a pergunta 1, em que um karma de leitura causal e individual pode virar culpabilização.
 

@@ -117,7 +117,7 @@ O artigo usa o termo **"ressonância"** — o mesmo conceito central da T.R.I.! 
 1. Acesse https://icrl.org/papers/
 2. Faça login (cadastro gratuito)
 3. Baixe o PDF
-4. **Também disponível em:** [txts/06 - The Ordering of Random Events by Emotional Expression.txt](txts/06%20-%20The%20Ordering%20of%20Random%20Events%20by%20Emotional%20Expression.txt)
+4. **Também disponível em:** [txts/06 - The Ordering of Random Events by Emotional Expression.txt](../../../fontes/ciencia/local/pear/txts/06%20-%20The%20Ordering%20of%20Random%20Events%20by%20Emotional%20Expression.txt)
 
 ---
 

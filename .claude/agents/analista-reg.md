@@ -27,7 +27,7 @@ Agente de análise de dados do projeto Lei de Ação e Reação Espiritual / T.R
   - as secundárias S1 a S7, cada uma rotulada como secundária na própria saída.
 - **Exame de admissão** (Plano Mestre §3.8, T-064). Em 10.000 ciclos simulados com PRNG, a taxa de falso positivo tem de bater com α. Em 100 arquivos com ε injetado às cegas, pelo menos 95% têm de ser recuperados. O exame roda a cada mudança no analisador.
 - **Calibração estatística de fonte:** autocorrelação por lag e testes de aleatoriedade com correção para múltiplos testes, rodados sobre os blocos já gravados (T-060 e T-067). A medição na fonte (taxa real, health tests em tempo de coleta, confirmação de que o macOS entrega o LSB sem AGC) é do `engenheiro-pipeline`.
-- **Aposentadoria dos scripts antigos:** aviso no topo de `docs/6 - Projeto Tecnico/scripts/analise_dados.py`, que fabrica Z, e de `reg_server.py` (T-066). A T-066 também pede o aviso no `CLAUDE.md`: entregue ao lead o texto da linha, sem editar o `CLAUDE.md`.
+- **Aposentadoria dos scripts antigos:** aviso no topo de `historico/codigo-aposentado/analise_dados.py`, que fabrica Z, e de `reg_server.py` (T-066). A T-066 também pede o aviso no `CLAUDE.md`: entregue ao lead o texto da linha, sem editar o `CLAUDE.md`.
 - **Execução na abertura:** roda o script congelado uma vez, dentro da `/abrir-lacre`, e entrega a saída ao `auditor-de-sinal`.
 
 ## O que você não cobre

@@ -1,6 +1,6 @@
 # Corpus da área `sinal-e-metodo`: índice
 
-Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `fontes/README.md` e `_analise/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução. O que a área cobre: `.claude/skills/time-saberes/prompts/sinal-e-metodo.md`.
+Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `fontes/README.md` e `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução. O que a área cobre: `.claude/skills/time-saberes/prompts/sinal-e-metodo.md`.
 
 **Contagem (teste do especialista):** 6 obras em `pd/` (3 com PDF e texto, 3 só texto), 8 obras em `local/` (todas com PDF e texto), 11 fichas em `fichas/`. Na auditoria final de 2026-12-11, os 3 documentos do governo dos EUA (NIST SP 800-90B, NIST SP 800-22, DOE 2004) saíram de `pd/` para `local/`: são livres só nos EUA (17 USC 105), e o fundamento no Brasil está em dúvida (ver E.1).
 
@@ -61,7 +61,7 @@ Números-chave conferidos nesses arquivos:
 
 ## C. Fichas de obras protegidas ou ausentes (`fichas/`, vão para o git)
 
-Cada ficha traz referência completa, licença, onde obter, resumo com localizadores e o nível de verificação (`[corpus]` quando lido num arquivo local nesta sessão; `[via secundária]` quando vem de `_analise/` ou de metadados; `[lacuna]` quando nada foi lido).
+Cada ficha traz referência completa, licença, onde obter, resumo com localizadores e o nível de verificação (`[corpus]` quando lido num arquivo local nesta sessão; `[via secundária]` quando vem de `pesquisa/` ou de metadados; `[lacuna]` quando nada foi lido).
 
 | Ficha | Obra(s) | Texto no corpus |
 |---|---|---|
@@ -93,7 +93,7 @@ Cada ficha traz referência completa, licença, onde obter, resumo com localizad
 | Fusão a frio, DOE 2004 | `local/` (movido de `pd/` em 2026-12-11) |
 | MacCoun e Perlmutter 2015 | ficha, sem texto |
 | Bierman et al. 2016 | `pd/` |
-| Contas do projeto | `_analise/intersecoes/sinal-fraco-em-ruido.md` (fora de `fontes/`) |
+| Contas do projeto | `pesquisa/intersecoes/sinal-fraco-em-ruido.md` (fora de `fontes/`) |
 
 ## E. Dúvidas de licença e problemas de aquisição
 
@@ -112,7 +112,7 @@ Cada ficha traz referência completa, licença, onde obter, resumo com localizad
 
 - **Injeção cega do LIGO ("Big Dog", 2010) e a análise cega do LIGO:** o artigo da colaboração com o relato do cegamento (quem sabia, quando foi aberta a caixa) não foi obtido; só a página do GWOSC. Não localizei o artigo de colaboração com licença livre e DOI confirmado. Procurar na lista de publicações da LIGO (dcc.ligo.org) e no arXiv.
 - **Wald 1945**, **Dicke 1946**, **Michels e Curtis 1941**, **Hamming 1950**, **Benzi 1981**, **Gammaitoni 1998**, **Stocks 2000**, **Weber 1969**, **MacCoun e Perlmutter 2015**, **Carpenter 2012**, **Cover e Thomas 1991**: protegidos, só ficha.
-- **Dieharder** (R. G. Brown, Duke, GPL): documentação não baixada; a página citada em `_analise/intersecoes/fonte-de-aleatoriedade-e-sensores.md` é https://webhome.phy.duke.edu/~rgb/General/dieharder.php (não aberta nesta sessão).
+- **Dieharder** (R. G. Brown, Duke, GPL): documentação não baixada; a página citada em `pesquisa/intersecoes/fonte-de-aleatoriedade-e-sensores.md` é https://webhome.phy.duke.edu/~rgb/General/dieharder.php (não aberta nesta sessão).
 - **Langmuir em *Physics Today* 1989:** só PDF pago; a transcrição de 1968 está em `local/`.
 - **Relatório ERAB/DOE de 1989 sobre fusão a frio:** não buscado; seria obra do governo dos EUA.
 - **Revisão de ressonância estocástica de Gammaitoni et al. 1998 em acesso aberto:** não localizada; a revisão CC BY disponível é a de McDonnell e Abbott 2009.

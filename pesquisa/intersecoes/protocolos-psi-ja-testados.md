@@ -62,7 +62,7 @@
   - Num modelo de força (cada bit levemente enviesado), o Z de uma tentativa cresce com √n, em que n é o número de bits.
   - No DAT, o Z por tentativa **não depende de n**, porque o que se seleciona é a tentativa inteira.
 - **Disputa:** Dobyns (*JSE*, 1996, "Selection versus influence revisited") analisou os dados do PEAR e defendeu que eles favorecem a influência, não a seleção **[não confirmado: título e conclusão exatos]**. **Controverso.**
-  - [acrescentado na verificação, no TXT 04 de `docs/7`] Jahn et al. (1997) afirmam que a DAT, "que prevê que a natureza da fonte seria irrelevante", é **"claramente incompatível"** com o resultado do PEAR: as fontes determinísticas deram nulo e as físicas deram efeito. A análise detalhada está em Dobyns & Nelson (1997), "Empirical Evidence Regarding Decision Augmentation Theory", *Technical Report PEAR 97001* (citado no TXT 04; não lido).
+  - [acrescentado na verificação, no TXT 04 de `fontes/ciencia/local/pear/txts/`] Jahn et al. (1997) afirmam que a DAT, "que prevê que a natureza da fonte seria irrelevante", é **"claramente incompatível"** com o resultado do PEAR: as fontes determinísticas deram nulo e as físicas deram efeito. A análise detalhada está em Dobyns & Nelson (1997), "Empirical Evidence Regarding Decision Augmentation Theory", *Technical Report PEAR 97001* (citado no TXT 04; não lido).
   - Na Tabela 2 do mesmo artigo, trials de 2.000 bits deram efeito por bit parecido com o de trials de 200 bits (15,1 ± 5,6 contra 20,8 ± 5,5 × 10⁻⁵). Isso pende **fracamente** (~1,5σ) contra a previsão da DAT de que o Z por trial seria constante.
 - A evolução do grupo de May levou à tese de que **toda psi seria precognição** (Marwaha & May, "Rethinking Extrasensory Perception: Toward a Multiphasic Model of Precognition", *SAGE Open*, 2015, doi:10.1177/2158244015576056).
 
@@ -318,7 +318,7 @@ Todas usam o hardware já previsto (BC547 + ESP32 + SD) e, no máximo, um botão
 - Wiseman, R., & Schlitz, M. (1997). Experimenter effects and the remote detection of staring. *Journal of Parapsychology* 61. Schlitz, M., Wiseman, R., Watt, C., & Radin, D. (2006). *British Journal of Psychology* 97. **[não confirmado: volumes e páginas]**
 - Bösch, H., Steinkamp, F., & Boller, E. (2006). Examining psychokinesis. *Psychological Bulletin* 132(4). (Já citado no Mapa do Projeto.)
 
-**Já presentes no projeto e relevantes para este domínio:** `docs/7 - Referências Científicas/Artigos/00 - PEAR 12-Year Review` (posição serial, gênero, efeitos remotos e off-time), `06 - The PEAR Proposition` (bonded pairs, ~7 vezes, segundo o PEAR, sem replicação independente confirmada), `07 - Modular Model M5` (o feedback pode ser contraproducente, em tensão com Utts, item 5: bom candidato ao teste E10).
+**Já presentes no projeto e relevantes para este domínio:** `docs/4-referencias/Artigos/00 - PEAR 12-Year Review` (posição serial, gênero, efeitos remotos e off-time), `06 - The PEAR Proposition` (bonded pairs, ~7 vezes, segundo o PEAR, sem replicação independente confirmada), `07 - Modular Model M5` (o feedback pode ser contraproducente, em tensão com Utts, item 5: bom candidato ao teste E10).
 
 ---
 

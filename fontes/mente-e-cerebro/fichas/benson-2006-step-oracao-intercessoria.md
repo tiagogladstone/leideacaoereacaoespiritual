@@ -2,7 +2,7 @@
 
 - **Referência:** Benson, H.; Dusek, J. A.; Sherwood, J. B.; Lam, P.; Bethea, C. F.; Carpenter, W.; Levitsky, S.; Hill, P. C. et al. "Study of the Therapeutic Effects of Intercessory Prayer (STEP) in cardiac bypass patients". *American Heart Journal* 151(4):934-942, 2006. doi:10.1016/j.ahj.2005.05.028.
 - **Licença:** Elsevier, protegida. Só ficha no git.
-- **Verificação:** `[fora do corpus]`. Abstract lido no PubMed (PMID 16569567) em 2026-12-11. Isso reconfere os percentuais que `_analise/intersecoes/mente-corpo-comprovado.md` §1.9 deixou sem conferência.
+- **Verificação:** `[fora do corpus]`. Abstract lido no PubMed (PMID 16569567) em 2026-12-11. Isso reconfere os percentuais que `pesquisa/intersecoes/mente-corpo-comprovado.md` §1.9 deixou sem conferência.
 
 ## Pontos relevantes (abstract)
 - Seis hospitais americanos; três grupos: 604 receberam oração sem saber se receberiam; 597 não receberam, também sem saber; 601 receberam sabendo que receberiam (total 1.802). Oração por 14 dias a partir da noite anterior à cirurgia (CABG).

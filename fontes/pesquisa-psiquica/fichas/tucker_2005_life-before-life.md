@@ -1,6 +1,6 @@
 # Ficha: Tucker, *Life Before Life* (e Keil & Tucker 2005)
 
-- **Referência:** TUCKER, Jim B. *Life Before Life: A Scientific Investigation of Children's Memories of Previous Lives*. New York: St. Martin's Press, 2005. Segundo livro: *Return to Life* (2013). Artigo: KEIL, H. H. J.; TUCKER, J. B. Children who claim to remember previous lives: cases with written records made before the previous personality was identified. *Journal of Scientific Exploration* 19(1):91-101, 2005. [título do artigo de Keil & Tucker conferido só pela referência abreviada em `_analise/pensadores/ciencia.md:363`; título completo a confirmar]
+- **Referência:** TUCKER, Jim B. *Life Before Life: A Scientific Investigation of Children's Memories of Previous Lives*. New York: St. Martin's Press, 2005. Segundo livro: *Return to Life* (2013). Artigo: KEIL, H. H. J.; TUCKER, J. B. Children who claim to remember previous lives: cases with written records made before the previous personality was identified. *Journal of Scientific Exploration* 19(1):91-101, 2005. [título do artigo de Keil & Tucker conferido só pela referência abreviada em `pesquisa/pensadores/ciencia.md:363`; título completo a confirmar]
 - **Status:** protegido. Cópia local: **nenhuma**.
 - **Onde obter:** livro comercial; artigo no arquivo do JSE (scientificexploration.org).
 

@@ -2,7 +2,7 @@
 
 - **Referência:** Nelson, R. D. "The Physical Basis of Intentional Healing Systems". PEAR Technical Report 99001, Princeton Engineering Anomalies Research, janeiro de 1999 (28 pp.).
 - **Licença:** protegida (relatório técnico). Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/10 - Physical Basis of Intentional Healing Systems.txt` (232 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/The Physical Basis of Intentional Healing Systems.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/11 - Physical Basis of Intentional Healing.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/10 - Physical Basis of Intentional Healing Systems.txt` (232 linhas) e `fontes/ciencia/local/pear/pdfs/The Physical Basis of Intentional Healing Systems.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/11 - Physical Basis of Intentional Healing.md`.
 - **Verificação:** abstract e introdução conferidos (`[corpus]`); resultados dos estudos de cura não lidos nesta sessão.
 
 ## Pontos relevantes (arquivo:linha do TXT 10)

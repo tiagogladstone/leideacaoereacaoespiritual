@@ -3,7 +3,7 @@
 - **Referências:** Sheldrake, R. *A New Science of Life: The Hypothesis of Morphic Resonance*. Blond & Briggs, 1981. *The Presence of the Past*, 1988. *The Sense of Being Stared At*, 2003. *The Science Delusion* (publicado nos EUA como *Science Set Free*), 2012. Página: "Morphic Resonance and Morphic Fields: an Introduction", sheldrake.org/research/morphic-resonance/introduction.
 - **Licença:** protegidas (autor vivo). Só ficha no git. A página do site é texto de acesso livre do próprio autor, mas sem licença de redistribuição: não copiei.
 - **Cópia local:** nenhuma. **Lacuna do corpus** (a página é pequena e o dono pode salvá-la em `local/`).
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/ciencia.md` §11, que conferiu a página do site (`[primária conferida]` naquela pesquisa). Não reabri nesta sessão.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/ciencia.md` §11, que conferiu a página do site (`[primária conferida]` naquela pesquisa). Não reabri nesta sessão.
 
 ## Pontos relevantes (conforme ciencia.md §11)
 - "Through morphic resonance, the patterns of activity in self-organizing systems are influenced by similar patterns in the past"; a influência se dá por "a kind of non-local resonance".

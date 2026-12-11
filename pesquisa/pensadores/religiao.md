@@ -17,7 +17,7 @@
 Esta é a descoberta que mais organiza a leitura. Nos documentos do projeto, a expressão aparece com dois sentidos:
 
 - **Sentido A, moral/kármico:** o que eu faço volta para mim (karma, "semeadura e colheita", *middah k'neged middah*). É o sentido das religiões e o que dá nome ao livro *Ação e Reação* de André Luiz.
-- **Sentido B, físico/newtoniano:** uma vontade aplicada num meio produz uma reação mensurável nesse meio ("Lei da Conversão de Vontade", "3ª Lei: Ação e Reação Entrópica", a analogia da geladeira em `docs/1 - Reflexao.md`, `docs/2 - Lei de Ação e Reação.md` e `docs/3 - Teoria da Ressonância Intencional.md`).
+- **Sentido B, físico/newtoniano:** uma vontade aplicada num meio produz uma reação mensurável nesse meio ("Lei da Conversão de Vontade", "3ª Lei: Ação e Reação Entrópica", a analogia da geladeira em `historico/documentos-originais/1 - Reflexao.md`, `docs/1-teoria/lei-de-acao-e-reacao.md` e `docs/1-teoria/teoria-da-ressonancia-intencional.md`).
 
 As religiões quase sempre falam do sentido A. Duas fontes fazem a ponte com o sentido B, e por isso são as mais valiosas para o projeto:
 1. **Allan Kardec** (*A Gênese* e *O Livro dos Médiuns*) descreve a ação do Espírito sobre a matéria com vocabulário quase mecânico, incluindo a analogia da mão (ver 1.1).

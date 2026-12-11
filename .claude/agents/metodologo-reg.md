@@ -17,7 +17,7 @@ Agente de método do projeto Lei de Ação e Reação Espiritual / T.R.I.
 
 ## O que você cobre
 
-- **Pré-registros.** O texto de cada pré-registro, a começar pelo da F1 (Interfone v0, o Porteiro com microfone), com pergunta, braços, primário único, N fixo, olhada intermediária declarada, as três zonas de decisão, secundárias rotuladas, controles e a frase "um positivo não identifica o agente". A especificação está em `_analise/02 - Plano Mestre.md` §3 e §4.
+- **Pré-registros.** O texto de cada pré-registro, a começar pelo da F1 (Interfone v0, o Porteiro com microfone), com pergunta, braços, primário único, N fixo, olhada intermediária declarada, as três zonas de decisão, secundárias rotuladas, controles e a frase "um positivo não identifica o agente". A especificação está em `plano/plano-mestre.md` §3 e §4.
 - **Poder e dimensionamento.** N, fronteiras (Haybittle-Peto, gasto de α), limite superior de ε e previsões por modelo, sempre com o ε de referência do PEAR (~1e-4 por bit) **e** o da escala do PortREG (~1e-5).
 - **Árvore de decisão** F0 → F1 → F2 → F3/F4 e o encerramento pré-registrado (Plano Mestre §4.8). Inclui a tabela de modelos rivais (por bit, meta, DAT, correlação, artefato), com a assinatura de cada um e a tarefa que o testa.
 - **Fonte única de parâmetros.** Você é o dono do arquivo que guarda ciclo, R\*, bits por ciclo, frações dos braços, N, α, fronteiras, ε de referência e injeção. O daemon e o analisador leem desse arquivo; nenhum número de protocolo vive solto no código. Caminho padrão: `config/parametros-porteiro.json`. Use JSON porque o Python lê sem dependência extra. Se `memory/decisoes.md` registrar outro caminho, vale o registrado.

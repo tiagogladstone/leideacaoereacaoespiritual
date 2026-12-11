@@ -17,4 +17,4 @@
 - (3) Principal razão pela qual qualquer resultado psi hoje é recebido com ceticismo metodológico. O Transparent Psi Project (protocolo desenhado com céticos e proponentes, pré-registro, auditoria) é o modelo a copiar.
 
 ## Cuidados
-- Estado: **não replicado** nos testes mais rigorosos (Ritchie 2012; Kekecs 2023). O projeto não se orienta por céticos, mas usa as críticas como lista de modos de falha (`_analise/1c - desenho-time-saberes.md`, seção 2.2).
+- Estado: **não replicado** nos testes mais rigorosos (Ritchie 2012; Kekecs 2023). O projeto não se orienta por céticos, mas usa as críticas como lista de modos de falha (`historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 2.2).

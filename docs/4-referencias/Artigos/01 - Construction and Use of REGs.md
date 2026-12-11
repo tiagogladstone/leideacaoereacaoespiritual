@@ -199,7 +199,7 @@ O livro "Margins of Reality" é a **obra definitiva** do PEAR, cobrindo:
 
 1. **Technical Note:** https://icrl.org/papers/ (gratuito com cadastro)
 2. **Livro completo:** https://icrl.org/margins-of-reality (pago)
-3. **TXT disponível:** [txts/01 - Margins of Reality (Livro).txt](txts/01%20-%20Margins%20of%20Reality%20(Livro).txt)
+3. **TXT disponível:** [txts/01 - Margins of Reality (Livro).txt](../../../fontes/ciencia/local/pear/txts/01%20-%20Margins%20of%20Reality%20(Livro).txt)
 
 ---
 

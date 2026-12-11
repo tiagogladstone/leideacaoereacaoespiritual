@@ -1,6 +1,6 @@
 # fontes/: corpus do time de saberes
 
-Textos primários que os especialistas consultam com Grep e citam com `arquivo:linha`. Desenho completo: `_analise/1c - desenho-time-saberes.md`, seção 3. Regras de evidência e de interseção: `REGRAS.md`.
+Textos primários que os especialistas consultam com Grep e citam com `arquivo:linha`. Desenho completo: `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 3. Regras de evidência e de interseção: `REGRAS.md`.
 
 ## Estrutura
 
@@ -28,7 +28,7 @@ São 8 áreas. Contagem em arquivos de texto: em `pd/`, os `.txt` (os PDFs de `s
 | `abraamico` | Bíblia (KJV, Almeida 1819, Portuguesa Mundial), Pirkei Avot, Mishná Sotá 1, Dt 18 em hebraico | 9 | 5 | 4 | 14,8 MB |
 | `esoterismo` | *Kybalion*, Blavatsky, Mead (*Thrice-Greatest Hermes*), Atkinson, Steiner em alemão, Kant, Nostradamus (Garencières; mais `nostradamus/FONTES.md`, que não conta como obra) | 14 | 8 | 7 | 14,6 MB |
 | `pesquisa-psiquica` | James, Myers, *Phantasms of the Living*, *Proceedings* da SPR (7 vols.), Bergson, Peres et al. 2012 | 19 | 2 | 16 | 25,9 MB |
-| `ciencia` | 6 artigos CC BY (Tremblay, Ritchie, Kekecs, Bem, Maier, Walleczek); JSE e arXiv em `local/`. Os 10 TXT do PEAR ficam em `docs/7` e são apontados pelo `INDICE.md`, sem cópia | 6 | 6 | 31 | 0,4 MB |
+| `ciencia` | 6 artigos CC BY (Tremblay, Ritchie, Kekecs, Bem, Maier, Walleczek); JSE e arXiv em `local/`. Os 10 TXT e 10 PDF do PEAR ficam em `local/pear/` (fora do git) | 6 | 6 | 31 | 0,4 MB |
 | `mente-e-cerebro` | 11 artigos CC0/CC BY do PMC (placebo aberto, neurofeedback, BCI, neuroprótese de fala, médiuns no EEG); Faraday 1859 e Carpenter 1852/1888 (mesas girantes, ação ideomotora); James 1890 (2 vols.). Pfungst/Rahn (*Clever Hans*) e artigos CC BY-NC ou sem CC BY em `local/`. Peres et al. 2012 fica em `pesquisa-psiquica` | 16 | 6 | 18 | 8,7 MB |
 | `sinal-e-metodo` | LIGO GW150914 (PRL e CQG, CC BY 3.0), Wood 1904 (raios N), Bierman et al. 2016, McDonnell e Abbott 2009, página GWOSC da injeção cega. Em `local/`: Shannon 1948, MacKay 2003, Langmuir 1953, Carpenter 2010 e os documentos do governo dos EUA (NIST SP 800-90B e 800-22, DOE 2004), livres só nos EUA | 6 | 8 | 11 | 0,3 MB (5,1 MB com os PDFs) |
 | **Total** | | **95** | **70** | **107** | **84,1 MB** (88,9 MB com os PDFs de `sinal-e-metodo/pd/`) |
@@ -52,7 +52,7 @@ O repositório é **público** e hospedado nos EUA. Por isso `pd/` só recebe ob
 |---|---|
 | `README.md`, `REGRAS.md`, `.gitignore` | `*/local/` (por `fontes/.gitignore`) |
 | `<área>/INDICE.md` | `*.pdf` em qualquer lugar (pelo `.gitignore` da raiz) |
-| `<área>/pd/` | `docs/7*/Artigos/txts/` (pelo `.gitignore` da raiz) |
+| `<área>/pd/` | `ciencia/local/pear/` (TXT e PDF do PEAR, pelo mesmo `*/local/`) |
 | `<área>/fichas/` | `espiritismo/local/` tem ainda um `.gitignore` próprio com `*` |
 
 Antes de qualquer `git add`, conferir com `git check-ignore -v <arquivo>` que nada de `local/` aparece em `git status`.

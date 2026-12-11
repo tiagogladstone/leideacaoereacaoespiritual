@@ -2,7 +2,7 @@
 
 - **Referência:** Radin, D. I.; Nelson, R. D. "Evidence for Consciousness-Related Anomalies in Random Physical Systems". *Foundations of Physics* 19(12):1499-1514, 1989. Plenum Publishing.
 - **Licença:** protegida (Springer/Plenum). Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/05 - Evidence for Consciousness-related Anomalies.txt` (285 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/Evidence for Consciousness-related anomalies in random physical systems.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/03 - Evidence for Consciousness-related Anomalies.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/05 - Evidence for Consciousness-related Anomalies.txt` (285 linhas) e `fontes/ciencia/local/pear/pdfs/Evidence for Consciousness-related anomalies in random physical systems.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/03 - Evidence for Consciousness-related Anomalies.md`.
 - **Onde obter:** Springer (DOI do periódico *Foundations of Physics* 19:1499). Não baixei.
 - **Verificação:** números abaixo conferidos no TXT local, `[corpus]`.
 
@@ -19,4 +19,4 @@
 
 ## Cuidados
 - **Estado da evidência:** contestado. A meta-análise de Bösch, Steinkamp e Boller (2006) reanalisou o conjunto maior (380 estudos) e achou efeito minúsculo com padrão de "efeito de estudo pequeno"; ver `bosch-steinkamp-boller-2006-meta-analise-rng.md`.
-- O arquivo da pasta `docs/7` chama o artigo de "Evidence for Anomalies" e a numeração dos TXT difere da dos `.md`.
+- O arquivo da pasta `docs/4-referencias/` chama o artigo de "Evidence for Anomalies" e a numeração dos TXT difere da dos `.md`.

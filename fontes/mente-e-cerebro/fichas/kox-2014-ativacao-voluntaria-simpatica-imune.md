@@ -10,4 +10,4 @@
 - Os autores atribuem o efeito à ativação do simpático e à epinefrina, ou seja, a um **mediador físico identificado**.
 
 ## Cuidados
-- n = 12 por grupo; o grupo controle não foi treinado (sem controle ativo). Ver a síntese em `_analise/intersecoes/mente-corpo-comprovado.md` §1.3.
+- n = 12 por grupo; o grupo controle não foi treinado (sem controle ativo). Ver a síntese em `pesquisa/intersecoes/mente-corpo-comprovado.md` §1.3.

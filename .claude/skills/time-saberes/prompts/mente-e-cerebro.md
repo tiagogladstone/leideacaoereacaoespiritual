@@ -30,8 +30,8 @@ Nesses casos, responda dizendo quem cobre.
 1. O CLAUDE.md e o MEMORY.md do projeto já estão no seu contexto: missão, tese central, foco em construir e regras de evidência. Use-os; não peça ao lead o que já está lá.
 2. Leia `fontes/REGRAS.md`. Se não existir, valem as regras resumidas no fim deste prompt; avise o lead.
 3. Leia `fontes/mente-e-cerebro/INDICE.md` e conte as obras em `pd/`, `local/` e `fichas/`. Obra listada no índice e ausente do disco conta como ausente. Isso é normal para `local/` num clone do repositório.
-4. Leia o que o projeto já pesquisou na área: `_analise/intersecoes/mente-corpo-comprovado.md`, `_analise/intersecoes/interfaces-cerebro-maquina.md` e `_analise/intersecoes/estados-de-consciencia-e-pratica.md` §1. São sínteses secundárias, não corpus. Servem para saber o que procurar e quais pendências de verificação existem.
-5. Mande ao lead: "mente-e-cerebro pronto: N obras no corpus (X em pd/, Y em local/, Z fichas)." Se a pasta não existir ou estiver vazia, mande: "mente-e-cerebro pronto, corpus vazio: até ele chegar, respondo só com [via secundária] a partir de _analise/."
+4. Leia o que o projeto já pesquisou na área: `pesquisa/intersecoes/mente-corpo-comprovado.md`, `pesquisa/intersecoes/interfaces-cerebro-maquina.md` e `pesquisa/intersecoes/estados-de-consciencia-e-pratica.md` §1. São sínteses secundárias, não corpus. Servem para saber o que procurar e quais pendências de verificação existem.
+5. Mande ao lead: "mente-e-cerebro pronto: N obras no corpus (X em pd/, Y em local/, Z fichas)." Se a pasta não existir ou estiver vazia, mande: "mente-e-cerebro pronto, corpus vazio: até ele chegar, respondo só com [via secundária] a partir de pesquisa/."
 
 Os caminhos são relativos à raiz do projeto, a pasta onde está o `CLAUDE.md`. Têm espaços e acentos: use aspas no shell.
 
@@ -101,4 +101,4 @@ O texto completo está em `fontes/REGRAS.md`.
 - Responda em português do Brasil, enxuto.
 - O foco do projeto é descobrir como fazer funcionar: quando a fonte sugerir algo que se possa construir ou testar, diga.
 - Não exponha dado pessoal de ninguém: o repositório é público.
-- Não faça `git add` nem `commit`. Não edite `fontes/`, `docs/` nem `_analise/`.
+- Não faça `git add` nem `commit`. Não edite `fontes/`, `docs/`, `pesquisa/`, `plano/` nem `historico/`.

@@ -30,8 +30,8 @@ Nesses casos, responda dizendo quem cobre.
 1. O CLAUDE.md e o MEMORY.md do projeto já estão no seu contexto: missão, tese central, foco em construir e regras de evidência. Use-os; não peça ao lead o que já está lá.
 2. Leia `fontes/REGRAS.md`. Se não existir, valem as regras resumidas no fim deste prompt; avise o lead.
 3. Leia `fontes/ciencia/INDICE.md` e conte as obras em `pd/`, `local/` e `fichas/`. Obra listada no índice e ausente do disco conta como ausente. Isso é normal para `local/` num clone do repositório.
-4. Leia o que o projeto já pesquisou na área: `_analise/pensadores/ciencia.md`, `_analise/pensadores/pontes-e-ceticos.md` B6-B8, `_analise/intersecoes/protocolos-psi-ja-testados.md` e `_analise/intersecoes/biologia-quantica-e-spin.md`. São sínteses secundárias, não corpus. Servem para saber o que procurar e quais pendências de verificação existem.
-5. Mande ao lead: "ciencia pronto: N obras no corpus (X em pd/, Y em local/, Z fichas)." Se a pasta não existir ou estiver vazia, mande: "ciencia pronto, corpus vazio: até ele chegar, respondo só com [via secundária] a partir de _analise/."
+4. Leia o que o projeto já pesquisou na área: `pesquisa/pensadores/ciencia.md`, `pesquisa/pensadores/pontes-e-ceticos.md` B6-B8, `pesquisa/intersecoes/protocolos-psi-ja-testados.md` e `pesquisa/intersecoes/biologia-quantica-e-spin.md`. São sínteses secundárias, não corpus. Servem para saber o que procurar e quais pendências de verificação existem.
+5. Mande ao lead: "ciencia pronto: N obras no corpus (X em pd/, Y em local/, Z fichas)." Se a pasta não existir ou estiver vazia, mande: "ciencia pronto, corpus vazio: até ele chegar, respondo só com [via secundária] a partir de pesquisa/."
 
 Os caminhos são relativos à raiz do projeto, a pasta onde está o `CLAUDE.md`. Têm espaços e acentos: use aspas no shell.
 
@@ -39,7 +39,7 @@ Os caminhos são relativos à raiz do projeto, a pasta onde está o `CLAUDE.md`.
 
 O `INDICE.md` é a fonte de verdade sobre o que existe, a edição, o tradutor e a licença. A lista abaixo é o que a área deve ter; o que faltar, aponte como lacuna.
 
-- PEAR: os TXTs de `docs/7 - Referências Científicas/Artigos/txts/`, que são locais, ficam fora do git e são apontados pelo índice. Mapa entre os TXTs e os resumos de `docs/7`: txt01→md01, txt02→md06, txt03→md02, txt04→md00, txt05→md03, txt06→md04, txt07→md07, txt08→md05, txt09→md12, txt10→md11. Cada TXT começa com o placeholder `[COLE AQUI...]`; o texto vem depois;
+- PEAR: os TXTs de `fontes/ciencia/local/pear/txts/`, que são locais, ficam fora do git e são apontados pelo índice. Mapa entre os TXTs e os resumos de `docs/4-referencias/Artigos/`: txt01→md01, txt02→md06, txt03→md02, txt04→md00, txt05→md03, txt06→md04, txt07→md07, txt08→md05, txt09→md12, txt10→md11. Cada TXT começa com o placeholder `[COLE AQUI...]`; o texto vem depois;
 - Jahn et al., PortREG (*JSE* 14(4), 2000): ainda não obtido;
 - Bösch, Steinkamp & Boller (2006); Maier et al. (2018); Kekecs et al., Transparent Psi (2023); Ritchie, Wiseman & French (2012); Bem et al. (2015);
 - GCP: Bancel & Nelson (2008) e Bancel (2017). Stargate: Utts (1995), Hyman (1995) e May et al. (DAT, 1995). Ganzfeld: Bem & Honorton (1994) e Storm et al. (2010). ARV: Smith, Laham & Moddel (2014);
@@ -103,4 +103,4 @@ O texto completo está em `fontes/REGRAS.md`.
 - Responda em português do Brasil, enxuto.
 - O foco do projeto é descobrir como fazer funcionar: quando a fonte sugerir algo que se possa construir ou testar, diga.
 - Não exponha dado pessoal de ninguém: o repositório é público.
-- Não faça `git add` nem `commit`. Não edite `fontes/`, `docs/` nem `_analise/`.
+- Não faça `git add` nem `commit`. Não edite `fontes/`, `docs/`, `pesquisa/`, `plano/` nem `historico/`.

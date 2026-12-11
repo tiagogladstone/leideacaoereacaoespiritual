@@ -11,7 +11,7 @@
 - Entre aspas, em inglês, ficam só os trechos conferidos no texto original (PDF/TXT lido) ou em fonte secundária que transcreve o original. A fonte vem ao lado.
 - `[primária conferida]` = li o trecho no texto do autor. `[via secundária]` = o trecho aparece numa fonte confiável que cita o autor, mas não abri o original.
 - `[sem citação literal localizada]` = paráfrase minha. Não ponha aspas nisso.
-- Os TXTs do PEAR citados estão em `docs/7 - Referências Científicas/Artigos/txts/`.
+- Os TXTs do PEAR citados estão em `fontes/ciencia/local/pear/txts/`.
 
 ---
 
@@ -63,10 +63,10 @@
 - "On the quantum mechanics of consciousness, with application to anomalous phenomena", *Foundations of Physics* 16(8):721–772 (1986);
 - "The PEAR Proposition", *J. Sci. Exploration* 19(2):195–246 (2005).
 
-O projeto já tem estes textos em `docs/7`.
+O projeto já tem estes textos em `fontes/ciencia/local/pear/txts/`.
 
 **O que disseram sobre as perguntas.**
-- **(3) Tamanho do efeito.** Na revisão de 12 anos (Jahn, Dunne, Nelson, Dobyns, Bradish, *J. Sci. Exploration* 11(3):345–367, 1997): HI–LO z = 3,809 em cerca de 1,68 milhão de trials de 200 bits. O efeito é da ordem de 10⁻⁴ por bit `[primária conferida, TXT 04 e docs/7 Artigo 00]`.
+- **(3) Tamanho do efeito.** Na revisão de 12 anos (Jahn, Dunne, Nelson, Dobyns, Bradish, *J. Sci. Exploration* 11(3):345–367, 1997): HI–LO z = 3,809 em cerca de 1,68 milhão de trials de 200 bits. O efeito é da ordem de 10⁻⁴ por bit `[primária conferida, TXT 04 e docs/4-referencias Artigo 00]`.
 - **(2) Ressonância.** Esta é a parte mais importante para a T.R.I.
   - Revisão de 12 anos: os operadores mais eficazes "associate successful performance with the establishment of some form of bond or resonance with the device, akin to that one might feel for one's car, tools, musical instruments, or sports equipment" `[primária conferida, TXT 04, seção sobre estratégias dos operadores]`.
   - Em *Margins of Reality*, um operador descreve: "I don't feel any direct control over the device, more like a marginal influence when I'm in resonance with the machine." Os autores completam: "The concept of resonance will also assume major importance in the formulation of our theoretical model" `[primária conferida, TXT 01; o índice do livro remete "Resonance" às pp. 78–79, 142, 184, 272–82, entre outras; página exata do trecho não conferida]`.
@@ -83,7 +83,7 @@ O projeto já tem estes textos em `docs/7`.
 - Força: enorme base de dados, engenharia sólida, calibração extensa e honestidade em publicar as anomalias "estranhas".
 - Limite: o efeito não se repetiu em outros laboratórios (seção 3). Um único operador (o "operador 10") contribuiu com fração grande do efeito. A fonte é John McCrone ("Psychic powers: What are the odds?", *New Scientist*, nov/1994, pp. 34–38), segundo quem esse operador participou de 15% das tentativas e respondeu por metade do excesso de acertos. Dean Radin contesta essa leitura `[via secundária: Skeptic's Dictionary, verbete "PEAR"]` [corrigido na verificação: fonte localizada]. Os críticos questionam a agregação estatística.
 
-**Agente de consulta?** **Sim**, como núcleo de um agente "Experimentalista REG / PEAR". Ele teria acesso direto aos TXTs do `docs/7` e serviria para desenhar o protocolo, a calibração e as hipóteses secundárias de "ressonância".
+**Agente de consulta?** **Sim**, como núcleo de um agente "Experimentalista REG / PEAR". Ele teria acesso direto aos TXTs de `fontes/ciencia/local/pear/txts/` e serviria para desenhar o protocolo, a calibração e as hipóteses secundárias de "ressonância".
 
 ---
 

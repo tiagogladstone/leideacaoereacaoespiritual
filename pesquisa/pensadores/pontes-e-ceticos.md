@@ -10,7 +10,7 @@
 
 ## Por que esta frente importa para o projeto
 
-Os documentos de base (`docs/1 - Reflexao.md`, `docs/2 - Lei de Ação e Reação.md`, `docs/3 - Teoria da Ressonância Intencional.md`) contêm três afirmações que esta frente testa de frente:
+Os documentos de base (`historico/documentos-originais/1 - Reflexao.md`, `docs/1-teoria/lei-de-acao-e-reacao.md`, `docs/1-teoria/teoria-da-ressonancia-intencional.md`) contêm três afirmações que esta frente testa de frente:
 
 1. **"O experimento não falha se nada acontecer; apenas indica que não houve vontade da contraparte ('ninguém atendeu')"** (doc 3, seção 4). Do ponto de vista científico, essa frase é o ponto mais vulnerável do projeto: torna a hipótese irrefutável. Todos os céticos abaixo começam por aqui, e o próprio fundador da pesquisa psíquica (Sidgwick, 5º discurso presidencial, 1887) já tinha a resposta. [corrigido na verificação: a frase de Sidgwick é de 1887, não de 1882]
 2. **"Meio cético/denso = Fator F baixo"** (doc 3, 2ª Lei). Os céticos chamam isso de *efeito experimentador* usado como desculpa *ad hoc*. Há porém dados reais sobre o efeito experimentador (Wiseman & Schlitz), e eles podem ser tratados como variável testável em vez de desculpa.

@@ -4,7 +4,7 @@
 - **Licença:** protegida; acesso fechado (OpenAlex, 2026-12-11). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.**
 - **Onde obter:** Physics Essays (compra); pedir ao primeiro autor (IONS).
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/ciencia.md` §7 (noetic.org). Não li o artigo.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/ciencia.md` §7 (noetic.org). Não li o artigo.
 
 ## Pontos relevantes (conforme ciencia.md §7)
 - 137 pessoas, 250 sessões, alternando atenção dirigida ao aparelho de dupla fenda e atenção desviada; 250 sessões de controle sem observador. A razão entre a potência espectral de dupla fenda e a de fenda simples caiu, na média, durante a atenção, como previsto.

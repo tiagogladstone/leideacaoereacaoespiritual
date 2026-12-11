@@ -5,7 +5,7 @@
   - Michels, W. C.; Curtis, N. L. "A Pentode Lock-In Amplifier of High Frequency Selectivity". *Review of Scientific Instruments* 12(9):444, 1941. (Dados só de `sinal-fraco-em-ruido.md`; não conferidos no Crossref.)
 - **Licença:** protegidas (AIP). Dicke morreu em 1997 (Brasil só em 2068). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.**
-- **Verificação:** `[via secundária]`, de `_analise/intersecoes/sinal-fraco-em-ruido.md` (seção 1.2, linhas 41-44; R2, linhas 122-128). Não li nenhum dos dois artigos.
+- **Verificação:** `[via secundária]`, de `pesquisa/intersecoes/sinal-fraco-em-ruido.md` (seção 1.2, linhas 41-44; R2, linhas 122-128). Não li nenhum dos dois artigos.
 
 ## Pontos relevantes
 - Lock-in: multiplica o sinal por uma referência conhecida e integra; o que não está na frequência e na fase da referência se cancela. A invenção é atribuída a Dicke, com antecedente em Michels e Curtis (`sinal-fraco-em-ruido.md:43`). A frase de que o lock-in detecta sinais "até um milhão de vezes menores que componentes de ruído" é do arquivo de origem e depende da reserva dinâmica do instrumento.

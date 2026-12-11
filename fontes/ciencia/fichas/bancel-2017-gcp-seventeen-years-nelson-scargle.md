@@ -8,7 +8,7 @@
 - **Licença:** todos protegidos. Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus** (Bancel 2017 é o texto-chave contra a hipótese de campo).
 - **Onde obter:** Elsevier (Bancel 2017, Nelson 2002 via Springer); SSE (Scargle).
-- **Verificação:** tudo `[via secundária]`, copiado de `_analise/pensadores/ciencia.md` §6 (Psi Encyclopedia, "Global Consciousness: Theories"). Não li esses artigos.
+- **Verificação:** tudo `[via secundária]`, copiado de `pesquisa/pensadores/ciencia.md` §6 (Psi Encyclopedia, "Global Consciousness: Theories"). Não li esses artigos.
 
 ## Pontos relevantes (conforme ciencia.md §6)
 - Resultado acumulado do GCP: cerca de 500 eventos entre 1998 e 2015, que rejeitam a hipótese nula "by seven standard deviations" (p ≈ 10^-12) (via Psi Encyclopedia citando Bancel 2017).

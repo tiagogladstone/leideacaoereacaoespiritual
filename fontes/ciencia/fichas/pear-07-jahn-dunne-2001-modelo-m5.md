@@ -2,7 +2,7 @@
 
 - **Referência:** Jahn, R. G.; Dunne, B. J. "A Modular Model of Mind/Matter Manifestations (M5)". *Journal of Scientific Exploration* 15(3):299-329, 2001.
 - **Licença:** protegida. Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/07 - Modular Model M5.txt` (381 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/Modular Model M5.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/07 - Modular Model M5.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/07 - Modular Model M5.txt` (381 linhas) e `fontes/ciencia/local/pear/pdfs/Modular Model M5.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/07 - Modular Model M5.md`.
 - **Onde obter:** JSE vol. 15(3) (SSE).
 - **Verificação:** `[corpus]` (abstract, seções e trecho sobre "seeds" conferidos).
 

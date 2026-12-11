@@ -6,7 +6,7 @@
 - **Status:** protegidos. Cópia local: **nenhuma**. O repositório USP pode ter cópia de acesso aberto; **não foi verificado nesta rodada**.
 - **Onde obter:** repositório USP (links acima); PubMed.
 
-## Pontos relevantes `[via secundária: _analise/pensadores/pontes-e-ceticos.md:52-53]`
+## Pontos relevantes `[via secundária: pesquisa/pensadores/pontes-e-ceticos.md:52-53]`
 - 2014: 13 cartas atribuídas a um mesmo falecido; de 99 itens verificáveis, 98% "Clear and Precise Fit", nenhum "no Fit". Fraude, acaso, vazamento e leitura fria consideradas "remotamente plausíveis".
 - 2019: uma carta com 29 itens verificáveis, todos "clear and precise fit".
 - Limite: estudos de caso naturalísticos, avaliação por entrevistas e documentos reunidos pelos próprios pesquisadores. O estudo controlado de 2022 não replicou (ver ficha de Freire et al.).

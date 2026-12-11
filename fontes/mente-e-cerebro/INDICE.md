@@ -1,6 +1,6 @@
 # Corpus da área `mente-e-cerebro`: índice
 
-Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `fontes/README.md` e `_analise/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução. Guias de busca: `_analise/intersecoes/interfaces-cerebro-maquina.md` e `_analise/intersecoes/mente-corpo-comprovado.md`.
+Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `fontes/README.md` e `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução. Guias de busca: `pesquisa/intersecoes/interfaces-cerebro-maquina.md` e `pesquisa/intersecoes/mente-corpo-comprovado.md`.
 
 **Contagem (teste do especialista):** 16 obras em `pd/` (11 artigos CC0 ou CC BY convertidos do XML do PMC e 5 textos históricos em domínio público), 6 obras em `local/` (só TXT; nenhum PDF), 18 fichas em `fichas/`. Mais 1 obra referenciada sem cópia: Peres et al. 2012, que já está em `fontes/pesquisa-psiquica/pd/` (seção C).
 
@@ -57,7 +57,7 @@ Não foi copiado para esta pasta para não duplicar. Para a pesquisa sobre mediu
 
 ## D. Fichas de obras protegidas (`fichas/`, vão para o git)
 
-Cada ficha traz referência completa, licença, onde obter, pontos com localizador e o nível de verificação. Etiqueta `[corpus]`: lido num arquivo local; `[fora do corpus]`: só o abstract foi lido na web nesta rodada (PubMed); `[via secundária]`: vem de `_analise/`.
+Cada ficha traz referência completa, licença, onde obter, pontos com localizador e o nível de verificação. Etiqueta `[corpus]`: lido num arquivo local; `[fora do corpus]`: só o abstract foi lido na web nesta rodada (PubMed); `[via secundária]`: vem de `pesquisa/`.
 
 | Ficha | Obra(s) | Texto no corpus |
 |---|---|---|

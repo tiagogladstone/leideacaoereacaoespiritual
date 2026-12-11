@@ -6,7 +6,7 @@
 
 ## Pontos relevantes (abstract)
 - Praticantes budistas de longo prazo "self-induce sustained electroencephalographic high-amplitude gamma-band oscillations and phase-synchrony during meditation", com padrão diferente dos controles em eletrodos frontoparietais laterais.
-- A razão gama (25-42 Hz) sobre atividade lenta (4-13 Hz) já é maior no repouso do grupo treinado e sobe durante a meditação. O abstract não informa o n; `_analise/intersecoes/interfaces-cerebro-maquina.md` §1.5 registra oito praticantes (`[via secundária]`).
+- A razão gama (25-42 Hz) sobre atividade lenta (4-13 Hz) já é maior no repouso do grupo treinado e sobe durante a meditação. O abstract não informa o n; `pesquisa/intersecoes/interfaces-cerebro-maquina.md` §1.5 registra oito praticantes (`[via secundária]`).
 
 ## Cuidados
 - Correlato não é causa: o estudo não separa efeito do treino de característica prévia. Amostra pequena.

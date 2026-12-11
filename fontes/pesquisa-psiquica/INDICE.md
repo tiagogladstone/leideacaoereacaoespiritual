@@ -2,7 +2,7 @@
 
 > Montado em 2026-12-11 (data de acesso de todas as URLs). Todo arquivo de `pd/` foi baixado por `curl` do endereço indicado e não foi editado (exceto os cabeçalhos de atribuição de `peres-et-al_...` e do arquivo do Wikisource). SHA-256 completo na tabela.
 > Os textos do Internet Archive são OCR automático: erros de leitura e lixo de margem existem. Para aspas, conferir o trecho no arquivo e, se possível, na imagem da edição.
-> Regra de licença: `fontes/README.md` e `_analise/1c - desenho-time-saberes.md` seção 3.3 (domínio público no Brasil E nos EUA; na dúvida, `local/`).
+> Regra de licença: `fontes/README.md` e `historico/diagnostico-2026-12/1c - desenho-time-saberes.md` seção 3.3 (domínio público no Brasil E nos EUA; na dúvida, `local/`).
 
 ## 1. Obras com texto no corpus
 
@@ -51,7 +51,7 @@
 | `fichas/rinaldi_2010_contact-with-the-dead_dissertacao.md` | Rinaldi, dissertação PUC-SP 2010 | protegida | `local/` (ver seção 1) |
 | `fichas/rinaldi_livros-itc.md` | Rinaldi, livros e site | protegidos | nenhuma |
 
-As fichas citam o que o projeto já registrou em `_analise/pensadores/` com etiqueta `[via secundária]`. Nenhuma obra desta seção foi lida no original nesta rodada, exceto a dissertação de Rinaldi (trechos) e o artigo de Peres et al. (em `pd/`).
+As fichas citam o que o projeto já registrou em `pesquisa/pensadores/` com etiqueta `[via secundária]`. Nenhuma obra desta seção foi lida no original nesta rodada, exceto a dissertação de Rinaldi (trechos) e o artigo de Peres et al. (em `pd/`).
 
 ## 3. Dúvidas de licença registradas
 
@@ -69,7 +69,7 @@ As fichas citam o que o projeto já registrou em `_analise/pensadores/` com etiq
 | Hodgson, "A Further Record of Observations of Certain Phenomena of Trance" (Proc. SPR vol. XIII, 1898), e outros volumes dos Proceedings (V-VII, IX, XI-XIV, XVI-XIX, XXI e seguintes) | Não baixados por volume/peso. Existem no Internet Archive (`proceedingsofsocNNsoci`) | Baixar sob demanda; vol. 13 é o mais citado para Mrs. Piper |
 | Sidgwick, *Henry Sidgwick: A Memoir* (1906) e artigos próprios de Sidgwick nos Proceedings | Não localizados nesta rodada | Bibliotecário |
 | Bergson, *Matière et mémoire*, edição de 1896 e tradução inglesa (Paul & Palmer, 1911) | Só edição francesa de 1903 (scan Google). Tradutores: datas de morte não conferidas | Conferir Nancy Margaret Paul e W. Scott Palmer; Wikisource FR pode ter a 1ª ed. |
-| Bergson, discurso presidencial na SPR (1913) | Não localizado nem baixado. O projeto registra apenas que Bergson presidiu a SPR em 1913 (`_analise/pensadores/espiritualidade.md:251`). Título e volume dos Proceedings não conferidos | Procurar no volume dos Proceedings de 1913 (Internet Archive, série `proceedingsofsocNNsoci`) |
+| Bergson, discurso presidencial na SPR (1913) | Não localizado nem baixado. O projeto registra apenas que Bergson presidiu a SPR em 1913 (`pesquisa/pensadores/espiritualidade.md:251`). Título e volume dos Proceedings não conferidos | Procurar no volume dos Proceedings de 1913 (Internet Archive, série `proceedingsofsocNNsoci`) |
 | Obras de Stevenson, Tucker, van Lommel, Greyson, Kelly et al., Blackmore, Barušs, Boccuzzi/Beischel | Protegidas; só ficha. PDFs do JSE (SSE) bloquearam download automático (403); nenhum acesso contornado | Dono baixa manualmente pelo navegador e guarda em `local/` |
 | Freire et al. 2022, Rocha et al. 2014, Paraná et al. 2019 | Paywall (Elsevier/LWW); repositório USP pode ter acesso aberto, não verificado | Verificar `repositorio.usp.br/item/002520007` e `/002968718` |
 | Artigos CC BY de Greyson, van Lommel, Moreira-Almeida além de Peres 2012 | Busca por CC BY explícita não retornou outro candidato verificado dentro do tempo; a cota de busca é limitada | Procurar em PLOS/Frontiers/PMC |

@@ -3,7 +3,7 @@
 - **Referência:** Wigner, E. P. "Remarks on the Mind-Body Question". In: Good, I. J. (org.). *The Scientist Speculates*. Londres: Heinemann, 1961. Reimpresso em Wigner, *Symmetries and Reflections*, 1967, pp. 171-184.
 - **Licença:** protegida (autor morto em 1995: domínio público no Brasil só em 2066). Só ficha no git.
 - **Cópia local:** nenhuma. Existe um PDF da reimpressão em boulderschool.yale.edu/sites/default/files/files/Wigner_Remarks.pdf, que é cópia de terceiro (não do titular dos direitos): **não baixei**. Se o dono quiser a cópia, deve pegá-la manualmente e guardar em `local/`.
-- **Verificação:** os trechos abaixo vêm de `_analise/pensadores/ciencia.md` §8.2 e da seção "Verificação" dele, que os conferiram no PDF da Yale em 11/dez/2026 `[primária conferida naquela sessão; não reaberta nesta]`. Páginas da reimpressão de 1967.
+- **Verificação:** os trechos abaixo vêm de `pesquisa/pensadores/ciencia.md` §8.2 e da seção "Verificação" dele, que os conferiram no PDF da Yale em 11/dez/2026 `[primária conferida naquela sessão; não reaberta nesta]`. Páginas da reimpressão de 1967.
 
 ## Pontos relevantes (conforme ciencia.md §8.2)
 - **p. 172:** "it was not possible to formulate the laws of quantum mechanics in a fully consistent way without reference to the consciousness." E: "the content of the consciousness is an ultimate reality."

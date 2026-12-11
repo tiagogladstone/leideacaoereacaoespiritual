@@ -8,7 +8,7 @@
 
 ## 0. A resposta curta: quantos bits brutos para 1 bit confiável?
 
-Modelo: cada bit do REG sai `1` com probabilidade `0,5 + ε` quando a intenção é "1" (e `0,5 − ε` quando é "0"). No PEAR, ε é da ordem de 1e-4 ("10⁻⁴ bits de desvio por bit processado", Jahn et al., 1997, TXT 04 da pasta `docs/7`).
+Modelo: cada bit do REG sai `1` com probabilidade `0,5 + ε` quando a intenção é "1" (e `0,5 − ε` quando é "0"). No PEAR, ε é da ordem de 1e-4 ("10⁻⁴ bits de desvio por bit processado", Jahn et al., 1997, TXT 04 da pasta `fontes/ciencia/local/pear/txts/`).
 
 | ε por bit | Limite de Shannon (bits brutos por bit de informação, mensagem longa) | Voto por maioria, 1 bit com 95% de acerto | idem, 99% | idem, 99,9% | 99% a 1 kbit/s | 99% a 1 Mbit/s |
 |---|---|---|---|---|---|---|
@@ -264,7 +264,7 @@ Todas pressupõem: bug da análise corrigido, viés do limiar medido, cronograma
 - Schmidt, H. (1987). The Strange Properties of Psychokinesis. *J. Scientific Exploration* 1(2). https://fourmilab.ch/rpkp/strange.html
 
 **REG, replicações e limites**
-- Jahn, R. G., Dunne, B. J., Nelson, R. D., Dobyns, Y. H. & Bradish, G. J. (1997). Correlations of Random Binary Sequences with Pre-Stated Operator Intention: A Review of a 12-Year Program. *J. Scientific Exploration* 11(3):345-367. (TXT 04 em `docs/7`.)
+- Jahn, R. G., Dunne, B. J., Nelson, R. D., Dobyns, Y. H. & Bradish, G. J. (1997). Correlations of Random Binary Sequences with Pre-Stated Operator Intention: A Review of a 12-Year Program. *J. Scientific Exploration* 11(3):345-367. (TXT 04 em `fontes/ciencia/local/pear/txts/`.)
 - Jahn, R. G. et al. (2000). Mind/Machine Interaction Consortium: PortREG replication experiments. *J. Scientific Exploration* 14(4).
 - Bösch, H., Steinkamp, F. & Boller, E. (2006). Examining psychokinesis: the interaction of human intention with random number generators. A meta-analysis. *Psychological Bulletin* 132(4):497-523.
 - Lucadou, W. v., Römer, H. & Walach, H. (2007). Synchronistic Phenomena as Entanglement Correlations in Generalized Quantum Theory. *J. Consciousness Studies* [volume e páginas não confirmados].
@@ -281,7 +281,7 @@ Todas pressupõem: bug da análise corrigido, viés do limiar medido, cronograma
 
 ## Verificação (verificador adversarial, 11/12/2026)
 
-Método: tentei refutar as afirmações de maior peso, priorizando as que sustentam mudanças no projeto. Fontes usadas: busca na web (até a cota acabar), leitura direta de páginas e PDFs e o TXT 04 do PEAR em `docs/7`. As contas numéricas foram refeitas à mão.
+Método: tentei refutar as afirmações de maior peso, priorizando as que sustentam mudanças no projeto. Fontes usadas: busca na web (até a cota acabar), leitura direta de páginas e PDFs e o TXT 04 do PEAR em `fontes/ciencia/local/pear/txts/`. As contas numéricas foram refeitas à mão.
 
 **Confirmado**
 - Todas as contas da seção 0 e do R7: N = (z/2ε)² dá 1,35 × 10⁸ bits para 99% com ε = 1e-4 (37,6 h a 1 kbit/s; 2,3 min a 1 Mbit/s). O limite de Shannon dá 3,5 × 10⁷. A letra de 5 bits dá 1,0 × 10⁹ (repetição) contra 5,5 × 10⁸ (Hadamard). Os fatores 0,61 e 0,14 do multilimiar são φ(1)/φ(0) e φ(2)/φ(0).

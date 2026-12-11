@@ -7,7 +7,7 @@
 > **Nota de método:** cada citação abaixo foi conferida de uma de três formas:
 > - busca na web;
 > - metadados do DOI (Crossref ou Europe PMC);
-> - leitura do texto (PDF da Freedman et al. em *Cortex*, artigo da Delorme et al. em *Frontiers* e os TXTs do PEAR em `docs/7`).
+> - leitura do texto (PDF da Freedman et al. em *Cortex*, artigo da Delorme et al. em *Frontiers* e os TXTs do PEAR em `fontes/ciencia/local/pear/txts/`).
 >
 > A cota de buscas da sessão acabou no meio do trabalho. Por isso, alguns detalhes ficaram marcados **[não confirmado]**. Nenhum número foi inventado.
 >
@@ -20,7 +20,7 @@
 
 ## 0. A diferença que não pode ser esquecida
 
-Em uma BCI, a intenção **não move o aparelho diretamente**. A intenção muda a atividade elétrica do cérebro, sensores físicos medem essa atividade e um algoritmo traduz o que foi medido. O canal é conhecido e o sinal é grande (microvolts no EEG, disparos de neurônios no implante). O REG do projeto pede algo de outra natureza: a intenção alteraria um processo físico **fora do corpo**, por um mecanismo desconhecido e com um efeito, se existir, da ordem de 1 em 10.000 por bit. O próprio PEAR relata "an overall effect size on the order of a few parts in 10,000" (TXT 04 em `docs/7`).
+Em uma BCI, a intenção **não move o aparelho diretamente**. A intenção muda a atividade elétrica do cérebro, sensores físicos medem essa atividade e um algoritmo traduz o que foi medido. O canal é conhecido e o sinal é grande (microvolts no EEG, disparos de neurônios no implante). O REG do projeto pede algo de outra natureza: a intenção alteraria um processo físico **fora do corpo**, por um mecanismo desconhecido e com um efeito, se existir, da ordem de 1 em 10.000 por bit. O próprio PEAR relata "an overall effect size on the order of a few parts in 10,000" (TXT 04 em `fontes/ciencia/local/pear/txts/`).
 
 | | BCI / neurofeedback | REG do projeto |
 |---|---|---|
@@ -101,7 +101,7 @@ Portanto, o que se transfere é **método**: como treinar, calibrar, decodificar
 ### R2. Calibração por usuário com decodificador congelado (separar treino de teste)
 
 - **(a) O que foi feito lá.** Toda BCI de alto desempenho treina um decodificador **para aquela pessoa** (Card et al., 2024; Willett et al., 2023) e mede o desempenho em dados **novos**, que não entraram no treino.
-- **(b) Analogia.** O PEAR descreveu "assinaturas" de operador: padrões de desvio próprios e consistentes ao longo de muitas séries, que alguns operadores mantinham até em outro aparelho e em pseudo-REG (TXT 01, *Margins of Reality*, e TXT 04 em `docs/7`). Há operadores que só funcionam em uma direção e há os que vão no sentido inverso ("psi-missing"). Se isso é real, a média de todos os operadores **cancela o sinal**. É isso que o decodificador individual da BCI evita.
+- **(b) Analogia.** O PEAR descreveu "assinaturas" de operador: padrões de desvio próprios e consistentes ao longo de muitas séries, que alguns operadores mantinham até em outro aparelho e em pseudo-REG (TXT 01, *Margins of Reality*, e TXT 04 em `fontes/ciencia/local/pear/txts/`). Há operadores que só funcionam em uma direção e há os que vão no sentido inverso ("psi-missing"). Se isso é real, a média de todos os operadores **cancela o sinal**. É isso que o decodificador individual da BCI evita.
 - **(c) Como aplicar.**
   1. Fase de **calibração** por operador (ex.: 10 sessões) para estimar a assinatura: direção (HI, LO ou invertida), magnitude e momento da sessão em que aparece.
   2. **Congelar** a regra de decodificação daquele operador, com hash e data registrada (o `gerar_prova.py` já tem essa função).
@@ -258,7 +258,7 @@ Portanto, o que se transfere é **método**: como treinar, calibrar, decodificar
 22. Mossbridge, J., Tressoldi, P., & Utts, J. (2012). Predictive physiological anticipation preceding seemingly unpredictable stimuli. *Front. Psychol.*, 3, 390. doi:10.3389/fpsyg.2012.00390
 23. Bösch, H., Steinkamp, F., & Boller, E. (2006). Examining psychokinesis. *Psychological Bulletin*, 132, 497–523. doi:10.1037/0033-2909.132.4.497
 
-**Dentro do projeto:** `docs/7 - Referências Científicas/Artigos/txts/01 - Margins of Reality (Livro).txt` e `04 - Correlations of Random Binary Sequences (12-Year Review).txt` (assinaturas de operador, feedback, tamanho de efeito).
+**Dentro do projeto:** `fontes/ciencia/local/pear/txts/01 - Margins of Reality (Livro).txt` e `04 - Correlations of Random Binary Sequences (12-Year Review).txt` (assinaturas de operador, feedback, tamanho de efeito).
 
 **Pendências de verificação [não confirmado]:**
 - a fórmula exata da ITR em Wolpaw et al. (2002);

@@ -9,4 +9,4 @@
 - Os autores desafiam os argumentos clássicos de quem defende o EEG-neurofeedback e pedem estudar as influências de placebo.
 
 ## Para as perguntas do projeto
-- (P4, P6) Só o feedback **sham** separa o efeito do sinal do efeito da expectativa; vale como argumento para o sham cego do REG (E2 em `_analise/intersecoes/mente-corpo-comprovado.md`).
+- (P4, P6) Só o feedback **sham** separa o efeito do sinal do efeito da expectativa; vale como argumento para o sham cego do REG (E2 em `pesquisa/intersecoes/mente-corpo-comprovado.md`).

@@ -63,7 +63,7 @@ Você é o COORDENADOR:
 2. Roteie por SendMessage:
    - pergunta de uma área só → o especialista daquela área;
    - pergunta que cruza áreas, ou "onde as tradições e a ciência se encontram sobre X" → `curador-da-tese`, que distribui às áreas e devolve a síntese;
-   - pedido para registrar uma síntese em arquivo → `curador-da-tese` (grava em `_analise/intersecoes/`).
+   - pedido para registrar uma síntese em arquivo → `curador-da-tese` (grava em `pesquisa/intersecoes/`).
 3. Proposta de ampliar o corpus (`[lacuna]` com obra sugerida): a decisão é sua com o usuário. Quem baixa, confere a licença e registra no `INDICE.md` é o bibliotecário (`pesquisador-de-pensadores`), não o especialista. Enquanto esse agente não existir, delegue a um subagente com `model: "sonnet"`.
 4. Fora do escopo deste time: parâmetro do experimento, firmware, eletrônica, análise de dados e controle de qualidade. Isso vai para os agentes de engenharia do projeto.
 5. Apresente as respostas de forma organizada, mantendo as citações e as etiquetas que os especialistas usaram.

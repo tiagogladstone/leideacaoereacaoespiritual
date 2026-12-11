@@ -4,7 +4,7 @@
 
 **Situação de licença.** Protegida. **Não baixada; só ficha.** Obtenção: compra ou biblioteca.
 
-**Pontos relevantes ao projeto** (todos `[via secundária]`, a partir de `_analise/pensadores/espiritualidade.md` §8 e das fontes que ele cita; o livro não foi aberto):
+**Pontos relevantes ao projeto** (todos `[via secundária]`, a partir de `pesquisa/pensadores/espiritualidade.md` §8 e das fontes que ele cita; o livro não foi aberto):
 
 - Afirma que a consciência influencia um "campo quântico": o universo estaria "connected by a vast quantum energy field" (citação da Wikipédia, "Lynne McTaggart", segundo o `pensadores/`). Relevância: pergunta 2 (T.R.I.) e pergunta 3 (experimento de intenção em massa).
 - Organiza "experimentos globais de intenção". O `pensadores/` registra que a crítica de que esses experimentos não passaram por revisão de pares e escolhem resultados a dedo está **[fonte não localizada]**. Não repetir a crítica sem fonte.

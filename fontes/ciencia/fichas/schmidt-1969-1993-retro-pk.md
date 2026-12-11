@@ -1,6 +1,6 @@
 # Helmut Schmidt (1969-1993), REG quântico e retro-PK: ficha
 
-- **Referências** (lista da Psi Encyclopedia, via `_analise/pensadores/ciencia.md` §1):
+- **Referências** (lista da Psi Encyclopedia, via `pesquisa/pensadores/ciencia.md` §1):
   - "Precognition of a quantum process", *Journal of Parapsychology* 33:99-108, 1969.
   - "A quantum mechanical random number generator for psi tests", *J. Parapsychology* 34:219-224, 1970.
   - "Quantum-mechanical random-number generator", *Journal of Applied Physics* 41(2):462-468, 1970.

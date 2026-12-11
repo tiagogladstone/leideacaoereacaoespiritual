@@ -6,7 +6,7 @@
   - GWOSC, entrada `blind_injection` (sinal simulado de 16/set/2010). CC BY 4.0. **No corpus:** `pd/gwosc-blind-injection-2010-pagina-do-evento.txt`.
   - Abbott, B. P. et al. "GW150914: The Advanced LIGO Detectors in the Era of First Discoveries". *Phys. Rev. Lett.* 116, 131103 (2016). Sem CC BY confirmada; `local/ligo-2016-prl-116-131103-...txt`.
 - **Licença:** ver acima; a ficha só traz paráfrase e citações curtas.
-- **Verificação:** `[corpus]` para as afirmações com localizador abaixo. O relato do cegamento do "Big Dog" (quem sabia, quando abriu): `[via secundária]` (`_analise/intersecoes/ideias-rejeitadas-que-venceram.md:27`, que cita GWOSC, Fairhurst 2012 e Wikipedia). O artigo da colaboração sobre a injeção cega não está no corpus: `[lacuna]`.
+- **Verificação:** `[corpus]` para as afirmações com localizador abaixo. O relato do cegamento do "Big Dog" (quem sabia, quando abriu): `[via secundária]` (`pesquisa/intersecoes/ideias-rejeitadas-que-venceram.md:27`, que cita GWOSC, Fairhurst 2012 e Wikipedia). O artigo da colaboração sobre a injeção cega não está no corpus: `[lacuna]`.
 
 ## Pontos relevantes
 - Resultado: deformação de pico de 1,0 × 10⁻²¹; taxa de falso alarme menor que 1 evento em 203 000 anos; significância maior que 5,1σ (`pd/ligo-2016-prl-116-061102-...txt:17-21`, repetido em 391-392). A busca genérica de transientes, menos dependente de modelo, dá 1 em 8 400 anos (`:305`).

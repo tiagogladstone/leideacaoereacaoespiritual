@@ -13,4 +13,4 @@
 - **Wolpaw e McFarland 2004:** controle 2D por EEG não invasivo; "an adaptive algorithm ... identifies and focuses on the electroencephalographic features that the person is best able to control".
 
 ## Para as perguntas do projeto
-- Ordem de grandeza da taxa de um canal com o corpo no meio (10 a 25 bits/min) para comparar com a conta do REG (`_analise/intersecoes/interfaces-cerebro-maquina.md`, R1).
+- Ordem de grandeza da taxa de um canal com o corpo no meio (10 a 25 bits/min) para comparar com a conta do REG (`pesquisa/intersecoes/interfaces-cerebro-maquina.md`, R1).

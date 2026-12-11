@@ -2,7 +2,7 @@
 
 - **Referência:** Jahn, R. G.; Dunne, B. J. "The PEAR Proposition". *Journal of Scientific Exploration* 19(2):195-246, 2005.
 - **Licença:** protegida (SSE/autores). Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/02 - The PEAR Proposition.txt` (468 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/The PEAR Proposition.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/06 - The PEAR Proposition.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/02 - The PEAR Proposition.txt` (468 linhas) e `fontes/ciencia/local/pear/pdfs/The PEAR Proposition.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/06 - The PEAR Proposition.md`.
 - **Onde obter:** JSE vol. 19 (SSE).
 - **Verificação:** trechos conferidos no TXT local, `[corpus]`.
 - **Atenção ao arquivo:** o TXT 02 perdeu os espaços entre as palavras ("Anyattemptto..."). Para buscar com Grep, use trechos sem espaço (ex.: `grep -n "bondedpairs"`).

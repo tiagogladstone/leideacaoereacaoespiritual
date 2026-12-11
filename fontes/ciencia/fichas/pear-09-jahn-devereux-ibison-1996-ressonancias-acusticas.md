@@ -2,7 +2,7 @@
 
 - **Referência:** Jahn, R. G.; Devereux, P.; Ibison, M. "Acoustical Resonances of Assorted Ancient Structures". *Journal of the Acoustical Society of America* 99(2):649-658, 1996 (versões: PEAR Technical Report 95002, março de 1995; ICRL Report 95.1).
 - **Licença:** protegida. Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/09 - Acoustical Resonances of Ancient Structures.txt` (1197 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/Acoustical Resonances of Assorted Ancient Structures.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/12 - Acoustical Resonances of Ancient Structures.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/09 - Acoustical Resonances of Ancient Structures.txt` (1197 linhas) e `fontes/ciencia/local/pear/pdfs/Acoustical Resonances of Assorted Ancient Structures.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/12 - Acoustical Resonances of Ancient Structures.md`.
 - **Verificação:** só o abstract e dois pontos conferidos (`[corpus]`); o restante do artigo não foi lido nesta sessão.
 
 ## Pontos relevantes (arquivo:linha do TXT 09)

@@ -8,7 +8,7 @@
 
 **Onde obter.** FEB Editora (febeditora.com.br) e livrarias. Cópias de terceiros que o projeto já consultou, **sem autorização do titular** e por isso não baixadas: epedagogia.com.br (PDF da FEB), bibliadocaminho.com (capítulos soltos).
 
-**Pontos relevantes ao projeto** (origem: `_analise/pensadores/religiao.md` §1.2, que leu o PDF FEB de 20 capítulos; o texto **não foi reaberto** nesta etapa, então vale a etiqueta `[via secundária]` até alguém ler a obra no corpus). Páginas são as da edição FEB usada naquela pesquisa.
+**Pontos relevantes ao projeto** (origem: `pesquisa/pensadores/religiao.md` §1.2, que leu o PDF FEB de 20 capítulos; o texto **não foi reaberto** nesta etapa, então vale a etiqueta `[via secundária]` até alguém ler a obra no corpus). Páginas são as da edição FEB usada naquela pesquisa.
 
 - Cap. 1: objetivo declarado, "efetuar algumas observações, com referência às leis de causa e efeito – o carma dos hindus".
 - Cap. 7, "Conversação preciosa" (pp. 79, 81, 83-84): o Ministro Sânzio define "carma" como "causa e efeito" e como "conta de cada um", com créditos e débitos; discute livre-arbítrio e "determinismo relativo, decorrente de nossa própria conduta".

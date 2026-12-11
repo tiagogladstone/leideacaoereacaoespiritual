@@ -29,16 +29,16 @@
 
 | Sigla | Arquivo |
 |---|---|
-| PM | `_analise/02 - Plano Mestre.md` |
-| Mapa | `_analise/00 - Mapa do Projeto.md` |
-| CC | `_analise/1b - avaliacao-claude-code-specialist.md` |
-| PR | `_analise/1b - avaliacao-criador-de-prompts.md` |
-| SK | `_analise/1b - avaliacao-criador-de-skills.md` |
-| 1c | `_analise/1c - desenho-time-saberes.md` |
-| Pens | `_analise/pensadores/00 - Pensadores x Perguntas do Projeto.md` |
-| Int | `_analise/intersecoes/00 - Interseções - respostas que já existem.md` |
-| IA | `_analise/ideias-ia/00 - Top ideias com IA.md` |
-| TCI | `_analise/pesquisa-tci.md` |
+| PM | `plano/plano-mestre.md` |
+| Mapa | `historico/diagnostico-2026-12/00 - Mapa do Projeto.md` |
+| CC | `historico/diagnostico-2026-12/1b - avaliacao-claude-code-specialist.md` |
+| PR | `historico/diagnostico-2026-12/1b - avaliacao-criador-de-prompts.md` |
+| SK | `historico/diagnostico-2026-12/1b - avaliacao-criador-de-skills.md` |
+| 1c | `historico/diagnostico-2026-12/1c - desenho-time-saberes.md` |
+| Pens | `pesquisa/pensadores/00 - Pensadores x Perguntas do Projeto.md` |
+| Int | `pesquisa/intersecoes/00 - Interseções - respostas que já existem.md` |
+| IA | `pesquisa/ideias-ia/00 - Top ideias com IA.md` |
+| TCI | `pesquisa/pesquisa-tci.md` |
 | pend | `memory/pendentes.md`, versão de 11/dez/2026 (antes desta reescrita) |
 | dec | `memory/decisoes.md` |
 
@@ -88,7 +88,7 @@ O dono e o lead andam em paralelo: as decisões do dono (6 a 8) podem ser tomada
 |---|---|---|---|---|---|---|
 | T-001 | **feito**: branch de trabalho `reestruturacao` | P0 | — | lead | `git branch` mostra a branch; commits `cd1cd98` a `4844f94` nela | CC §2 passo 1; dec 11/dez |
 | T-002 | **feito**: `.gitignore` (sistema, segredos, contatos, `*.pdf`, TXTs de `docs/7`, `settings.local.json`, `agent-memory-local/`, Python, `data/raw/`) | P0 | — | lead | Arquivo na raiz; `git check-ignore -v .env` casa | Mapa §5; CC §1.7 |
-| T-003 | **feito**: retirar 22 arquivos do índice sem apagar do disco (`.DS_Store`, contatos, 10 PDFs, 10 TXTs) | P0 | T-002 | lead | Lista em `_analise/movimentacoes.md`; `git ls-files` sem os 22 | Mapa §4.6, §5; CC §2 passo 2; dec 11/dez |
+| T-003 | **feito**: retirar 22 arquivos do índice sem apagar do disco (`.DS_Store`, contatos, 10 PDFs, 10 TXTs) | P0 | T-002 | lead | Lista em `memory/movimentacoes.md`; `git ls-files` sem os 22 | Mapa §4.6, §5; CC §2 passo 2; dec 11/dez |
 | T-004 | **feito**: `.claude/settings.json` com `deny` (`.env`, edição de `_privado/` e de PDFs e TXTs de `docs/7`) e `ask` (`git push`, `git rm`, `git filter-repo`) | P0 | — | claude-code-specialist | Negações testadas no caminho com espaço e acento (`sessoes.md`) | CC §1.2; Mapa §5 |
 | T-005 | **feito**: hooks H1 (barra commit de arquivo privado e `git add -f`), H2 (barra push para a `main`), H3 (injeta `pendentes.md` no início da sessão) | P0 | T-004 | claude-code-specialist | Testes com entrada simulada e ao vivo registrados em `sessoes.md` | CC §3 |
 | T-006 | **feito**: `CLAUDE.md` do projeto | P0 | — | lead | Arquivo na raiz, < 200 linhas | CC §1.1; Mapa §5 |
@@ -187,7 +187,7 @@ Recomendação de cada uma em PM §9.
 | T-065 | Hook H5: rodar o exame de admissão quando o analisador muda | P2 | T-064 | claude-code-specialist | Edição de teste no analisador dispara o exame | CC §3 |
 | T-066 | Aposentar `analise_dados.py` (fabrica Z) e `reg_server.py` (substituído pelo daemon): aviso no topo de cada um e no `CLAUDE.md` | P1 | T-063, T-056 | `analista-reg` | Avisos nos dois arquivos e no `CLAUDE.md` | PM §5 Scripts; Mapa §2.3, §4.3; pend Técnico |
 | T-067 | `validar_aleatoriedade.py` com correção para múltiplos testes e uso na auditoria do microfone | P1 | T-021 | `analista-reg` | Fonte perfeita reprova na taxa declarada (antes, ~6%) | PM §5 Scripts; Mapa §2.3 |
-| T-068 | Estrutura `data/` (bruto fora do git, agregados com hash) e política de publicação | P1 | T-020 | `engenheiro-pipeline` | Pastas e um README de política; `data/raw/` ignorado | Mapa §5; pend Organização |
+| T-068 | Estrutura `dados/` (bruto fora do git, agregados com hash) e política de publicação | P1 | T-020 | `engenheiro-pipeline` | Pastas e um README de política; `dados/brutos/` ignorado | Mapa §5; pend Organização |
 | T-069 | Skill `/status-cego` (fork, haiku, `effort: low`): ciclos, selos, assinaturas, health tests, lacunas. Nunca mostra o Z | P0 | T-056, T-023 **[crítico]** | criador-de-skills | A saída não contém nenhuma estatística de desvio (teste automatizado) | PM §3.8, §8.3 |
 | T-070 | Skill `/abrir-lacre` (`disable-model-invocation: true`, só o dono dispara): confere hashes, recebe do guardião (T-042) a chave privada do cegamento, decifra os registros e confere os compromissos (PM §7.1), confere antes do portão o injetor (contagem 0 nos não marcados) e os alvos por implementação independente (PM §3.9, §7.1 item 8), roda o script congelado uma vez e entrega ao `auditor-de-sinal` | P0 | T-063, T-024, T-023 **[crítico]** | criador-de-skills | Ensaio com dados simulados abre uma única vez e recusa uma segunda abertura | PM §8.3; SK #11 |
 | T-150 | **[crítico, nova]** Mecanismo da olhada intermediária. Para saber se Z ≥ 4,0 no dia 6, o script precisa saber a condição e o alvo de cada ciclo até o corte e quais foram injetados (os injetados somariam ~+0,23 ao Z no dia 1; PM §3.6), sem quebrar o cegamento do resto da coleta. **Desenho fixado em PM §7.1 item 7 [11/dez/2026, auditoria do S3; alinhado na rodada 2]:** o registro de cada ciclo é cifrado com a chave pública do guardião (não há semente de HMAC nem chave de injeção, nem derivação de chaves); no fim do dia 6, o guardião decifra fora da máquina só os registros até o corte, e um único comando confere injetor e alvos desses ciclos, tira os injetados, roda o script congelado e devolve só "cruzou", "não cruzou" ou "defeito". Os registros decifrados não são gravados | P0 | T-042, T-062, T-063 | `metodologo-reg` (desenho) + `engenheiro-pipeline` (comando da olhada sobre o registro cifrado, PM §7.1) + criador-de-skills (se virar modo da `/abrir-lacre`) | Ensaio com dados simulados: a olhada devolve só "cruzou", "não cruzou" ou "defeito"; os registros posteriores ao corte continuam cifrados e nada decifrado fica gravado; desenho descrito no pré-registro | PM §3.6, §3.8, §7 risco 4 |
@@ -272,15 +272,15 @@ Recomendação de cada uma em PM §9.
 | T-109 | README reposicionado como "interfone em teste aberto"; REG separado publicamente da TCI; sem "não é pseudociência", sem misturar 7σ com z = 3,81, sem promessas | P1 | T-045, T-072, T-107 | `redator-autoral` + `auditor-de-sinal` | README novo com parecer aprovado | PM §5, §9 #13; Mapa §2.5; Pens P10 |
 | T-110 | Docs 8 e 9: tirar os selos "VALIDADO" e "FATO"; cortar o "Padrão Binário"; registrar que a "Chamada Aberta" virou o braço SILÊNCIO/CHAMADA | P2 | T-107 | `redator-autoral` | Docs revisados com parecer | Mapa §2.5; PM §5 Docs |
 | T-111 | Skill `/sincronizar-parametros` (fork, haiku) e correção das divergências entre documentos (taxa, custo, efeito, Z do PEAR, número de artigos, comando SV, datas) | P2 | T-054 | criador-de-skills + `redator-autoral` | Relatório da skill sem divergência aberta | Mapa §4.5, frente 11; SK #9; PR frente 11 |
-| T-154 | **[crítico, nova]** Aviso de "superado pelo Plano Mestre; REG congelado" no topo dos documentos do REG que ainda se apresentam como vigentes e que nenhuma tarefa cobria: `docs/4 - Experimento.md` (protocolo v2.0), `docs/5 - Equipamento.md`, `docs/6 - Projeto Tecnico/README.md` (meta "Z>2 com 100k trials", "7 testes NIST"), `V1 - Software.md` ("pronto para uso científico") e `V1 - Setup.md` (3σ por amostra). Só o aviso: reescrever fica para quando o REG voltar (T-138) | P2 | T-038, T-107 | `redator-autoral` | Aviso nos 5 arquivos, com ponteiro para `_analise/02 - Plano Mestre.md` | Mapa §1 "Em que estágio está", §2.2, §2.3 |
+| T-154 | **[crítico, nova]** Aviso de "superado pelo Plano Mestre; REG congelado" no topo dos documentos do REG que ainda se apresentam como vigentes e que nenhuma tarefa cobria: `docs/2-experimento/protocolo-tripolar-reg-v1.md` (protocolo v2.0), `docs/3-aparelho-reg-v1/otimizacao-do-fator-f.md`, `docs/3-aparelho-reg-v1/README.md` (meta "Z>2 com 100k trials", "7 testes NIST"), `V1 - Software.md` ("pronto para uso científico") e `V1 - Setup.md` (3σ por amostra). Só o aviso: reescrever fica para quando o REG voltar (T-138) | P2 | T-038, T-107 | `redator-autoral` | Aviso nos 5 arquivos, com ponteiro para `plano/plano-mestre.md` | Mapa §1 "Em que estágio está", §2.2, §2.3 |
 
 ### 2.5 Referências e acervo
 
 | ID | Tarefa | P | Depende de | Responsável | Entregável verificável | Origem |
 |---|---|---|---|---|---|---|
 | T-112 | Criar o agente `auditor-de-fontes` e as skills `/verificar-fontes` e `/leitura-critica` | P1 | — | criador-de-prompts + criador-de-skills | Agente e skills; caso de PR §6 (`pesquisador-bibliografico`) passa | PM §8.2, §8.3 P1; SK #2, #5; CC `auditar-citacao` |
-| T-113 | Auditar `docs/7`: corrigir as contas do artigo 00 (Z subestimado ~70×; 4,2e-5 contra 20,8e-5); trazer o PortREG para os resumos 06 e 07; corrigir "pseudoaleatório = efeito zero"; rotular 08, 09, 10, 13 e 14 como "sem fonte"; README da pasta (15 artigos, selos); tirar "o PEAR nunca foi desmentido" | P1 | T-112 | `auditor-de-fontes` | Tabela de auditoria (afirmação, fonte, confere ou não) e resumos corrigidos | Mapa §2.4, §4.2, frente 8; PM §5 Docs |
-| T-114 | Substituir os PDFs retirados do git por citação e link para a fonte oficial nos `.md` de `docs/7` | P2 | T-112 | `auditor-de-fontes` | Cada resumo com referência completa e link | pend Organização |
+| T-113 | Auditar `docs/4-referencias/`: corrigir as contas do artigo 00 (Z subestimado ~70×; 4,2e-5 contra 20,8e-5); trazer o PortREG para os resumos 06 e 07; corrigir "pseudoaleatório = efeito zero"; rotular 08, 09, 10, 13 e 14 como "sem fonte"; README da pasta (15 artigos, selos); tirar "o PEAR nunca foi desmentido" | P1 | T-112 | `auditor-de-fontes` | Tabela de auditoria (afirmação, fonte, confere ou não) e resumos corrigidos | Mapa §2.4, §4.2, frente 8; PM §5 Docs |
+| T-114 | Substituir os PDFs retirados do git por citação e link para a fonte oficial nos `.md` de `docs/4-referencias/` | P2 | T-112 | `auditor-de-fontes` | Cada resumo com referência completa e link | pend Organização |
 | T-115 | Documento de críticas e replicações (PortREG 2000, Bösch 2006 e a resposta de Radin, GCP e Bancel 2017, Jeffers 2006, fechamento do PEAR, Maier 2018, Transparent Psi) e a resposta do projeto a cada ponto | P1 | T-112, T-116 | `auditor-de-fontes` | Documento com referência completa | Mapa §4.2, frente 9; Pens P5, §5 |
 | T-116 | Obter e fichar o PortREG (*JSE* 14(4), 2000) e as leituras do bloco 1 | P1 | T-015 | `pesquisador-de-pensadores` | Linhas no `INDICE.md` de `fontes/ciencia/` e fichas | Pens §6 bloco 1; 1c §3.4 |
 | T-117 | Resolver as pendências de verificação: frase de Hyman-Honorton, Stevenson p. 251, Lucadou "forbidden", os 7σ do GCP, Alcock, data do IBPP, Pauli ("physis" ou "physics"), I Ching Hex. 4, a razão "nearly seven times" do PEAR, Poulin 2013; frases [fonte não localizada] fora de aspas | P2 | T-112 | `auditor-de-fontes` | Seção "Verificação" atualizada em cada arquivo de origem | Pens §7; Int I1, I4, I11 |
@@ -346,7 +346,7 @@ Os itens técnicos do `memory/pendentes.md` de 11/dez foram pensados para o REG 
 | Pré-registro | T-072 a T-074 (F1) e T-089 (F2) |
 | Compras (2 de 33) | Congeladas (T-038); retomada em T-143 |
 | Controles da bobina | T-141, só se o REG voltar |
-| `requirements.txt`, `firmware/`, `data/`, fonte única, PDFs por citação | T-030, T-139, T-068, T-054, T-114 |
+| `requirements.txt`, `firmware/`, `dados/`, fonte única, PDFs por citação | T-030, T-139, T-068, T-054, T-114 |
 
 ---
 
@@ -367,7 +367,7 @@ Comparação do backlog com `00 - Mapa`, `02 - Plano Mestre`, os três `1b`, `1c
 - T-151: o teste multilimiar, "de graça" no microfone, só existia para o REG.
 - T-152: a Trilha M não tinha ferramenta de diário, sorteio nem script de análise.
 - T-153: o Moinho (a ideia em que a IA via API é central, e o teste mais forte do modelo por bit) ficou para a F3 sem que ninguém pesasse antecipá-lo. É só raciocínio, coerente com "pensar antes de construir".
-- T-154: `docs/4`, `docs/5` e `docs/6` ainda se apresentam como vigentes.
+- T-154: `docs/2-experimento/` e `docs/3-aparelho-reg-v1/` (os antigos `docs/4`, `docs/5` e `docs/6`) ainda se apresentam como vigentes.
 - T-155: as leituras dos blocos 2 a 4 de Pens §6 não tinham tarefa, e a teoria e a TCI dependem delas.
 - Dentro de tarefas existentes: leitor da webcam se o microfone reprovar (T-060); som do sistema mudo durante a coleta (T-075); teste do DAT, que estava na tabela de rivais sem nenhum braço que o testasse (T-099); aviso no `gerar_prova.py` (T-024).
 

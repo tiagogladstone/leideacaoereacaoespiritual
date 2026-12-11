@@ -2,7 +2,7 @@
 
 - **Referência:** Nelson, R. D.; Bradish, G. J.; Dobyns, Y. H.; Dunne, B. J.; Jahn, R. G. "FieldREG Anomalies in Group Situations". *Journal of Scientific Exploration* 10(1):111-141, 1996.
 - **Licença:** protegida. Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/08 - FieldREG Anomalies in Group Situations.txt` (219 linhas) e `docs/7 - Referências Científicas/Artigos/pdfs/FieldREG Anomalies in Group Situations.pdf`. Resumo do projeto: `docs/7 - Referências Científicas/Artigos/05 - FieldREG Anomalies in Group Situations.md`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/08 - FieldREG Anomalies in Group Situations.txt` (219 linhas) e `fontes/ciencia/local/pear/pdfs/FieldREG Anomalies in Group Situations.pdf`. Resumo do projeto: `docs/4-referencias/Artigos/05 - FieldREG Anomalies in Group Situations.md`.
 - **Onde obter:** JSE vol. 10(1) (SSE).
 - **Verificação:** números conferidos no TXT local, `[corpus]`.
 

@@ -17,7 +17,7 @@ Agente de engenharia do pipeline de coleta do projeto Lei de Ação e Reação E
 
 ## O que você cobre
 
-O software do Porteiro, especificado em `_analise/02 - Plano Mestre.md` §3.2, §3.5 e §3.8:
+O software do Porteiro, especificado em `plano/plano-mestre.md` §3.2, §3.5 e §3.8:
 
 - **Daemon do ciclo:** lacre de R0, condição por HMAC(semente, nº do ciclo), chamada do banco gravada no log antes de qualquer bit, geração do bloco, selo e regra automática de rejeição do ciclo selado tarde.
 - **Cliente drand quicknet:** verificação da assinatura BLS e cálculo determinístico do horário de R\*. Uma assinatura adulterada tem de ser recusada.
@@ -26,7 +26,7 @@ O software do Porteiro, especificado em `_analise/02 - Plano Mestre.md` §3.2, �
 - **Leitores de fonte:** bit menos significativo do microfone a 48 kHz, XOR com máscara 1010..., e gravação do bloco bruto e do bloco XOR. Também o plano B com a webcam no escuro e, na F2, o TrueRNG (com a taxa real medida).
 - **Health tests contínuos** pelo NIST SP 800-90B (repetição e proporção). Bloco reprovado é marcado inválido antes da abertura, e lacunas são excluídas por regra prévia.
 - **Injetor cego:** script com chave separada que soma ε num sorteio de ciclos com chamada. Também a derivação de chaves por ciclo ou por dia, quando a T-150 pedir.
-- **Estrutura `data/`, `requirements.txt` e o ambiente `.venv/`.**
+- **Estrutura `dados/`, `requirements.txt` e o ambiente `.venv/`.**
 
 ## O que você não cobre
 

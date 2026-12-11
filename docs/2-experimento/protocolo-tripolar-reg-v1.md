@@ -346,9 +346,9 @@ ___________________________________________________________
 
 ## 📚 Referências
 
-- [00 - PEAR 12-Year Review (CRÍTICO)](7%20-%20Referências%20Científicas/Artigos/00%20-%20PEAR%2012-Year%20Review%20(CRÍTICO).md)
-- [05 - FieldREG Anomalies](7%20-%20Referências%20Científicas/Artigos/05%20-%20FieldREG%20Anomalies%20in%20Group%20Situations.md)
-- [06 - The PEAR Proposition](7%20-%20Referências%20Científicas/Artigos/06%20-%20The%20PEAR%20Proposition.md)
+- [00 - PEAR 12-Year Review (CRÍTICO)](../4-referencias/Artigos/00%20-%20PEAR%2012-Year%20Review%20(CRÍTICO).md)
+- [05 - FieldREG Anomalies](../4-referencias/Artigos/05%20-%20FieldREG%20Anomalies%20in%20Group%20Situations.md)
+- [06 - The PEAR Proposition](../4-referencias/Artigos/06%20-%20The%20PEAR%20Proposition.md)
 
 ---
 

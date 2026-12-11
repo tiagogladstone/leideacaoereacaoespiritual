@@ -2,7 +2,7 @@
 
 - **Referência:** Jahn, R. G.; Dunne, B. J. *Margins of Reality: The Role of Consciousness in the Physical World*. San Diego: Harcourt Brace Jovanovich, 1987. Reedição: ICRL Press, 2009.
 - **Licença:** protegida (autores vivos ou mortos há menos de 70 anos: Jahn morreu em 2017). Só ficha no git.
-- **Cópia local (já existente):** `docs/7 - Referências Científicas/Artigos/txts/01 - Margins of Reality (Livro).txt` (cerca de 3.700 linhas; o livro inteiro, com índice) e `docs/7 - Referências Científicas/Artigos/pdfs/MARGINS-of-REALITY-the-Role-of-Consciousness-in-the-Physical-World.pdf`.
+- **Cópia local (já existente):** `fontes/ciencia/local/pear/txts/01 - Margins of Reality (Livro).txt` (cerca de 3.700 linhas; o livro inteiro, com índice) e `fontes/ciencia/local/pear/pdfs/MARGINS-of-REALITY-the-Role-of-Consciousness-in-the-Physical-World.pdf`.
 - **Onde obter:** compra (editora/ICRL Press). Não baixei nada.
 - **Verificação:** trechos abaixo conferidos no TXT local, `[corpus]`. As páginas do livro não constam do TXT (só o índice); use o arquivo:linha.
 

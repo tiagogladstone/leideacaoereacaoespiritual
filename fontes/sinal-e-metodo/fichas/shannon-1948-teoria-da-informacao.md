@@ -4,7 +4,7 @@
 - **Licença:** protegida. Shannon morreu em 2001: domínio público no Brasil só em 2072. Status nos EUA não verificado. Só ficha no git.
 - **Cópia local:** `local/shannon-1948-bstj-mathematical-theory-of-communication.{pdf,txt}` (fora do git; 3.573 linhas; "Reprinted with corrections", cópia hospedada em Harvard). Os símbolos gregos e matemáticos saem truncados no TXT (ex.: "H C" onde o PDF tem ≤ ou >).
 - **Onde obter:** acervo do periódico; livros: Cover e Thomas (1991), MacKay (2003; cópia local em `local/mackay-2003-...`).
-- **Verificação:** `[corpus]` para o enunciado dos teoremas 10 e 11 e o objetivo do artigo (lidos no TXT local nesta sessão). As contas do projeto (C ≈ 2,885·ε² para o canal binário simétrico) vêm de `_analise/intersecoes/sinal-fraco-em-ruido.md` e NÃO foram refeitas aqui: `[via secundária]`.
+- **Verificação:** `[corpus]` para o enunciado dos teoremas 10 e 11 e o objetivo do artigo (lidos no TXT local nesta sessão). As contas do projeto (C ≈ 2,885·ε² para o canal binário simétrico) vêm de `pesquisa/intersecoes/sinal-fraco-em-ruido.md` e NÃO foram refeitas aqui: `[via secundária]`.
 
 ## Pontos relevantes
 - Objetivo do artigo: a "fundamental problem of communication" é reproduzir num ponto uma mensagem escolhida em outro; os aspectos semânticos "are irrelevant to the engineering problem" (`local/shannon-...txt:21-24`).

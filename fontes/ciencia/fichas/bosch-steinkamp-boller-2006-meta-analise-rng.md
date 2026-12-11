@@ -4,7 +4,7 @@
 - **Licença:** protegida (APA). Não é acesso aberto. Só ficha no git.
 - **Cópia local:** **NÃO TEM.** Busquei no Zenodo: o registro 996283 citado em `ciencia.md` §18 é outro documento (Wilson e Shadish, comentário no mesmo número da revista, licença "other-open"), não o artigo de Bösch et al.
 - **Onde obter:** APA PsycNet (compra) ou pedido aos autores.
-- **Verificação:** `[via secundária]`: abstract no Europe PMC/PubMed, conforme `_analise/pensadores/ciencia.md` §4 e a seção "Verificação" dele (PubMed 16822162). Não li o artigo.
+- **Verificação:** `[via secundária]`: abstract no Europe PMC/PubMed, conforme `pesquisa/pensadores/ciencia.md` §4 e a seção "Verificação" dele (PubMed 16822162). Não li o artigo.
 
 ## Pontos relevantes (conforme ciencia.md §4)
 - 380 estudos com geradores verdadeiramente aleatórios, de 1961 a 2004. Abstract: "The meta-analysis combined 380 studies that assessed whether RNG output correlated with human intention".

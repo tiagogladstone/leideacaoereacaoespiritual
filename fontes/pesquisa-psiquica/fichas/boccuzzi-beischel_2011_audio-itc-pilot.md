@@ -4,7 +4,7 @@
 - **Status:** protegido (SSE). Cópia local: **nenhuma** (403 a download automatizado; ver ficha de Barušs).
 - **Onde obter:** scientificexploration.org (JSE 25(2)).
 
-## Pontos relevantes `[primária conferida pelo projeto no abstract: _analise/pensadores/ciencia.md:399-403]`
+## Pontos relevantes `[primária conferida pelo projeto no abstract: pesquisa/pensadores/ciencia.md:399-403]`
 - Testaram o EVPMaker (sequência aleatória de fonemas).
 - Abstract: "it was determined that no differences existed between the Active and Control Sessions".
 - Software de reconhecimento de fala "was unable to detect the phrases perceived by the operator".

@@ -7,7 +7,7 @@ Esta pasta contém material de estudo e referências acadêmicas que embasam o p
 ## 📂 Estrutura da Pasta
 
 ```
-7 - Referências Científicas/
+4-referencias/
 ├── README.md                    ← Você está aqui
 ├── 1 - PEAR (Princeton).md      ← Visão geral do PEAR
 └── Artigos/                     ← Artigos individuais

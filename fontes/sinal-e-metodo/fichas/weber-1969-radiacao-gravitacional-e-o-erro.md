@@ -3,7 +3,7 @@
 - **Referência:** Weber, J. "Evidence for Discovery of Gravitational Radiation". *Physical Review Letters* 22(24):1320-1324, 1969. doi:10.1103/PhysRevLett.22.1320 (conferido no Crossref: título, volume, páginas, ano).
 - **Licença:** protegida; o Crossref registra a licença padrão do APS (`aps-default-license`). Weber morreu em 2000 (Brasil só em 2071). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.** Não tentei baixar (paywall do APS).
-- **Verificação:** `[via secundária]`, de `_analise/intersecoes/ideias-rejeitadas-que-venceram.md` (linha 27 e referências), que se apoia na Wikipedia ("Joseph Weber"), em GWOSC, em Fairhurst (2012) e em Collins (1981; *Gravity's Shadow*, 2004). Não li Weber, Garwin, Billing nem Douglass.
+- **Verificação:** `[via secundária]`, de `pesquisa/intersecoes/ideias-rejeitadas-que-venceram.md` (linha 27 e referências), que se apoia na Wikipedia ("Joseph Weber"), em GWOSC, em Fairhurst (2012) e em Collins (1981; *Gravity's Shadow*, 2004). Não li Weber, Garwin, Billing nem Douglass.
 
 ## Pontos relevantes (como o projeto os usa)
 - Weber anunciou detecção em 1969 com barras de alumínio; Garwin (IBM) construiu detector parecido e viu 1 pulso em 6 meses; o grupo de Billing (Max Planck, 1972) não viu nada; **Douglass achou erro no programa de análise de Weber** que fazia "sinal" surgir do ruído (`ideias-rejeitadas-que-venceram.md:27`). [As referências primárias de Garwin, Billing e Douglass não foram confirmadas nesta pesquisa.]

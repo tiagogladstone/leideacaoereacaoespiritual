@@ -4,7 +4,7 @@
 - **Licença:** protegidas. Jung morreu em 1961 (domínio público no Brasil em 2032); Pauli em 1958 (2029). Traduções inglesas têm tradutores mais recentes. Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.**
 - **Onde obter:** biblioteca; Princeton UP/Routledge.
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/espiritualidade.md` §5, que cita a Wikipedia ("Synchronicity") para as frases de Jung e **ressalva** que a página exata e a escolha "physis/physics" na frase de Pauli precisam ser conferidas na edição. Não li nenhuma das obras.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/espiritualidade.md` §5, que cita a Wikipedia ("Synchronicity") para as frases de Jung e **ressalva** que a página exata e a escolha "physis/physics" na frase de Pauli precisam ser conferidas na edição. Não li nenhuma das obras.
 
 ## Pontos relevantes (conforme espiritualidade.md §5)
 - Sincronicidade: conexão **acausal** entre estado psíquico e evento externo; Jung a define como "a hypothetical factor equal in rank to causality as a principle of explanation" e escreve: "it cannot be a question of cause and effect, but of a falling together in time, a kind of simultaneity" (*Synchronicity*, ed. 1973, p. 19, via Wikipedia).

@@ -16,7 +16,7 @@
 
 ## Onde está o resto
 
-- Mapa completo do projeto, lacunas e frentes de trabalho: [`_analise/00 - Mapa do Projeto.md`](<../_analise/00 - Mapa do Projeto.md>)
-- O que saiu do git e por quê: [`_analise/movimentacoes.md`](../_analise/movimentacoes.md)
-- Pesquisa dos pensadores (ciência, religião, espiritualidade, pontes e céticos): [`_analise/pensadores/`](../_analise/pensadores/)
+- Mapa completo do projeto, lacunas e frentes de trabalho: [`historico/diagnostico-2026-12/00 - Mapa do Projeto.md`](<../historico/diagnostico-2026-12/00 - Mapa do Projeto.md>)
+- O que saiu do git e por quê: [`memory/movimentacoes.md`](movimentacoes.md)
+- Pesquisa dos pensadores (ciência, religião, espiritualidade, pontes e céticos): [`pesquisa/pensadores/`](../pesquisa/pensadores/)
 - Landing page do projeto: [`README.md`](../README.md)

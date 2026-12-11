@@ -138,7 +138,7 @@ Com **1.000.000 trials** (55 horas):
 
 1. Acesse https://icrl.org/papers/
 2. Journal of Scientific Exploration archives
-3. **Também disponível em:** [txts/04 - Correlations of Random Binary Sequences (12-Year Review).txt](txts/04%20-%20Correlations%20of%20Random%20Binary%20Sequences%20(12-Year%20Review).txt)
+3. **Também disponível em:** [txts/04 - Correlations of Random Binary Sequences (12-Year Review).txt](../../../fontes/ciencia/local/pear/txts/04%20-%20Correlations%20of%20Random%20Binary%20Sequences%20(12-Year%20Review).txt)
 
 ---
 

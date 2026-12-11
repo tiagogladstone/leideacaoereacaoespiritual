@@ -1,6 +1,6 @@
 # Ficha: Freire et al. (2022), estudo controlado de escrita mediúnica
 
-- **Referência:** FREIRE, E. S.; ROCHA, A. C.; TASCA, V. A.; MARNET, R.; MOREIRA-ALMEIDA, A. Testing alleged mediumistic writing: an experimental controlled study. *Explore* 18(1):82-87, 2022 (online em 2020). DOI 10.1016/j.explore.2020.08.017; PubMed 32917531. [lista de autores conforme `_analise/pensadores/ciencia.md:407`; "Freire, Rocha, Tasca, Marnet & Moreira-Almeida"; prenomes não conferidos]
+- **Referência:** FREIRE, E. S.; ROCHA, A. C.; TASCA, V. A.; MARNET, R.; MOREIRA-ALMEIDA, A. Testing alleged mediumistic writing: an experimental controlled study. *Explore* 18(1):82-87, 2022 (online em 2020). DOI 10.1016/j.explore.2020.08.017; PubMed 32917531. [lista de autores conforme `pesquisa/pensadores/ciencia.md:407`; "Freire, Rocha, Tasca, Marnet & Moreira-Almeida"; prenomes não conferidos]
 - **Status:** protegido (Elsevier). Cópia local: **nenhuma**. Resumo gratuito no PubMed.
 - **Onde obter:** PubMed 32917531 (resumo); *Explore* (Elsevier).
 

@@ -6,7 +6,7 @@
 - **Licença:** protegidas (Elsevier; acesso fechado no OpenAlex, 2026-12-11). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.**
 - **Onde obter:** Elsevier; contato com NUPES/UFJF (Moreira-Almeida).
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/ciencia.md` §14 (os dados de veículo e ano do segundo foram confirmados no PubMed na seção "Verificação" dele). Não li os artigos.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/ciencia.md` §14 (os dados de veículo e ano do segundo foram confirmados no PubMed na seção "Verificação" dele). Não li os artigos.
 
 ## Pontos relevantes (conforme ciencia.md §14)
 - Rocha et al. 2014: em 13 cartas, 98% de 99 itens verificáveis foram classificados como "clear and precise fit".

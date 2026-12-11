@@ -6,7 +6,7 @@
   - Stocks, N. G. "Suprathreshold Stochastic Resonance in Multilevel Threshold Systems". *Phys. Rev. Lett.* 84(11):2310-2313, 2000. doi:10.1103/PhysRevLett.84.2310
 - **Licença:** protegidas. O Crossref registra licença padrão do APS (Gammaitoni, Stocks) e nenhuma licença livre (Benzi). Só ficha no git.
 - **Cópia local:** nenhuma dos três. **Lacuna.** A revisão em acesso aberto que está no corpus é McDonnell e Abbott (2009), CC BY: `pd/mcdonnell-abbott-2009-plos-comput-biol-what-is-stochastic-resonance.txt`.
-- **Verificação:** `[corpus]` só para McDonnell e Abbott (lido); os três acima são `[via secundária]`, de `_analise/intersecoes/sinal-fraco-em-ruido.md` (seção 1.6, linhas 68-72; R7 e R8). Não li nenhum dos três.
+- **Verificação:** `[corpus]` só para McDonnell e Abbott (lido); os três acima são `[via secundária]`, de `pesquisa/intersecoes/sinal-fraco-em-ruido.md` (seção 1.6, linhas 68-72; R7 e R8). Não li nenhum dos três.
 
 ## Pontos relevantes
 - McDonnell e Abbott, definição ampla: ressonância estocástica ocorre quando aumentar o ruído melhora uma métrica de transmissão ou detecção em vez de piorá-la; depende de não linearidades e de parâmetros "suboptimal" (`pd/mcdonnell-abbott-2009-...txt:8`).

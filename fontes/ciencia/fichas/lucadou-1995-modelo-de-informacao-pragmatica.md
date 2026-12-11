@@ -3,7 +3,7 @@
 - **Referências:** von Lucadou, W. "The model of pragmatic information (MPI)". *European Journal of Parapsychology* 11:58-75, 1995. "Hans in luck: The currency of evidence in parapsychology". *Journal of Parapsychology* 65, 2001. Teoria Quântica Generalizada com Walach, Atmanspacher e Römer (datas não conferidas). Citado também em Maier et al. 2018 (`pd/`), com a data "von Lucadou (2015)".
 - **Licença:** protegidas (autor vivo). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus.**
-- **Verificação:** `[via secundária]`, de `_analise/pensadores/ciencia.md` §5 (Psi Encyclopedia, "Walter von Lucadou", psi-encyclopedia.spr.ac.uk/articles/walter-von-lucadou). Não li os artigos.
+- **Verificação:** `[via secundária]`, de `pesquisa/pensadores/ciencia.md` §5 (Psi Encyclopedia, "Walter von Lucadou", psi-encyclopedia.spr.ac.uk/articles/walter-von-lucadou). Não li os artigos.
 
 ## Pontos relevantes (conforme ciencia.md §5)
 - Psi seria **correlação acausal**, não transmissão de energia ou força; o declínio dos efeitos seria consequência do próprio sistema.

@@ -56,7 +56,7 @@ Se o artefato não existir ou não puder ser lido, diga isso e não emita veredi
 
 ## Lista de modos de falha
 
-Confira cada item que se aplica ao artefato. Os itens vêm do Plano Mestre §7 e da tabela B8 de `_analise/pensadores/pontes-e-ceticos.md`. Lá, as objeções de Hyman, Jeffers e Alcock entram como lista de modos de falha, e não como posição a defender.
+Confira cada item que se aplica ao artefato. Os itens vêm do Plano Mestre §7 e da tabela B8 de `pesquisa/pensadores/pontes-e-ceticos.md`. Lá, as objeções de Hyman, Jeffers e Alcock entram como lista de modos de falha, e não como posição a defender.
 
 **Estatística e desenho**
 1. Mais de um primário, ou uma secundária promovida sem rótulo (jardim de bifurcações).

@@ -1,6 +1,6 @@
 # Ficha: Hernani Guimarães Andrade (1913-2003): obras
 
-**Quem.** Engenheiro civil (USP, 1941), espírita e pesquisador psíquico; fundador do Instituto Brasileiro de Pesquisas Psicobiofísicas (IBPP), em 1961 (Playfair, *J. SPR* 67.4, out./2003) ou 1963 (Psi Encyclopedia e documento da CIA; 1963 é a data mais bem apoiada, divergência sem fonte primária). Fonte desta ficha: `_analise/pensadores/pontes-e-ceticos.md` §A1; nenhuma obra foi lida.
+**Quem.** Engenheiro civil (USP, 1941), espírita e pesquisador psíquico; fundador do Instituto Brasileiro de Pesquisas Psicobiofísicas (IBPP), em 1961 (Playfair, *J. SPR* 67.4, out./2003) ou 1963 (Psi Encyclopedia e documento da CIA; 1963 é a data mais bem apoiada, divergência sem fonte primária). Fonte desta ficha: `pesquisa/pensadores/pontes-e-ceticos.md` §A1; nenhuma obra foi lida.
 
 **Obras citadas ali** (dados bibliográficos conforme esse arquivo; conferir antes de citar em trabalho final):
 - *A Teoria Corpuscular do Espírito* (1958).

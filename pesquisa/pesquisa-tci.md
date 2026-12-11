@@ -124,12 +124,12 @@ O físico alemão Ernst Senkowski cunhou na década de 1970 o termo *Instrumente
 ## 4. Ponte com o projeto T.R.I.
 
 ### 4.1 O que o projeto já tem e serve para TCI
-- **Fonte física de ruído:** transistor BC547 em avalanche + op-amp, lido pelo ESP32 (`docs/6 - Projeto Tecnico/V1 - Hardware.md`). Esse sinal **já é ruído analógico de banda larga**, a mesma matéria-prima que os pesquisadores de EVP usam.
-- **Blindagem:** caixa de alumínio aterrada como gaiola de Faraday, alimentação por bateria e o "teste do celular" para validar a blindagem (`docs/5 - Equipamento.md`).
-- **Protocolo tri-polar HI/LO/BL** com baseline, inspirado no PEAR (`docs/4 - Experimento.md`).
-- **Compromisso criptográfico** da intenção antes da sessão via SHA-256 (`docs/6 - Projeto Tecnico/scripts/gerar_prova.py` [corrigido na verificação: não existe pasta `scripts/` na raiz]). Isso já é um pré-registro em miniatura.
-- **Coleta e análise automáticas** (`docs/6 - Projeto Tecnico/scripts/reg_server.py` e `analise_dados.py`), sem interpretação humana do dado bruto.
-- A revisão estratégica já prevê **modo cego** (operador não vê resultados durante a sessão) e o protocolo **"sala vazia"** (`docs/9 - Revisão Estratégica do Projeto.md`). [corrigido na verificação] No doc 9, a "sala vazia" não é um baseline: é uma **condição experimental** em que o detector roda sem humano presente para procurar desvios ligados a horários, "pedidos" prévios ou perguntas. Para servir de controle, ela precisaria de um par: sessões de sala vazia sem pedido, sorteadas.
+- **Fonte física de ruído:** transistor BC547 em avalanche + op-amp, lido pelo ESP32 (`docs/3-aparelho-reg-v1/V1 - Hardware.md`). Esse sinal **já é ruído analógico de banda larga**, a mesma matéria-prima que os pesquisadores de EVP usam.
+- **Blindagem:** caixa de alumínio aterrada como gaiola de Faraday, alimentação por bateria e o "teste do celular" para validar a blindagem (`docs/3-aparelho-reg-v1/otimizacao-do-fator-f.md`).
+- **Protocolo tri-polar HI/LO/BL** com baseline, inspirado no PEAR (`docs/2-experimento/protocolo-tripolar-reg-v1.md`).
+- **Compromisso criptográfico** da intenção antes da sessão via SHA-256 (`historico/codigo-aposentado/gerar_prova.py` [corrigido na verificação: não existe pasta `scripts/` na raiz]). Isso já é um pré-registro em miniatura.
+- **Coleta e análise automáticas** (`docs/3-aparelho-reg-v1/scripts/reg_server.py` e `analise_dados.py`), sem interpretação humana do dado bruto.
+- A revisão estratégica já prevê **modo cego** (operador não vê resultados durante a sessão) e o protocolo **"sala vazia"** (`historico/documentos-originais/9 - Revisão Estratégica do Projeto.md`). [corrigido na verificação] No doc 9, a "sala vazia" não é um baseline: é uma **condição experimental** em que o detector roda sem humano presente para procurar desvios ligados a horários, "pedidos" prévios ou perguntas. Para servir de controle, ela precisaria de um par: sessões de sala vazia sem pedido, sorteadas.
 
 ### 4.2 Princípio de desenho
 O maior problema da TCI é que **a "medida" é um ser humano interpretando som**. O REG do PEAR resolve isso porque a saída é um número e a hipótese nula é exata (50% de uns). Então a proposta tem dois níveis:
@@ -246,7 +246,7 @@ O projeto já pensa como o PEAR: hipótese nula exata, baseline, compromisso pr�
 3. Seção 4.3: nota de que o PRNG não é controle garantidamente nulo, já que o único resultado positivo de Barušs veio de um PRNG.
 4. Spiricom: o detalhe dos "13 osciladores" não está na Wikipédia. Ficou atribuído a fontes [C] e Fuller.
 5. Tabela de métodos: a expressão "Ouija moderno" atribuída a Radford ficou como [fonte não localizada]. A data do artigo de Shermer foi acrescentada.
-6. Seção 4.1: os caminhos dos scripts estão em `docs/6 - Projeto Tecnico/scripts/`. A "sala vazia" do doc 9 é condição experimental, não baseline.
+6. Seção 4.1: os caminhos dos scripts estavam em `docs/6 - Projeto Tecnico/scripts/` (desde 11/dez/2026: `docs/3-aparelho-reg-v1/scripts/`, `analises/` e `historico/codigo-aposentado/`). A "sala vazia" do doc 9 é condição experimental, não baseline.
 7. Edison 1920: nota de que o nome de B. C. Forbes e as datas exatas vêm só de fontes [B].
 
 **Ressalvas que permanecem**

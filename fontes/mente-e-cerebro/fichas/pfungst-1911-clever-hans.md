@@ -9,7 +9,7 @@
 - **Linhas 203-204:** "its solution was found in the unintentional minimal movements of the horse's questioner."
 - **Linhas 1926-1931:** o cavalo parava de bater quando via "some slight, involuntary upward movement of the head" de quem perguntava.
 - A comissão que examinou o cavalo (linhas 296-375) discute sinais "unintentional" e "unconscious, involuntary aids".
-- Os percentuais citados em `_analise/intersecoes/mente-corpo-comprovado.md` §1.6 (89% e 6%) vêm da Wikipédia e **não** foram conferidos no livro; buscar nas tabelas do texto local antes de citar.
+- Os percentuais citados em `pesquisa/intersecoes/mente-corpo-comprovado.md` §1.6 (89% e 6%) vêm da Wikipédia e **não** foram conferidos no livro; buscar nas tabelas do texto local antes de citar.
 
 ## Para as perguntas do projeto
 - (P4, P6) Origem do duplo-cego: o operador ou o experimentador que sabe a resposta contamina o desfecho sem querer. Reforça cegar quem aciona o REG.

@@ -2,9 +2,9 @@
 
 - **Referência:** Jahn, R. G.; Dunne, B. J.; Bradish, G. J.; Dobyns, Y. H.; Lettieri, A.; Nelson, R. D.; Mischo, J.; Boller, E.; Bösch, H.; Vaitl, D.; Houtkooper, J.; Walter, B. "Mind/Machine Interaction Consortium: PortREG Replication Experiments". *Journal of Scientific Exploration* 14(4):499-555, 2000.
 - **Licença:** protegida (SSE/autores; JSE vol. 14 não está no portal atual, que só tem volumes a partir de 22).
-- **Cópia local:** **NÃO TEM.** É lacuna do corpus. `_analise/pensadores/ciencia.md` §18 já registra: "ainda não está no projeto".
+- **Cópia local:** **NÃO TEM.** É lacuna do corpus. `pesquisa/pensadores/ciencia.md` §18 já registra: "ainda não está no projeto".
 - **Onde obter:** PDF no site da SSE (scientificexploration.org, JSE vol. 14), que bloqueou o cliente `curl` nesta sessão (HTTP 403 "User Agent flagged"); não contornei. O dono pode baixar pelo navegador e salvar em `fontes/ciencia/local/`. Alternativa: Psi Research (psi-research-site) lista o abstract; OpenAlex marca como fechado.
-- **Verificação:** tudo abaixo é `[via secundária]`, copiado de `_analise/pensadores/ciencia.md` §3 (abstract transcrito em psi-research-site e academia.edu, conforme a pesquisa de 10/dez/2026). Não li o artigo.
+- **Verificação:** tudo abaixo é `[via secundária]`, copiado de `pesquisa/pensadores/ciencia.md` §3 (abstract transcrito em psi-research-site e academia.edu, conforme a pesquisa de 10/dez/2026). Não li o artigo.
 
 ## Pontos relevantes (conforme ciencia.md §3)
 - Réplica formal montada em 1996 com equipamento idêntico em três laboratórios (Princeton, IGPP/Freiburg, Giessen); 250 sessões em cada, 227 operadores no total.

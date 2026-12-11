@@ -4,7 +4,7 @@
 - **Status:** protegido (Elsevier). Cópia local: **nenhuma**. Não há cópia gratuita pelo titular conhecida.
 - **Onde obter:** thelancet.com (resumo gratuito); bibliotecas.
 
-## Pontos relevantes (via secundária, `_analise/pensadores/pontes-e-ceticos.md:94-105`)
+## Pontos relevantes (via secundária, `pesquisa/pensadores/pontes-e-ceticos.md:94-105`)
 - 344 pacientes ressuscitados após parada cardíaca em 10 hospitais; cerca de 18% relataram EQM e cerca de 12% uma experiência "core".
 - A ocorrência não se associou à duração da parada, à medicação ou ao medo prévio da morte.
 - Argumento dos autores: uma causa puramente fisiológica (anóxia) faria a maioria relatar EQM. Frase do resumo: "We do not know why so few cardiac patients report NDE after CPR".

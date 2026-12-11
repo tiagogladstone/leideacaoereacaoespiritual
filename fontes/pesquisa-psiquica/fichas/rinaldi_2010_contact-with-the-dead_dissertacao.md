@@ -11,5 +11,5 @@
 
 ## Pontos relevantes
 - O próprio resumo (l. 53) separa as observações registradas e os relatos dos participantes das conclusões sobre a origem das vozes, e deixa o mecanismo em aberto.
-- **Limite metodológico:** as sessões descritas são gravações com familiares enlutados e avaliação por ouvintes que conhecem o contexto; não há controle cego nem sessão de controle pareada nas passagens lidas. Isso o coloca no lado "caso naturalista" do padrão descrito em `_analise/pensadores/ciencia.md:414`. [Leitura do índice e de trechos; a dissertação não foi lida inteira.]
+- **Limite metodológico:** as sessões descritas são gravações com familiares enlutados e avaliação por ouvintes que conhecem o contexto; não há controle cego nem sessão de controle pareada nas passagens lidas. Isso o coloca no lado "caso naturalista" do padrão descrito em `pesquisa/pensadores/ciencia.md:414`. [Leitura do índice e de trechos; a dissertação não foi lida inteira.]
 - Contém o resumo, feito pela autora, do estudo de Barušs (ver ficha de Barušs, com a discrepância de datas).

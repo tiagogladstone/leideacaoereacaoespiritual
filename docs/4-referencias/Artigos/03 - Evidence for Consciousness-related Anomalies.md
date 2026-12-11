@@ -121,7 +121,7 @@ Se alguém perguntar "por que você está fazendo isso?", este artigo é a respo
 1. Acesse https://icrl.org/papers/
 2. Faça cadastro gratuito
 3. Baixe o PDF
-4. **Também disponível em:** [txts/05 - Evidence for Consciousness-related Anomalies.txt](txts/05%20-%20Evidence%20for%20Consciousness-related%20Anomalies.txt)
+4. **Também disponível em:** [txts/05 - Evidence for Consciousness-related Anomalies.txt](../../../fontes/ciencia/local/pear/txts/05%20-%20Evidence%20for%20Consciousness-related%20Anomalies.txt)
 
 ---
 - 

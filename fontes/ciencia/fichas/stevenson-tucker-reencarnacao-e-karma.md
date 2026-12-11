@@ -8,7 +8,7 @@
   - Critica: Edwards, P. *Reincarnation: A Critical Examination*, 1996.
 - **Licença:** protegidas (Stevenson morreu em 2007; Tucker e Matlock vivos). Só ficha no git.
 - **Cópia local:** nenhuma. **Lacuna do corpus** (o JSE vol. 7 não está no portal atual; PDF no site da DOPS/UVA, não baixado).
-- **Verificação:** `[via secundária]` e verificação parcial por abstract, tudo de `_analise/pensadores/ciencia.md` §12. Não li as obras.
+- **Verificação:** `[via secundária]` e verificação parcial por abstract, tudo de `pesquisa/pensadores/ciencia.md` §12. Não li as obras.
 
 ## Pontos relevantes (conforme ciencia.md §12)
 - Acervo da DOPS (UVA): "over 2500 cases of the reincarnation type"; "~30% of the cases contain a birthmark and/or birth defect" (med.virginia.edu/perceptual-studies).

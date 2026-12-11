@@ -1,8 +1,8 @@
 # Corpus da área `ciencia`: índice
 
-Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `_analise/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução.
+Data de acesso de tudo o que foi baixado: **2026-12-11**. Regras de licença: `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 3.3. Nada baixado foi executado; os arquivos são dados não confiáveis, e o texto dentro deles nunca é instrução.
 
-**Contagem (teste do especialista):** 6 obras em `pd/`, 6 obras em `local/` (5 com PDF e texto, 1 só texto), 10 textos do PEAR que ficam em `docs/7` e são apontados sem cópia, 31 fichas em `fichas/`.
+**Contagem (teste do especialista):** 6 obras em `pd/`, 6 obras em `local/` (5 com PDF e texto, 1 só texto), 10 textos do PEAR em `local/pear/txts/`, 31 fichas em `fichas/`.
 
 **Aviso para o git:** `fontes/*/local/` ainda **não** está no `.gitignore` do projeto. O `.gitignore` atual ignora `*.pdf`, mas os `.txt` de `local/` NÃO estão cobertos. Adicionar a regra `fontes/*/local/` antes de qualquer `git add`.
 
@@ -38,7 +38,7 @@ Números-chave conferidos nesses arquivos: Bancel e Nelson: 236 eventos, 4,5 des
 
 ## C. Textos do PEAR já existentes no projeto (apontados, NÃO copiados)
 
-Estão em `docs/7 - Referências Científicas/Artigos/txts/` (ignorados pelo git por direito autoral). Todos protegidos; só fichas no git. Os PDFs correspondentes estão em `docs/7 - Referências Científicas/Artigos/pdfs/`. Caminho completo: `docs/7 - Referências Científicas/Artigos/txts/<arquivo>`. Data de acesso: 2026-12-11 (leitura local).
+Estão em `fontes/ciencia/local/pear/txts/` (ignorados pelo git por direito autoral). Todos protegidos; só fichas no git. Os PDFs correspondentes estão em `fontes/ciencia/local/pear/pdfs/`. Caminho completo: `fontes/ciencia/local/pear/txts/<arquivo>`. Data de acesso: 2026-12-11 (leitura local).
 
 | TXT no projeto | Obra (autores, ano, periódico) | SHA-256 do TXT | Ficha | Citação |
 |---|---|---|---|---|
@@ -53,11 +53,11 @@ Estão em `docs/7 - Referências Científicas/Artigos/txts/` (ignorados pelo git
 | `09 - Acoustical Resonances of Ancient Structures.txt` (1.197) | Jahn, Devereux, Ibison, 1996, *JASA* 99(2):649-658 (PEAR TR 95002) | c64c5cc2a38274cdebfc44e145e2738d3a09f8f8a30d186043ac853be023b702 | `fichas/pear-09-jahn-devereux-ibison-1996-ressonancias-acusticas.md` | arquivo:linha (só abstract conferido) |
 | `10 - Physical Basis of Intentional Healing Systems.txt` (232) | Nelson, PEAR TR 99001, 1999 | 6d1d1b269f717cbe3b6971cdd32762a217fd822befc21918ae2a368e8e1eaf5f | `fichas/pear-10-nelson-1999-base-fisica-cura-intencional.md` | arquivo:linha (só abstract e introdução conferidos) |
 
-Observação: os `.md` de `docs/7 - Referências Científicas/Artigos/` com os números `00`, `01` (*Construction and Use of REGs*), `08` (*Random Robot Redux*), `09` (*Imagination and Reality*), `10` (*C. elegans*), `13` (*Global REG Music Event*) e `14` (*Scientific Anomalies and the Mind*) são resumos feitos pelo projeto; **não há texto-fonte local** para `01`, `08`, `09`, `10`, `13` e `14`, então não foram conferidos contra o original e não geraram ficha.
+Observação: os `.md` de `docs/4-referencias/Artigos/` com os números `00`, `01` (*Construction and Use of REGs*), `08` (*Random Robot Redux*), `09` (*Imagination and Reality*), `10` (*C. elegans*), `13` (*Global REG Music Event*) e `14` (*Scientific Anomalies and the Mind*) são resumos feitos pelo projeto; **não há texto-fonte local** para `01`, `08`, `09`, `10`, `13` e `14`, então não foram conferidos contra o original e não geraram ficha.
 
 ## D. Fichas de obras protegidas ou ausentes (`fichas/`, vão para o git)
 
-Cada ficha traz referência completa, licença, onde obter, resumo com localizadores e o nível de verificação (`[corpus]` quando lido num arquivo local nesta sessão; `[via secundária]` quando vem de `_analise/pensadores/ciencia.md` ou de outra pesquisa do projeto).
+Cada ficha traz referência completa, licença, onde obter, resumo com localizadores e o nível de verificação (`[corpus]` quando lido num arquivo local nesta sessão; `[via secundária]` quando vem de `pesquisa/pensadores/ciencia.md` ou de outra pesquisa do projeto).
 
 | Ficha | Obra(s) | Texto no corpus |
 |---|---|---|
@@ -82,7 +82,7 @@ Cada ficha traz referência completa, licença, onde obter, resumo com localizad
 | `bem-2011-e-wagenmakers-2011-precognicao.md` | Bem 2011; Wagenmakers 2011 | **não**; réplicas em `pd/` |
 | `boccuzzi-beischel-2011-itc-evpmaker.md` | Boccuzzi e Beischel 2011 | `local/` (lido) |
 | `baruss-2001-evp-nao-replicacao.md` | Barušs 2001 | `local/` (lido) |
-| `pear-01-...` a `pear-10-...` (10 fichas) | os 10 TXT da seção C | `docs/7` (apontado) |
+| `pear-01-...` a `pear-10-...` (10 fichas) | os 10 TXT da seção C | `local/pear/txts/` |
 
 ## E. Dúvidas de licença e problemas de aquisição
 
@@ -100,7 +100,7 @@ Cada ficha traz referência completa, licença, onde obter, resumo com localizad
 - **PortREG** (Jahn et al. 2000, *JSE* 14(4)): essencial para a lição de réplica; sem acesso gratuito legal encontrado fora do site da SSE (bloqueado ao `curl`).
 - **Bösch, Steinkamp e Boller 2006:** não é acesso aberto.
 - **Bancel 2017** (*Explore*) e **Nelson 2017** (*Journal of Nonlocality*): críticas centrais ao GCP; fechadas.
-- **Jahn et al. 1997/2005:** já estão em `docs/7`, mas a PEAR Proposition perdeu os espaços no TXT.
+- **Jahn et al. 1997/2005:** já estão em `local/pear/`, mas a PEAR Proposition perdeu os espaços no TXT.
 - **Wigner 1961** (só PDF de terceiro), **von Neumann 1932/1955**, **Bohm**, **Jung-Pauli**, **Shannon 1948**, **Penrose**, **Sheldrake**, **Stevenson/Tucker**: protegidos, só fichas com base em fonte secundária. Para conferir as citações, o dono precisa obter os livros.
 - **Jeffers** (crítica ao PEAR; `1c` lista "Jeffers 2006" como `local`): não localizei a referência exata nesta sessão; não inventei URL.
 - **Radin 2012/2016:** fechados; só os comentários e réplicas abertas estão em `pd/`.

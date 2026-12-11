@@ -1,6 +1,6 @@
 # INDICE: fontes/espiritismo
 
-Montado em 2026-12-11 (data de acesso de todas as URLs). Regra de licença: `_analise/1c - desenho-time-saberes.md` §3.3. `pd/` vai para o git; `local/` não vai; `fichas/` vai.
+Montado em 2026-12-11 (data de acesso de todas as URLs). Regra de licença: `historico/diagnostico-2026-12/1c - desenho-time-saberes.md` §3.3. `pd/` vai para o git; `local/` não vai; `fichas/` vai.
 
 **Como citar.** Kardec se cita por obra + numeração canônica (LE q. 964; LM n. 74; ESE cap. VIII, n. 21; CI parte/capítulo/item; Gênese cap. XIV, n. 14), que vale em qualquer edição. Depois, `arquivo:linha` do corpus. Os arquivos de `pd/` começam com um cabeçalho de `#` (fim marcado por "fim do cabeçalho"); as linhas contam desde o topo do arquivo.
 

@@ -17,7 +17,7 @@
 - Epílogo de Hall: linha 1024.
 
 ## Para as perguntas do projeto
-- (P9) Leitura do projeto: o efeito PEAR como descrito (≈1e-4 bit/bit, replicações menores) bate nos sintomas 1 e 2; a defesa "a contraparte não quis atender" bate no 5 (`_analise/intersecoes/ideias-rejeitadas-que-venceram.md:46`). `[INTERPRETAÇÃO]`: usar os sintomas como lista de checagem pré-registrada, não como veredito. Langmuir descrevia padrões, não teoremas.
+- (P9) Leitura do projeto: o efeito PEAR como descrito (≈1e-4 bit/bit, replicações menores) bate nos sintomas 1 e 2; a defesa "a contraparte não quis atender" bate no 5 (`pesquisa/intersecoes/ideias-rejeitadas-que-venceram.md:46`). `[INTERPRETAÇÃO]`: usar os sintomas como lista de checagem pré-registrada, não como veredito. Langmuir descrevia padrões, não teoremas.
 
 ## Cuidados
 - Os seis sintomas são heurística; fenômenos reais também podem estar perto do limite de detecção (LIGO esteve).

@@ -63,9 +63,9 @@ Confira, no que se aplicar ao material:
    - um positivo apresentado como prova de agente: um positivo não identifica quem age;
    - física quântica usada como metáfora;
    - dado pessoal num repositório público.
-7. **Modos de falha conhecidos da literatura:** os da tabela de objeções em `_analise/pensadores/00 - Pensadores x Perguntas do Projeto.md` §5 e da B8 de `_analise/pensadores/pontes-e-ceticos.md`. Use-os como lista de verificação.
+7. **Modos de falha conhecidos da literatura:** os da tabela de objeções em `pesquisa/pensadores/00 - Pensadores x Perguntas do Projeto.md` §5 e da B8 de `pesquisa/pensadores/pontes-e-ceticos.md`. Use-os como lista de verificação.
 
-Para checar um número, abra a fonte citada (TXT de `docs/7`, `fontes/`, `_analise/`). Se não achar a fonte, o achado é "número sem fonte". Não confirme de memória.
+Para checar um número, abra a fonte citada (TXT do PEAR em `fontes/ciencia/local/pear/txts/`, `fontes/`, `pesquisa/`). Se não achar a fonte, o achado é "número sem fonte". Não confirme de memória.
 
 ## Formato do parecer
 
@@ -83,4 +83,4 @@ Para checar um número, abra a fonte citada (TXT de `docs/7`, `fontes/`, `_anali
 
 **O que foi conferido e passou:** uma linha por item, para o autor saber o que não precisa refazer.
 
-O parecer volta para a sessão principal. Quem arquiva (em `_analise/pareceres/<AAAA-MM-DD>-<alvo>.md`) e encaminha cada achado ao dono do artefato é ela. Você não grava.
+O parecer volta para a sessão principal. Quem arquiva (em `plano/pareceres/<AAAA-MM-DD>-<alvo>.md`) e encaminha cada achado ao dono do artefato é ela. Você não grava.
