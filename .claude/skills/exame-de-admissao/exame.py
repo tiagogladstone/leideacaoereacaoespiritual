@@ -7,7 +7,7 @@ O exame não conhece o formato dos dados. Ele chama dois comandos do pipeline:
       cenários (nomes de analises/poder/regra_decisao_f1.py): A_ideal (ruído calibrado),
       B_inflada_4x, C_chamada_2x, D_estalos, E_deriva_ar09, F_bug_alvo_pares
   - analisador: aplica a regra de decisão congelada e grava um JSON com
-      "rejeita_nulo" (bool: zona Sucesso, olhada ou fim) e "zona" ("Sucesso", "Fracasso",
+      "rejeita_nulo" (bool: zona Sucesso no teste final, Z_dec >= 2,576; a F1 não tem olhada) e "zona" ("Sucesso", "Fracasso",
       "Inconclusivo" ou "Invalido")
       marcadores: {dados} {saida_json}
 
@@ -17,9 +17,9 @@ Quatro partes, cada uma com o próprio critério:
   estresse    os mesmos 5.000 nulos em cada cenário de estresse da variância. Só vale o
               teto unilateral (39 com N = 5.000): a V_dec é conservadora de propósito, e
               rejeitar menos que alfa nesses cenários não reprova.
-  poder       100 conjuntos com eps = eps_base × √κ̂ (eps_base = 2,7e-5), injetados às
+  poder       100 conjuntos com eps = eps_base × √max(1, κ̂) (eps_base = 2,7e-5), injetados às
               cegas (nomes opacos; chave num diretório separado, lida só no fim). Passa se
-              >= 95 cruzarem a fronteira (rejeita_nulo).
+              >= 95 cruzarem a fronteira final (rejeita_nulo).
   cobertura   100 conjuntos com eps = 1,5e-5 (a escala do critério de fracasso). Passa se
               no máximo 11 caírem na zona Fracasso.
 Em todas as partes, o hash do analisador é conferido antes e depois; se mudar no meio, reprova.
@@ -184,7 +184,7 @@ def bloco_iscas(isc, alfa):
 
 def cmd_poder(a):
     sha0 = sha(a.analisador)
-    eps = a.eps_base * math.sqrt(a.kappa)
+    eps = a.eps_base * math.sqrt(max(1.0, a.kappa))
     inj, isc, sha_chave = rodada_cega(a, eps, Path(a.dir), Path(a.dir_chave))
     cruzaram = sum(j["rejeita_nulo"] for j in inj)
     iscas, ok_iscas = bloco_iscas(isc, a.alfa)

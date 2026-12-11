@@ -61,7 +61,7 @@ Confira cada item que se aplica ao artefato. Os itens vêm do Plano Mestre §7 e
 **Estatística e desenho**
 1. Mais de um primário, ou uma secundária promovida sem rótulo (jardim de bifurcações).
 2. N não fixo, olhada não declarada ou gasto de α sem conta (parada opcional).
-3. Variância teórica (N/4) numa fonte com autocorrelação, o que infla o Z. O desenho exige V̂ empírica e o p conservador.
+3. Variância teórica (N/4) numa fonte com autocorrelação, o que infla o Z. O desenho decide por Z_dec = S/√V_dec, com V_dec a maior de quatro variâncias (PM §3.6), e nenhum p empírico decide.
 4. Buraco entre os critérios de sucesso e de fracasso. As três zonas têm de cobrir todo resultado possível.
 5. Critério de fracasso ausente, ou um nulo que pode ser explicado depois ("ninguém atendeu", efeito do experimentador como escudo).
 6. Poder insuficiente para o ε declarado. Confira com a escala do PEAR (~1e-4) e com a do PortREG (~1e-5).

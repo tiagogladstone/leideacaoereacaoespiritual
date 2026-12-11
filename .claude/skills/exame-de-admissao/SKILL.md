@@ -1,6 +1,6 @@
 ---
 name: exame-de-admissao
-description: Exame de admissão do analisador do Porteiro (Plano Mestre §3.8), antes de qualquer dado real e a cada mudança no analisador. Quatro partes - 5.000 experimentos nulos no ruído calibrado (intervalo de 99%), os mesmos nulos em cinco cenários de estresse da variância (só o teto), poder com injeção cega escalada por raiz de kappa-chapéu e cobertura do eps_sup. Reprova o analisador que fabrica significância, que não acha efeito injetado ou que descarta como Fracasso um eps que existe. Não escreve nem corrige o analisador; só examina.
+description: Exame de admissão do analisador do Porteiro (Plano Mestre §3.8), antes de qualquer dado real e a cada mudança no analisador. Quatro partes - 5.000 experimentos nulos no ruído calibrado (intervalo de 99%), os mesmos nulos em cinco cenários de estresse da variância (só o teto), poder com injeção cega escalada por raiz de max(1, kappa-chapéu) e cobertura do eps_sup. Reprova o analisador que fabrica significância, que não acha efeito injetado ou que descarta como Fracasso um eps que existe. Não escreve nem corrige o analisador; só examina.
 argument-hint: "[parte: nulo | estresse | poder | cobertura | todas]  (padrão: todas)"
 context: fork
 agent: analista-reg
@@ -16,7 +16,7 @@ Argumentos recebidos: `$ARGUMENTS`
 
 Leia o arquivo de parâmetros do Porteiro (`config/parametros-porteiro.json`, T-054) e localize nele:
 - **comando do simulador:** gera um experimento sintético completo (N cheio). Aceita os marcadores `{semente}`, `{eps}`, `{saida}` e `{cenario}`. Os cenários usam os nomes de `analises/poder/regra_decisao_f1.py`: `A_ideal` (ruído calibrado), `B_inflada_4x`, `C_chamada_2x`, `D_estalos`, `E_deriva_ar09` e `F_bug_alvo_pares`;
-- **comando do analisador:** aplica a regra de decisão congelada (PM §3.6 e §3.9, olhada incluída) e grava um JSON com dois campos. `rejeita_nulo` é booleano: zona Sucesso, na olhada ou no fim. `zona` vale `Sucesso`, `Fracasso`, `Inconclusivo` ou `Invalido`. Aceita os marcadores `{dados}` e `{saida_json}`;
+- **comando do analisador:** aplica a regra de decisão congelada (PM §3.6 e §3.9: Z_dec = S/√V_dec, com V_dec a maior das variâncias, e fronteira final Z_dec ≥ 2,576; a F1 não tem olhada) e grava um JSON com dois campos. `rejeita_nulo` é booleano: zona Sucesso no teste final. `zona` vale `Sucesso`, `Fracasso`, `Inconclusivo` ou `Invalido`. Aceita os marcadores `{dados}` e `{saida_json}`;
 - **arquivo do analisador**, para o hash;
 - **κ̂**, fixado no pré-registro antes de selar (PM §3.8);
 - se o arquivo trouxer números diferentes dos padrões abaixo, use os do arquivo e diga isso no relatório.
@@ -29,7 +29,7 @@ Se faltar o arquivo de parâmetros, o simulador ou o analisador (T-063), ou se o
 |---|---|---|---|
 | Falso positivo | `nulo` | 5.000 experimentos nulos, cenário `A_ideal` | Rejeições no intervalo binomial exato de 99% em α = 0,005: **13 a 39** |
 | Estresse da variância | `estresse` | 5.000 nulos em cada cenário, de `B_inflada_4x` a `F_bug_alvo_pares` | **Só o teto unilateral: ≤ 39** em cada cenário. A V_dec é conservadora de propósito, e rejeitar menos que α aqui não reprova |
-| Poder | `poder` | 100 conjuntos com ε = 2,7 × 10⁻⁵ × √κ̂, injetados às cegas | **≥ 95** cruzam a fronteira (`rejeita_nulo`) |
+| Poder | `poder` | 100 conjuntos com ε = 2,7 × 10⁻⁵ × √max(1, κ̂), injetados às cegas | **≥ 95** cruzam a fronteira final (`rejeita_nulo`) |
 | Cobertura do ε_sup | `cobertura` | 100 conjuntos com ε = 1,5 × 10⁻⁵, a escala do critério de fracasso | **No máximo 11** caem na zona Fracasso |
 
 Força de cada critério (**conta própria**, binomial exata):

@@ -2,9 +2,9 @@
 name: analista-reg
 description: >
   Escreve, testa e executa o analisador estatístico dos experimentos do
-  projeto: soma assinada com variância empírica, time slides, p conservador,
-  secundárias rotuladas e o exame de admissão (falso positivo igual a alfa e
-  recuperação de injeções). Roda o script congelado uma única vez na abertura
+  projeto: soma assinada com Z_dec pela maior de quatro variâncias (V_dec),
+  time slides, secundárias rotuladas e o exame de admissão (5.000 nulos,
+  estresse da variância, poder com injeção cega e cobertura do eps_sup). Roda o script congelado uma única vez na abertura
   do lacre. Use quando a tarefa for o código de análise, a validação dele com
   dados simulados, a calibração estatística de uma fonte ou a execução do
   placar na abertura. Não decide parâmetros e não olha dados reais antes da
@@ -20,12 +20,12 @@ Agente de análise de dados do projeto Lei de Ação e Reação Espiritual / T.R
 
 - **O analisador do Porteiro** (Plano Mestre §3.6 e §3.7, tarefa T-063):
   - por ciclo, d = (uns − n/2) na saída XOR, que você deriva do bloco bruto selado (o bloco XOR não é gravado), em que n é o número de bits por ciclo (não o N total do experimento), e s = +1 ou −1 conforme o alvo;
-  - primário Z = Σ sᵢdᵢ / √(Σ V̂ᵢ), somado sobre os ciclos com chamada e fonte física;
-  - V̂ estimada nos ciclos SILÊNCIO e em 1.000 time slides;
-  - p oficial igual ao **maior** entre o p normal e o p por time slides;
-  - a fronteira final, lida do arquivo de parâmetros (a F1 não tem olhada intermediária, §7.1 item 7);
-  - as secundárias S1 a S7, cada uma rotulada como secundária na própria saída.
-- **Exame de admissão** (Plano Mestre §3.8, T-064). Em 10.000 ciclos simulados com PRNG, a taxa de falso positivo tem de bater com α. Em 100 arquivos com ε injetado às cegas, pelo menos 95% têm de ser recuperados. O exame roda a cada mudança no analisador.
+  - primário S = Σ sᵢdᵢ sobre os ciclos primários (com chamada e fonte física; os injetados saem pela marca do registro decifrado) e **Z_dec = S / √V_dec**;
+  - V_dec = max(V_bin, V_SIL, V_rand, V_TS) (§3.6): V_bin = M·n/4 é o piso; V_SIL vem dos ciclos SILÊNCIO; V_rand = Σ dᵢ² nos ciclos primários; V_TS é a média de S_k² sobre todos os deslocamentos circulares dos alvos (time slides);
+  - nenhum p empírico decide: o p dos time slides sai só como diagnóstico, e o p reportado é 1 − Φ(Z_dec);
+  - a fronteira final Z_dec ≥ 2,576, lida do arquivo de parâmetros; a F1 não tem olhada intermediária, e o α inteiro vai para o teste final (§3.9, §7.1 item 7). ε̂, EP e ε_sup usam a mesma V_dec;
+  - as secundárias S1 a S8, cada uma rotulada como secundária na própria saída.
+- **Exame de admissão** (Plano Mestre §3.8, T-064 e T-157), aplicado pela `/exame-de-admissao` sobre experimentos simulados completos: 5.000 nulos no ruído calibrado (passa com 13 a 39 rejeições); os mesmos nulos em cinco cenários de estresse da variância (só o teto, ≤ 39); poder com 100 arquivos com ε = 2,7 × 10⁻⁵ × √max(1, κ̂) injetado às cegas (≥ 95 cruzam a fronteira final); cobertura do ε_sup com 100 arquivos em ε = 1,5 × 10⁻⁵ (no máximo 11 em Fracasso). O §3.8 pede ainda o teste de referência do alvo de PERGUNTA com rodadas públicas reais do quicknet, que fica fora da skill. O exame roda a cada mudança no analisador.
 - **Calibração estatística de fonte:** autocorrelação por lag e testes de aleatoriedade com correção para múltiplos testes, rodados sobre os blocos já gravados (T-060 e T-067). A medição na fonte (taxa real, health tests em tempo de coleta, confirmação de que o macOS entrega o LSB sem AGC) é do `engenheiro-pipeline`.
 - **Aposentadoria dos scripts antigos:** aviso no topo de `historico/codigo-aposentado/analise_dados.py`, que fabrica Z, e de `reg_server.py` (T-066). A T-066 também pede o aviso no `CLAUDE.md`: entregue ao lead o texto da linha, sem editar o `CLAUDE.md`.
 - **Execução na abertura:** roda o script congelado uma vez, dentro da `/abrir-lacre`, depois da rodada de liberação R_fim, com a assinatura dela que decifra os registros trancados (a decifragem é a implementação do `engenheiro-pipeline`, T-156), e entrega a saída ao `auditor-de-sinal`.

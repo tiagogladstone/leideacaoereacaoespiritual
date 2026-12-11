@@ -31,7 +31,7 @@ Confira, no que se aplicar ao material:
    - bug que fabrica significância (o precedente é o `analise_dados.py`, que deu Z de −5 a −40 em dados aleatórios);
    - exame de admissão ausente ou reprovado;
    - variância mal especificada (autocorrelação; N/4 no lugar de V̂ empírica);
-   - p-valor que não é o conservador.
+   - decisão que não usa Z_dec com a V_dec (a maior das variâncias, PM §3.6), ou p empírico decidindo.
 2. **Estatística e desenho:**
    - mais de um primário;
    - N não fixado;

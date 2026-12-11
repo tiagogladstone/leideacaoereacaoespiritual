@@ -3,13 +3,14 @@
 
 O simulador gera M = 8.467 ciclos de n = 10⁶ bits (a escala do N cheio do PM §3.6) com
 d ~ Normal(eps·n·s, √(κ·n/4)); κ = 4 no cenário B_inflada_4x e 1 nos demais.
-O analisador correto decide com V_dec = max(V_bin, V_rand), Z_dec ≥ 2,58 e ε_sup < 1,5e-5.
+O analisador correto decide com V_dec = max(V_bin, V_rand), Z_dec ≥ 2,576 e ε_sup < 1,5e-5
+(o simulador de brinquedo não tem SILÊNCIO nem estrutura serial, então V_SIL e V_TS ficam de fora).
 Casos, com N reduzido para o teste levar poucos minutos:
   1. nulo, analisador correto: passa;
   2. nulo, variância N/8 (infla o Z, como o antigo analise_dados.py): reprova;
   3. estresse 4×, analisador correto: passa no teto;
   4. estresse 4×, analisador que usa só V_bin = M·n/4: reprova no teto;
-  5. poder com eps = 2,7e-5 × √1: passa;
+  5. poder com eps = 2,7e-5 × √max(1, κ̂), κ̂ = 1: passa;
   6. poder com eps_base = 1e-5 (sem poder): reprova;
   7. cobertura com eps = 1,5e-5, analisador correto: passa;
   8. cobertura com o erro padrão do ε_sup dividido por 4 (Z correto, ε_sup estreito demais): reprova.
@@ -31,7 +32,7 @@ a=dict(zip(sys.argv[1::2],sys.argv[2::2])); D=json.load(open(a['--dados'])); n=D
 S=sum(x*y for x,y in zip(s,d)); Vbin=M*n/4; Vrand=sum(y*y for y in d)
 V=VARIANCIA
 z=S/V**0.5; ep=V**0.5/(M*n)/EPFATOR; sup=S/(M*n)+1.645*ep
-zona='Sucesso' if z>=2.58 else ('Fracasso' if sup<1.5e-5 else 'Inconclusivo')
+zona='Sucesso' if z>=2.576 else ('Fracasso' if sup<1.5e-5 else 'Inconclusivo')
 json.dump({"z":z,"rejeita_nulo":zona=='Sucesso',"zona":zona},open(a['--saida-json'],'w'))
 """
 VARIANTES = {
