@@ -26,7 +26,28 @@ O objetivo é fazer o aparelho e o experimento funcionarem e descobrir o que dá
 
 ### Agentes do projeto
 
-*A preencher na etapa 3, depois do backlog.* A tabela terá frente → agente (`.claude/agents/`) → modelo no spawn. As frentes candidatas estão em `_analise/00 - Mapa do Projeto.md`, seção 6.
+Primeira onda (11/dez/2026). O modelo vai **na chamada** do spawn; os arquivos de `.claude/agents/` não fixam modelo e usam `memory: local`.
+
+| Frente | Quem | Modelo no spawn | Faz |
+|---|---|---|---|
+| Método | `metodologo-reg` | opus | Dono da fonte única de parâmetros (`config/parametros-porteiro.json`), modelos rivais, árvore de decisão, pré-registro |
+| Revisão | `auditor-de-sinal` | opus | Parecer de engenharia: "como isto daria positivo sem sinal real?". Só lê; não tem Write/Edit |
+| Pipeline | `engenheiro-pipeline` | sonnet | Daemon do ciclo, cliente drand, leitor do microfone, health tests, injetor cego, selo |
+| Análise | `analista-reg` | sonnet | Analisador novo, exame de admissão, abertura do lacre |
+| Saberes | `/time-saberes` (curador da tese + 8 áreas) | opus | Estuda uma pergunta pelas fontes de religião, espiritualidade e ciência em `fontes/<área>/`, citando obra e localizador. Só o dono invoca |
+
+Skills P0 (`.claude/skills/`):
+
+| Skill | Como roda | Faz |
+|---|---|---|
+| `/selar` | fork, haiku | SHA-256, compromisso com nonce (fora do repo, em `~/.selos-nonce/`), log encadeado e OpenTimestamps. Substitui o `gerar_prova.py` |
+| `/status-cego` | fork, haiku | Saúde da coleta (ciclos, selos, assinaturas, lacunas). **Nunca mostra o Z** |
+| `/exame-de-admissao` | fork, `analista-reg`, sonnet | Experimentos nulos simulados e injeção cega; reprova analisador que fabrica significância |
+| `/abrir-lacre` | fork, `analista-reg`, sonnet | Abertura única dos dados. Só o dono dispara |
+| `/controle-de-qualidade` | fork, `auditor-de-sinal`, opus | Parecer de engenharia sobre documento, protocolo, script ou resultado antes de selar ou publicar |
+| `/atualizar-memoria` | na sessão | Sincroniza `memory/` do projeto e o auto-memory |
+
+**`analise_dados.py` está aposentado: fabrica significância (bug `df_cond.index // TRIAL_SIZE`). Não usar** (T-066). O substituto é o analisador novo (T-063), aprovado pelo `/exame-de-admissao`.
 
 ## Regras de evidência
 
@@ -89,7 +110,6 @@ Ao fim de cada etapa, de cada push ou quando o próximo passo mudar, atualize os
 ```bash
 # análise (Python 3; requirements.txt ainda a criar)
 python3 "docs/6 - Projeto Tecnico/scripts/validar_aleatoriedade.py" <arquivo.csv> [n_bits]
-python3 "docs/6 - Projeto Tecnico/scripts/gerar_prova.py"   # interativo: pede os dados pelo terminal
 ```
 
-O `analise_dados.py` tem um bug que fabrica Z significativo com dado aleatório. Não use o resultado dele até a correção (ver `memory/pendentes.md`).
+Para selar arquivos, use `/selar` (o `gerar_prova.py` ficou só como registro histórico). O `analise_dados.py` está aposentado (ver "Agentes do projeto").
