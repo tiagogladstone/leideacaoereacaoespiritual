@@ -1,0 +1,484 @@
+# 02 - Plano Mestre: o Interfone Primeiro, com enxertos
+
+> **Data:** 11/12/2026.
+> **Base:** o plano vencedor do torneio de cinco planos estratégicos ("Interfone Primeiro", média 7,67), com enxertos dos outros quatro. Cada enxerto traz a etiqueta **[enxerto: plano]**; as correções que os juízes pediram trazem **[correção: juiz]**.
+> **Insumos lidos:** `00 - Mapa do Projeto.md`, `pensadores/00 - Pensadores x Perguntas do Projeto.md`, `intersecoes/00 - Interseções - respostas que já existem.md`, `ideias-ia/00 - Top ideias com IA.md`, `pesquisa-tci.md` §4, as três avaliações `1b`, `1c - desenho-time-saberes.md`, `memory/decisoes.md`, `memory/pendentes.md` e a skill `.claude/skills/time-saberes/` (em criação).
+> **Contas:** as contas novas deste documento (poder, limites de ε, fronteira da olhada intermediária, injeção) foram refeitas em Python nesta sessão e estão marcadas como **conta própria**. O ε de referência é ~1e-4 por bit (PEAR) e ~1e-5 (ordem do consórcio PortREG).
+> **Nada aqui é resultado.** É plano. Nenhum dado foi coletado ainda.
+
+---
+
+## Sumário
+
+1. [Tese](#1-tese)
+2. [Por que este caminho](#2-por-que-este-caminho)
+3. [O primeiro experimento, pronto para pré-registrar](#3-o-primeiro-experimento-pronto-para-pré-registrar)
+4. [Fases e pontos de decisão](#4-fases-e-pontos-de-decisão)
+5. [Manter, mudar, cortar](#5-manter-mudar-cortar)
+6. [A interseção no método](#6-a-interseção-no-método)
+7. [Riscos de autoengano e neutralização](#7-riscos-de-autoengano-e-neutralização)
+8. [Agentes e skills](#8-agentes-e-skills)
+9. [Decisões que só o dono pode tomar](#9-decisões-que-só-o-dono-pode-tomar)
+- [Anexo: ranking dos 5 planos](#anexo-ranking-dos-5-planos)
+
+---
+
+## 1. Tese
+
+1. **O interfone é um canal binário com ruído.** O melhor jeito de testá-lo é fazer uma pergunta cuja resposta ninguém conhece ainda, nem o dono: o valor da rodada futura do beacon drand. Assim, o nulo é exato (50%), nenhum defeito da fonte de bits consegue fabricar acerto e não é preciso nenhum humano na sala.
+2. **Começar com o que já existe na mesa.** Como o gabarito é externo e futuro, qualquer fonte física barata serve para a primeira resposta, inclusive o **microfone do Mac** **[enxerto: mínimo]**. A primeira leitura sai em cerca de 1 semana, com R$ 0 de compra. O RNG comercial chega depois e dá poder para a escala menor do efeito. O REG-Schumann só volta se um resultado pedir uma propriedade que só ele tem.
+3. **Perguntar primeiro "de que tipo é o efeito".** Os modelos em disputa são: por bit, por meta ou sentido, por decisão (DAT), por correlação (Lucadou) e artefato. Cada um deixa uma marca diferente, e cada fase troca uma única alavanca (fonte, operador, sentido) segundo uma árvore de decisão escrita antes **[enxerto: sinal]**.
+4. **A codificação só entra quando houver o que codificar.** Codebook fixo, pilotos, Hadamard, SPRT e redundância entre fontes ficam para depois de existir um ε maior que zero.
+5. **A IA é o porteiro, o redator, o condutor e o auditor. Nunca é o juiz.** Quem decide se houve sinal é sempre uma conta com nulo exato, congelada antes e aberta uma única vez.
+
+---
+
+## 2. Por que este caminho
+
+### 2.1 Placar dos juízes
+
+Três juízes avaliaram cada plano: **velocidade** (tempo e custo até a primeira resposta), **informação** (quanto o resultado decide, rigor estatístico) e **visão** (fidelidade ao interfone e à tese da interseção).
+
+| # | Plano | Velocidade | Informação | Visão | Média |
+|---|---|---|---|---|---|
+| 1 | **Interfone Primeiro** (`interfone`) | 7,5 | 7,0 | 8,5 | **7,67** |
+| 2 | O mínimo e o mais rápido (`minimo`) | **9,0** | 6,5 | 7,0 | 7,50 |
+| 3 | Engenharia de sinal (`sinal`) | 7,0 | **8,5** | 6,5 | 7,33 |
+| 4 | IA em escala (`ia-escala`) | 6,0 | 7,5 | 8,0 | 7,17 |
+| 5 | As tradições ditam o método (`tradicoes`) | 4,5 | 5,0 | **9,0** | 6,17 |
+
+### 2.2 Por que o vencedor é a base
+
+- **É o único que caminha de verdade até o interfone.** Ele vai do bit à mensagem: Caixa Postal, código Hadamard, pilotos, SPRT com saída "não sei" e taxa de informação em bit/h como critério.
+- **Tem um primário único, com n fixo e controles que custam pouco.** O RNG testemunha e os *time slides* dão o nulo empírico com os defeitos reais do hardware. A troca oculta das fontes (teste de Wood) entra na replicação.
+- **A árvore de decisão já vem escrita**, e os braços humanos estão pré-registrados desde já, para que nenhum deles vire resgate *ad hoc* depois de um nulo.
+
+### 2.3 O que os juízes apontaram no vencedor e como este plano corrige
+
+| Falha apontada | Juiz | Correção neste plano |
+|---|---|---|
+| O tempo até a resposta depende de importar 2 TrueRNG | velocidade | Começa com o microfone do Mac **[enxerto: mínimo]**. O TrueRNG vira a fonte da F2, e o microfone vira a testemunha. Basta 1 TrueRNG. |
+| "A rodada R+10 terá **número** par?" é ambíguo: o número da rodada é conhecido | informação, visão | O alvo é o **bit menos significativo do campo `randomness`** da rodada, com a assinatura verificada. |
+| Buraco entre fracasso (Z < 1,0) e sucesso (Z ≥ 2,576) | informação | Três zonas definidas pelo **limite superior de ε**, e a zona cinzenta tem uma ação já escrita (seção 3.9). |
+| O teto de ε (~2,6e-5) não alcança a escala do PortREG (~1e-5) | informação | A F1 com microfone fecha a escala do PEAR. A F2 com TrueRNG, a 10⁷ bits por ciclo, tem 99% de poder para ε = 1e-5 em 7 dias (conta própria). |
+| A célula de 10³ bits é decorativa | informação | Sai. Entram os **prefixos aninhados** e o **N oficial sorteado** **[enxerto: sinal]**. |
+| Não há braço de PK com direção conhecida | informação | Entra o braço **PEDIDO** **[enxerto: mínimo]**. |
+| As tradições quase não entram no primeiro experimento; a chamada é genérica | visão | Banco congelado de chamadas, com citação conferida, em rodízio entre tradições **[enxerto: sinal, ia-escala]**, escrito pelo time de saberes. |
+| A Lei de Ação e Reação moral está ausente (falha comum a 4 dos 5 planos) | visão | **Trilha M** paralela **[enxerto: tradições]** (seção 4.7). |
+
+---
+
+## 3. O primeiro experimento, pronto para pré-registrar
+
+**Nome:** *Interfone v0: o Porteiro com microfone.*
+**Estado:** especificação para o pré-registro no OSF. O texto final do OSF é do `metodologo-reg` e passa pelo `auditor-de-sinal` antes da publicação.
+
+### 3.1 Pergunta
+
+Um canal aberto, sem nenhum humano presente, em que se publica uma chamada ao "outro lado", produz bits físicos que se desviam na direção do alvo do ciclo? O alvo é desconhecido de todos no momento da geração.
+
+### 3.2 O ciclo (1 por minuto, 24 h por dia, sem humano)
+
+1. **Lacre de abertura.** O daemon lê a última rodada drand já publicada (R0) e grava no log: número do ciclo, R0 e hora. A rodada-alvo é **R\* = R0 + 20**, ou seja, ~60 s no futuro (a quicknet sai a cada 3 s).
+2. **Condição.** É sorteada por **HMAC(semente secreta, nº do ciclo)**. O hash da semente vai no pré-registro, e a semente só é revelada na abertura **[enxerto: ia-escala]**.
+3. **Chamada.** Nos braços com chamada, um texto do **banco congelado** (seção 3.4) é publicado no log antes de qualquer bit. O texto traz a direção (PEDIDO) ou a pergunta (PERGUNTA).
+4. **Geração.** 10⁶ bits do bit menos significativo de cada amostra do microfone, a 48 kHz (~21 s). Os bits passam por XOR com máscara alternada 1010... O bloco bruto e o bloco XOR ficam gravados.
+5. **Selo.** O hash do bloco entra no log com hash encadeado, e a cabeça da cadeia vai ao calendário do OpenTimestamps. Tudo isso tem de acontecer **antes** do horário de R\*, que é determinístico (gênese + 3 s × rodada).
+6. **Placar (script fixo, só na abertura).** O script baixa R\*, verifica a assinatura BLS e calcula o alvo.
+
+**Regra automática de rejeição:** o placar descarta qualquer ciclo cujo selo não seja anterior ao horário de R\* **[enxerto: mínimo]**.
+
+### 3.3 Braços
+
+| Braço | Fração | O que acontece | Alvo do ciclo (s = +1 ou −1) | Pergunta que responde |
+|---|---|---|---|---|
+| **PEDIDO** **[enxerto: mínimo]** | 30% | A chamada pede que os bits pendam para 1 ou para 0. A direção vem do HMAC. | A direção pedida | Alguém atende? É o PK na forma em que o PEAR mediu. |
+| **PERGUNTA** (base do vencedor) | 30% | A chamada pergunta: "o bit final do valor da rodada R\* será 1?". A polaridade é sorteada: em metade dos ciclos, "sim" é a maioria de 1; na outra, a maioria de 0. | O bit de R\* | Lá se sabe algo que cá não se sabe? |
+| **SILÊNCIO** | 25% | Nenhuma chamada. Mesmo processamento e mesmo alvo calculado. | Uma direção sorteada e oculta | O convite importa? |
+| **PRNG** | 15% | Chamada, mas os bits vêm de um PRNG com semente comprometida | Como em PEDIDO e PERGUNTA | É uma condição com hipótese própria, não um zero garantido (lição de Barušs 2007). |
+
+Em todos os braços, a fonte imperfeita só aumenta a variância: como o alvo é independente dela, o viés não vira acerto.
+
+### 3.4 O banco de chamadas **[enxerto: ia-escala, sinal, tradições]**
+
+- São ~40 textos, escritos **antes** pelo time de saberes (`curador-da-tese` com `espiritismo`, `abraamico`, `oriente` e `pesquisa-psiquica`), com citação conferida no acervo de `fontes/`.
+- Tradições em rodízio balanceado:
+  - evocação no molde kardecista, como **convite aberto, sem chamar mortos pelo nome** (P10, recepção cristã);
+  - salmo e oração cristã sem evocação (Dt 18; Catecismo §§ 2116-2117);
+  - mantra ou fórmula budista ou vedanta;
+  - chamada laica ("quem puder ouvir").
+- **Pontos de Umbanda só entram se forem escritos ou autorizados por praticantes**, nunca simulados (`religiao.md` §11).
+- O banco recebe hash e entra no pré-registro. Nenhum texto é gerado ao vivo na fase confirmatória: a geração ao vivo e a mutação ficam para a Evocação Evolutiva (F4).
+- O modelo usado para redigir o banco é o Claude Sonnet 5.5. O custo é de poucos dólares, uma única vez.
+- **Na fase do microfone não há TTS nem nenhum som de saída**, porque o microfone é a fonte de bits.
+
+### 3.5 Kit
+
+| Item | Custo | Observação |
+|---|---|---|
+| O Mac que já existe, ligado 24/7 (`caffeinate`, sem repouso) | R$ 0 | Raspberry Pi opcional, mais tarde |
+| Microfone embutido como fonte de ruído | R$ 0 | Plano B: sensor da webcam no escuro. **A ANU não serve como fonte de bits**: com 10⁶ bits por ciclo seriam ~US$ 440/dia **[correção: velocidade]**. Ela fica só para sorteios. |
+| TrueRNG v3 (1 unidade), para a F2 | ~US$ 40-99 + frete e importação **[preço e prazo não confirmados]** | Encomendar já é decisão do dono (seção 9) |
+| drand quicknet, OpenTimestamps, OSF | grátis | |
+| API do Claude | ~US$ 5, uma vez (banco) | No Porteiro, US$ 0 por ciclo, porque o banco é congelado |
+
+**Software:** Python (`sounddevice`, `requests`, `opentimestamps-client`, `cryptography`), um cliente drand com verificação de assinatura e log em JSONL com hash encadeado. São cerca de 300 linhas, mais o analisador validado.
+
+### 3.6 Estatística primária (uma só)
+
+- **Por ciclo:** d = (uns − N/2) no bloco XOR, e s = +1 ou −1 conforme o alvo.
+- **Primário:** Z = Σ sᵢdᵢ / √(Σ V̂ᵢ), somado sobre **todos os ciclos com chamada e fonte física** (PEDIDO + PERGUNTA, ~60% dos ciclos). A hipótese é única: o desvio acompanha o alvo do ciclo.
+- **Variância empírica [correção: informação].** V̂ é estimada nos ciclos SILÊNCIO e em **1.000 time slides** (os blocos reemparelhados com alvos de outros ciclos). A autocorrelação do microfone infla a variância, e usar N/4 daria um Z inflado. O p-valor oficial é o **maior** entre o p normal (com V̂) e o p por time slides.
+- **Teste:** unilateral, α = 0,005.
+- **Tamanho fixo:** N = **8,6 × 10⁹ bits** primários, ou seja, 864 ciclos/dia × 10⁶ bits × **10 dias** (conta própria).
+- **Uma olhada intermediária, já declarada** **[enxerto: velocidade]**: com 10% da informação (~1 dia), fronteira de Haybittle-Peto em Z ≥ 4,0. O gasto de α nessa olhada é de 3,2 × 10⁻⁵, e a fronteira final fica em **Z ≥ 2,58**, com α total de 0,005 (simulação de Monte Carlo, conta própria). Fora da olhada, ninguém vê o Z.
+- **Previsões:**
+  - Modelo PEAR por bit (ε = 1e-4): Z ≈ 5,9 em 1 dia (97% de chance de cruzar 4,0) e Z ≈ 18,6 no fim.
+  - Modelo PortREG (ε = 1e-5): Z ≈ 1,9 no fim. A F1 não tem poder para essa escala; quem tem é a F2.
+
+### 3.7 Secundárias (rotuladas como tal, sem correção nenhuma que as promova a primária)
+
+| # | Análise | Origem |
+|---|---|---|
+| S1 | PEDIDO e PERGUNTA separados (PK contra informação) | **[enxerto: mínimo]** |
+| S2 | Contraste CHAMADA − SILÊNCIO, como leitura própria do "convite". Um positivo também no SILÊNCIO **não** anula o primário: é lido como "efeito sem convite" (orientado à meta do experimentador, Bancel). | **[correção: informação, sobre o plano sinal]** |
+| S3 | A condição PRNG com hipótese própria | Barušs 2007 |
+| S4 | **Modelo de meta:** em cada ciclo com chamada, o "N oficial" que decide a resposta é sorteado entre 10³ e 10⁶ (prefixo do mesmo bloco). O modelo por bit prevê acerto de ~50,3% contra ~57,9%; o modelo de meta prevê acerto igual. A curva em √N usa os prefixos de todos os ciclos. | **[enxerto: sinal]** |
+| S5 | Declínio (1ª metade > 2ª: LM 318, Lucadou) contra aumento (Sheldrake) | **[enxerto: mínimo]** + `pensadores` P9 |
+| S6 | Variância: χ² de Z² por segmentos definidos antes (anomalia estrutural) | FieldREG II, PortREG |
+| S7 | Por tradição da chamada (exploratória, prepara a Evocação Evolutiva) | **[enxerto: sinal]** |
+
+### 3.8 Controles e integridade
+
+- **Exame de admissão (F0), antes de qualquer dado real:**
+  - 10.000 ciclos simulados com PRNG: a taxa de falso positivo tem de bater com α;
+  - 100 arquivos com ε injetado às cegas por um script de chave separada: ≥ 95% têm de ser recuperados.
+  - É o teste que faltou ao `analise_dados.py`.
+- **Injeção cega em produção [enxerto: ia-escala, correção: informação].** O injetor soma ε = 2 × 10⁻⁴ em 2% dos ciclos com chamada (~170 ciclos em 10 dias), o que dá z ≈ 5,3 nesses ciclos (conta própria). O plano original injetava 1e-5 em 3%, o que dava z ≈ 1,5: o pipeline não acharia as injeções e o nulo nunca valeria. Os ciclos injetados saem do primário na abertura, pela chave.
+- **Health tests contínuos** da fonte (NIST SP 800-90B: repetição e proporção). Um bloco reprovado é marcado inválido automaticamente, antes da abertura. As lacunas (Mac dormindo, drand fora do ar) são excluídas por regra prévia, nunca pelo resultado.
+- **Painel só de saúde** (`/status-cego`): ciclos, selos, assinaturas e taxa de bits. Nunca mostra o Z.
+- **A chave da semente e a chave da injeção** ficam fora da máquina de coleta, com o hash publicado.
+
+### 3.9 Critérios de decisão (três zonas, sem buraco)
+
+ε_sup = limite superior unilateral de 95% de ε, calculado com V̂ empírica.
+
+| Zona | Condição | Leitura | Ação |
+|---|---|---|---|
+| **Sucesso** | Z ≥ 4,0 no dia 1, ou Z ≥ 2,58 no fim; admissão aprovada; injeções recuperadas | O canal sem humano desvia na direção do alvo. **Não identifica o agente**: pode ser o "outro lado", o dono ou o experimentador no momento de ler (Schmidt, Bancel). Isso fica escrito antes. | Replicação obrigatória na F2, antes de qualquer anúncio |
+| **Fracasso (nulo informativo)** | ε_sup < 1,5 × 10⁻⁵ (equivale a Z < ~1,1 no fim) | O modelo "por bit, sem humano" fica **descartado na escala do PEAR**, com folga de ~7×, nesta forma. "Ninguém quis atender" **não** é saída admitida. | Publicar o limite e seguir para a F2 (escala PortREG) |
+| **Inconclusivo** | Entre as duas | Não decide | Não estende o F1. A F2, já planejada, é o teste seguinte, com outro pré-registro e dados novos |
+
+### 3.10 Cronograma da F0 e da F1
+
+| Dias | O que acontece |
+|---|---|
+| 1-2 | Pipeline com `os.urandom`, cliente drand, log e OpenTimestamps |
+| 2-3 | Exame de admissão (simulações e injeções). Calibração do microfone: autocorrelação, health tests e verificação de que o macOS entrega o LSB sem processamento (AGC, redução de ruído). Se reprovar, passar para a webcam. |
+| 3-4 | Banco de chamadas congelado. Pré-registro revisado pelo `auditor-de-sinal`, selado e publicado. |
+| 5-14 | Coleta. Olhada intermediária no dia 6, abertura única no dia 15. |
+
+---
+
+## 4. Fases e pontos de decisão
+
+```
+F0 instrumento ─► F1 microfone (escala PEAR) ─► F2 TrueRNG (escala PortREG + mecanismo)
+                                                   │
+                     ┌─────────────────────────────┼──────────────────────────────┐
+                 positivo replicado           nulo com poder                  artefato
+                     │                             │                              │
+              F4 codificação             F3 quem chama e sentido         consertar e repetir
+                     │                             │
+              F5 conteúdo e hardware   positivo replicado ─► F4 · tudo nulo ─► encerramento
+Trilha M (ação e reação moral) corre em paralelo desde a F0
+```
+
+### 4.1 F0. Instrumento (dias 1 a 4; R$ 0)
+
+Ver 3.10. **Decisão:**
+- falso positivo ≈ α e injeções recuperadas → F1;
+- se não → consertar, sem dado real;
+- se a fonte reprovar → webcam;
+- **nunca** montar o REG para resolver problema de fonte.
+
+### 4.2 F1. Interfone v0 com microfone (dias 5 a 14)
+
+Seção 3. **Decisão:**
+- sucesso → F2 como replicação;
+- fracasso → publicar o limite de ε e seguir para a F2;
+- inconclusivo → F2.
+
+### 4.3 F2. Fonte trocada e mecanismo (TrueRNG; ~3 semanas depois de ele chegar)
+
+- **Fontes.** O TrueRNG passa a decidir, a 10⁷ bits por ciclo, e o microfone vira **testemunha**: é lido em paralelo, pontuado contra os mesmos alvos e nunca decide. Um sorteio selado semanal troca às ocultas qual aparelho é o "A" (teste de Wood). Com isso, um único TrueRNG basta **[enxerto: interfone, ia-escala]**.
+- **Poder (conta própria).** Com 8,6 × 10⁹ bits primários por dia, 7 dias dão Z ≈ 4,9 se ε = 1e-5 (99% de poder) e ε_sup ≈ 3,3 × 10⁻⁶ se nada aparecer.
+- **Primário:** o mesmo de 3.6. Fracasso pré-registrado: ε_sup < 5 × 10⁻⁶ (metade da escala do PortREG).
+- **Testes de mecanismo [enxerto: sinal]:**
+  - **fluxo XOR contra fluxo SHA-256.** A resposta oficial de metade dos ciclos vem do hash do bloco. O modelo por bit prevê acerto zero no hash; o de meta, acerto igual. Não se localizou precedente desse teste (`intersecoes` §5.2);
+  - curva dos prefixos aninhados (10³, 10⁵, 10⁷) e N oficial sorteado;
+  - segunda máquina numa das semanas.
+- **A taxa de 400 kbit/s do TrueRNG precisa ser medida** antes do pré-registro da F2. Se não chegar a 10⁷ bits em ~25 s, o N por ciclo é reduzido e o poder é recalculado.
+- **Decisão:**
+  - marca "por bit" → F4, e o hardware de taxa passa a valer;
+  - marca "meta" → a taxa é irrelevante, e o investimento vai para quem pergunta e como (F3);
+  - marca "artefato" → corrigir e repetir;
+  - nulo com poder → o canal sem humano fica descartado até a escala do PortREG → F3.
+
+### 4.4 F3. Pôr quem chama no circuito (meses 2 a 4; braços pré-registrados já, cada um com o próprio pré-registro antes de começar) **[base: interfone; enxertos: tradições, mínimo, ia-escala]**
+
+| Braço | Desenho | Previsão rival que testa |
+|---|---|---|
+| **(a) Corrente: tiptologia eletrônica com envelope lacrado** **[enxerto: tradições]** | Casa espírita parceira, médium e grupo. Dia e hora fixos, prece canônica (ESE cap. XXVIII), código de sinais combinado antes. O alvo é sorteado por máquina antes da sessão e cifrado num **envelope criptográfico** com hash publicado. O **portão de prontidão** é decidido antes de gerar bits, e as sessões abortadas ficam registradas. Há um braço de **oração sem evocação**. Feedback: o trecho do Evangelho ligado à resposta verdadeira, lido só depois do selo. **[correção: informação]** Blocos fixos de 10⁶ bits e estatística suave, para não misturar blocos de tamanho diferente. Extensão com gasto de α declarado, não uma "olhada em 200" livre. Modelo com efeito de sessão. | LM 74 (o fluido do médium é necessário) contra A Gênese XIV-14 (a vontade basta) |
+| **(b) Moinho de Orações** | O Claude mantém a intenção HI/LO em streaming, contra um DISTRATOR com o mesmo volume de tokens e um braço SEM AGENTE. O RNG fica numa segunda máquina, a bateria. Custo de ~US$ 25/mês. | A roda de orações tibetana (a máquina reza) contra LM 74 |
+| **(c) Oráculo do Livro** | Abrir o livro ao acaso, medido sem juiz: o percentil semântico tem nulo uniforme por construção. ~5.000 consultas. Pode começar a recrutar já na F1, porque é a resposta lenta. | Modelo de sentido (Jung, Pauli, Bancel) |
+| **(d) Operador humano: o dono** **[enxerto: mínimo]** | 30-45 min/dia, ~60 respostas por sessão. Modo A: o dono conhece a direção (como no PEAR). Modo B: ele está cego para o gabarito. | Operador vivo contra canal aberto |
+| **(e) Dias raros** **[enxerto: ia-escala]** | Dias sorteados de "consulta única": uma pergunta sincera por dia, decidida por um bloco grande, contra os dias de cadência normal. | I Ching (Hex. 4), Delfos e LM 318 (a importunação dá nulo) contra o modelo físico (a frequência não importa). **Aqui a religião faz uma previsão falseável e pode vencer.** |
+
+**Decisão:**
+- um braço com p < 0,005 e replicação → F4 com esse braço;
+- todos nulos com poder → vale o **encerramento** (4.8);
+- a triagem de operadores (médiuns e meditadores, 20 a 30 pessoas, com o mesmo critério para todos) e o decodificador congelado por operador entram se o braço (d) ou o (a) mostrarem sinal.
+
+### 4.5 F4. Codificação e redundância (1 a 2 meses, só com ε > 0 replicado) **[base: interfone]**
+
+- Símbolos de 32 opções em código Hadamard (~1,9× menos bits que 5 perguntas sim/não).
+- 25% de **pilotos** de resposta conhecida pelo sistema, para estimar o ε e o sinal da sessão (inclusive *psi-missing*), com ponderação pré-registrada.
+- Entrelaçamento entre dias.
+- SPRT com teto e saída "não sei".
+- **Caixa Postal:** um codebook público de 32 mensagens que o "outro lado" pode escolher livremente, com χ² contra a uniformidade e contra a testemunha e máscara XOR secreta por ciclo.
+- Mensagem dividida entre fontes ou entre casas (cross-correspondences de Myers).
+- **Evocação Evolutiva:** exploração com bandit, depois confirmação com as chamadas campeãs congeladas contra chamadas sorteadas.
+- Teste **uso × exploração** (axioma de Lucadou, LM 318) como experimento próprio.
+
+**Decisão:** taxa de informação > 0 bit/h (IC de 95%) → F5.
+
+### 4.6 F5. Conteúdo e, só então, hardware
+
+- **Cofre do Tempo:** os bits de hoje são chamados daqui a uma semana.
+- **Cofre de Thouless 2.0:** remetentes vivos primeiro, com frase diceware e hash argon2.
+- **TCI Nível 2 (Ouvido Honesto):** medir antes quanto a IA alucina em ruído puro.
+- **Kit aberto** para replicação por terceiros: o kit é só software e um RNG USB.
+- **O REG BC547 volta só se** a F2 mostrar "por bit" e a taxa virar gargalo. Nesse caso volta com comparador, várias fontes, gravação bruto/XOR/hash e teste multilimiar.
+
+### 4.7 Trilha M. A ação e reação moral (paralela, desde a F0) **[enxerto: tradições; base: `intersecoes` I11]**
+
+- **Lei em duas camadas:**
+  - via mediada (estabelecida): dar apoio e gastar com os outros se associam a humor e saúde;
+  - via direta (hipótese): é o que o REG testa.
+- **Autoexperimento do dono, por 8 semanas:**
+  - dias sorteados por HMAC entre ato pró-social e neutro;
+  - desfechos: humor (escala curta) e, se houver wearable, variabilidade cardíaca;
+  - o Claude conduz o diário e não pontua nada.
+- **Cuidado:** fazer o bem **para** o REG dar certo é motivação, não prova (Converse et al. 2012). O cruzamento com o Porteiro ("dias pró-sociais" como covariável) fica rotulado como **exploratório**.
+
+### 4.8 Encerramento pré-registrado
+
+Se, depois de F1, F2 e F3, o ε_sup ficar abaixo de 5 × 10⁻⁶ sem humano, abaixo de 3 × 10⁻⁵ com operadores, e o Oráculo do Livro der nulo com o N planejado, **o "interfone por aleatoriedade, nesta forma" é declarado inviável e publicado**. Esse resultado encerra uma pergunta de 50 anos com mais clareza do que a área conseguiu até hoje (`intersecoes` §4).
+
+### 4.9 Calendário realista
+
+| Fase | Quando |
+|---|---|
+| F0 + F1 | semanas 1-2 |
+| F2 | semanas 3-6, conforme a chegada do TrueRNG |
+| F3 | meses 2-4 |
+| F4 | meses 4-6, só se houver ε > 0 |
+| Trilha M | semanas 1-8 |
+
+---
+
+## 5. Manter, mudar, cortar
+
+Os cinco planos concordam em quase tudo nesta seção. Onde diferem, a escolha está indicada.
+
+| Item | Manter | Mudar | Cortar ou congelar |
+|---|---|---|---|
+| **Teoria** | A pergunta central. `I = V×F` como analogia. A voluntariedade da contraparte vira **condição** (CHAMADA × SILÊNCIO). | A T.R.I. vira uma tabela de **modelos rivais com assinatura e critério de refutação** (por bit, meta, DAT, correlação, artefato) **[enxerto: sinal]**. O doc 3 §4 ("não falha se nada acontecer") é substituído pelo critério de fracasso. F passa a ser uma lista de fatores sorteados: chamada, preceito, raridade, vínculo, médium **[enxerto: tradições, ia-escala]**. | Acoplamento spin-elétrico, `E = V²·k` e Schumann como "sintonia". "Provado", "validado", "fato". |
+| **Docs** | 2.1 (Proof of Intent), as expectativas realistas do doc 4 e o doc 8 | Docs 1 a 3 marcados como registro histórico. README reposicionado como "interfone em teste aberto". REG separado publicamente da TCI (P10). Contas do artigo 00 de `docs/7` corrigidas. **Criar o pré-registro**, o elo que falta (Mapa §3). | "Padrão Binário" do doc 9. A "Chamada Aberta" do doc 9 é absorvida pelo braço SILÊNCIO/CHAMADA. |
+| **Hardware REG-Schumann** | O projeto, arquivado como opção da F5 | Se voltar: comparador, várias fontes, sentinelas, gaiola só contra artefato, bobina bifilar campo/sham/off testada sem operador | **Congelar a compra dos 31 itens** (economia de ~R$ 500). Bobina de 7,83 Hz fora de qualquer desenho confirmatório. |
+| **Firmware** | Como referência | Reescrever só se a F5 pedir | Qualquer trabalho nele antes da F2. Sem compilação agora. |
+| **Scripts** | `gerar_prova.py` (com nonce, cobrindo também o plano de análise) e `validar_aleatoriedade.py` (com correção para múltiplos testes; passa a auditar o microfone) | O analisador novo nasce com o exame de admissão | `analise_dados.py` aposentado (fabrica Z). `reg_server.py` substituído pelo daemon do Porteiro. |
+| **Campanha de e-mail** | A lista fora do repositório (já feito em 11/dez) | Vira convite à replicação do kit e à colaboração adversarial (2 céticos + 2 simpatizantes), **depois** da F1 publicada, qualquer que seja o resultado | Envio agora e promessas de entrega |
+| **Organização** | O que a etapa 2 já fez: `.claude/settings.json`, hooks, `memory/` | `memory/pendentes.md` passa a ter a F0 no topo | — |
+
+---
+
+## 6. A interseção no método
+
+A tese do dono entra no protocolo como **parâmetro**, e não como epígrafe. Mais que isso: em cinco pontos, **a tradição faz uma previsão que o experimento pode confirmar ou derrubar**.
+
+### 6.1 Regra da tradição → parâmetro → medida **[formato: tradições]**
+
+| Regra da tradição | Parâmetro do protocolo | Medida científica |
+|---|---|---|
+| I Ching (Hex. 4) e LM 318: não repetir, não forçar | Uma pergunta por ciclo, sem repetição; teto de consultas nos braços humanos | Elimina a parada opcional |
+| Delfos: prontidão antes da consulta | Portão de prontidão antes de gerar bits; sessões abortadas registradas (F3a) | Impede selecionar sessões depois |
+| Ifá (256 odus fixos), tiptologia, Leibniz e Shannon | Codebook e banco de chamadas com hash, publicados antes | Nulo exato |
+| Kardec, LM 143: o "imprevisto das respostas" | O alvo é o drand futuro, desconhecido até do dono | Afasta a expectativa e a fraude |
+| 1 Jo 4:1 ("provai os espíritos"), Sidgwick, Hyman | Injeção cega, time slides, testemunha, PRNG, abertura única | Validação cega |
+| Homogeneidade (Kardec) e corrente (Umbanda) | Grupo × individual, sorteado (F3a) | Primeira medida operacional de F |
+| Dt 18 e Catecismo §2116 | Braço de oração sem evocação; convite sem nomear mortos | Separa o que os cristãos aceitam do que rejeitam |
+| Myers (cross-correspondences) | Mensagem dividida entre fontes ou casas (F4) | Informação que nenhum canal sozinho carrega |
+
+### 6.2 As tradições como previsões rivais
+
+1. **A Gênese XIV-14 contra LM 74.** "A vontade é a mão do Espírito" prevê acerto **sem humano** (F1, F2). "O fluido do médium é necessário" prevê nulo sem humano e positivo com médium (F3a). As duas leituras espíritas se excluem, e o desenho decide entre elas.
+2. **A roda de orações tibetana contra LM 74.** A máquina que reza (o Moinho, F3b).
+3. **I Ching e Delfos contra o modelo físico.** Cadência alta contra consulta única (F3e) **[enxerto: ia-escala]**.
+4. **LM 318 e Lucadou (declínio) contra Sheldrake (aumento).** Secundária S5, com previsão escrita. Sidgwick fica como árbitro: a ausência repetida de evidência pesa contra a hipótese.
+5. **Jung e Pauli (sentido) contra a física (por bit).** O fluxo com hash e o N oficial (F2) e o Oráculo do Livro (F3c).
+
+### 6.3 O papel do time de saberes
+
+O `curador-da-tese` aplica as regras de `fontes/REGRAS.md`:
+- fontes independentes (Umbanda ← Kardec conta como uma voz);
+- mesma palavra não é o mesmo mecanismo ("ação e reação" moral não é física);
+- só a "previsão compartilhada testável" vira insumo do experimento.
+
+Toda convergência termina em proposição testável, encaminhada ao `metodologo-reg`, ou em proposição metafísica, declarada como tal.
+
+---
+
+## 7. Riscos de autoengano e neutralização
+
+| # | Risco | Neutralização |
+|---|---|---|
+| 1 | **Bug que fabrica significância** (o precedente é o `analise_dados.py`) | Exame de admissão na F0 e injeção cega em produção, dimensionada para ser achada (3.8) |
+| 2 | **Variância mal especificada** (autocorrelação do microfone) | V̂ empírica, time slides e o p conservador (3.6) |
+| 3 | **Vazamento temporal** (lacre depois do alvo) | R0 no registro, horário determinístico de R\*, rejeição automática, OpenTimestamps |
+| 4 | **Parada opcional e espiar o Z** | N fixo, uma única olhada declarada, painel sem Z, abertura única (`/abrir-lacre`) |
+| 5 | **Jardim de bifurcações** (braços, prefixos, tradições) | Um primário. O resto é rotulado como secundário ou exploratório. Exploração nunca é evidência. |
+| 6 | **Artefato físico ou de CPU** | Alvo independente e futuro, polaridade sorteada, testemunha, Wood, segunda máquina. Sem som de saída na fase do microfone. |
+| 7 | **O processamento do macOS sobre o microfone** | Calibração na F0. Plano B: webcam. A F2 troca a fonte de qualquer jeito. |
+| 8 | **Ler um nulo como "ninguém atendeu"** | Três zonas, encerramento pré-registrado, F2 e F3 já planejadas |
+| 9 | **Ler um positivo como prova de espírito** | Escrito antes: um positivo não identifica o agente (Schmidt, Bancel). Replicação obrigatória com fonte trocada. |
+| 10 | **Apofenia do LLM** | O LLM nunca pontua sinal. O juiz LLM, quando entra (Oráculo), só ordena opções com iscas e é calibrado em casos sintéticos. |
+| 11 | **Declínio ou regressão à média** | S5 pré-registrada. Tabela "efeito × rigor" por versão (fusão a frio, Langmuir). |
+| 12 | **Expectativa de quem conduz o experimento** | Abertura cega, chaves fora da máquina, `auditor-de-sinal` antes de cada abertura, nulo publicado |
+| 13 | **Efeito concentrado num médium ou numa casa** | Relatar com e sem; modelo com efeito de sessão (F3a) |
+| 14 | **Falhas 24/7** (repouso, USB, drand fora do ar) | Health tests; lacunas excluídas por regra prévia |
+| 15 | **Ética** | Consentimento das casas, LGPD, nenhuma abordagem a pessoas vulneráveis ou em fim de vida, Umbanda só com praticantes |
+
+---
+
+## 8. Agentes e skills
+
+### 8.1 Princípios da reconciliação
+
+- O revisor tem **foco de engenharia**, não de ceticismo. É decisão de 11/dez (`1b - avaliacao-criador-de-skills.md` §5c, `1c` §2.2): a pergunta dele é "como isto daria positivo sem sinal real?". Por isso a "Banca Cética" dos cinco planos vira o `auditor-de-sinal`, e as lentes de Hyman, Jeffers e Alcock entram como **lista de modos de falha**, não como identidade.
+- **A tese da interseção é do time de saberes.** Os consultores de lente e o conselho da proposta original saem, porque o `curador-da-tese` e as áreas de `fontes/` já cobrem o papel.
+- **O REG caseiro está congelado.** Isso esvazia por ora a parte de firmware e eletrônica.
+- **Modelo:** sempre definido **no spawn**. Os agentes têm `model` omitido ou `inherit` no frontmatter e `memory: local` (o repositório é público, conforme `1b - claude-code-specialist` §4.3). Os agentes ficam em `.claude/agents/` do projeto, que ainda não existe.
+- **Peças de código, sem agente:** o daemon do Porteiro, o **injetor** (script de chave separada) e o placar. Os planos `sinal` e `ia-escala` propunham um "injetor cego" como agente; aqui ele vira código, porque uma chave lacrada não precisa de julgamento.
+
+### 8.2 Agentes: o que fica, o que muda, o que sai
+
+**Primeira onda (F0-F2):**
+
+| Agente | Modelo no spawn | Papel no plano | Origem e reconciliação |
+|---|---|---|---|
+| `metodologo-reg` | opus | Pré-registros de F1, F2 e F3; poder; árvore; fonte única de parâmetros; texto para o OSF | **Fica e muda.** Absorve o `estatistico-preregistro` (CC specialist), o `pre-registrador` (mínimo), o "estatístico desenhista" (sinal) e o "arquiteto de pré-registro" (ia-escala). O foco muda do HI-LO tripolar do REG caseiro para a soma suave assinada do Porteiro. |
+| `engenheiro-pipeline` | sonnet (opus em decisão de arquitetura) | Daemon, cliente drand com verificação, log, OpenTimestamps, leitor do microfone e do TrueRNG, health tests, injetor | **Muda: é o `engenheiro-reg` renomeado.** Firmware e eletrônica saem do escopo até a F5; se voltarem, o agente reabre esse escopo. Absorve `porteiro-dev` e `engenheiro-interfone`. |
+| `analista-reg` | sonnet | Analisador validado, time slides, V̂ empírica, execução do script congelado na abertura | **Fica.** Absorve o `analista-dados-reg`, o "analista cego" e o "analista de desblindagem". |
+| `auditor-de-sinal` | opus | Revisa cada pré-registro antes de selar e cada abertura antes de publicar. Só lê; emite parecer `aprovado`, `com ressalvas` ou `bloqueado`. | **Muda de nome e de foco.** É o `cetico-interno` (prompts e CC specialist) com o foco de engenharia decidido em 11/dez. Absorve a "Banca Cética" dos cinco planos. |
+
+**Saberes (`/time-saberes`, já em criação):**
+
+| Agente | Modelo | Papel no plano |
+|---|---|---|
+| `curador-da-tese` | opus | Monta o **banco de chamadas** com as áreas. Transforma convergências em previsões rivais e as entrega ao `metodologo-reg` (seção 6.2). Absorve o `redator-de-evocacoes` (interfone), o "Tradutor de Tradições" (tradições), o "Curador de tradições" (ia-escala) e o "Consultor de tradições" (sinal). |
+| `espiritismo`, `abraamico`, `oriente`, `esoterismo`, `pesquisa-psiquica`, `ciencia` | opus | Respondem pelo próprio acervo de `fontes/<área>/`. `espiritismo` cobre Kardec em 3 camadas (o `consultor-espirita` dos planos). `ciencia` traz o estado da evidência. |
+| `mente-e-cerebro`, `sinal-e-metodo` | opus | **Reconciliar:** a `SKILL.md` em criação já lista essas duas áreas (8 no total), mas `fontes/` tem só 6 pastas e o `1c` previa 6. A regra do `1c` §2.3 diz que área nova só entra com corpus primário próprio. Decidir se ganham pasta em `fontes/` ou se viram perguntas-padrão do curador. Os temas delas vêm de `intersecoes/`. |
+| Bibliotecário (`pesquisador-de-pensadores`) | sonnet | Amplia o acervo sob aprovação (regra de licença do `1c` §3.3). **Fica.** |
+
+**Segunda onda (sem pressa; nada da F1 depende deles):**
+
+| Agente | Modelo | Decisão |
+|---|---|---|
+| `teorico-tri` | opus | **Fica e muda.** A tarefa passa a ser a tabela de modelos rivais com assinatura e critério de refutação, e a reescrita do doc 3 §4. |
+| `auditor-de-fontes` | sonnet | **Fica.** Funde o `pesquisador-bibliografico` (prompts), o `auditor-citacoes` (CC) e o `auditor-de-fontes` (skills): conferência de `docs/7`, PortREG e críticas. |
+| `redator-autoral` | sonnet | **Fica, adiado.** Funde com o `redator-editor` (CC). README, docs 1-3 e publicação dos resultados. |
+| `articulador-casas` | sonnet | **Novo** (vem de tradições), **adiado até a F3**: convite às casas, consentimento, LGPD e ata. |
+| `estrategista-divulgacao` | — | **Adiado.** Só depois da F1 publicada. |
+
+**Saem:**
+- `consultor-religiao`, `consultor-espiritualidade`, `consultor-ciencia` e `conselho-intersecao` (prompts): substituídos pelo time de saberes;
+- `pesquisador-intersecao` (CC): idem;
+- `estatistico-preregistro` e `analista-dados-reg` (CC): fundidos acima;
+- o "auditor diário" (interfone, ia-escala) vira a skill `/status-cego` em haiku, sem agente;
+- o "injetor cego" vira código.
+
+### 8.3 Skills
+
+**P0, necessárias para a F0 e a F1:**
+
+| Skill | Execução | Faz | Funde |
+|---|---|---|---|
+| `exame-de-admissao` | fork · sonnet · agente `analista-reg` | 10.000 nulos e injeção cega; falha se o falso positivo ≠ α ou se a recuperação < 95%. Roda a cada mudança no analisador. | `validar-analisador` (skills), `validar-analise-reg` (CC), `/ensaio-nulo` (interfone) |
+| `selar` | fork · haiku · `effort: low` | Nonce, SHA-256, OpenTimestamps e log. Sela pré-registro, script de análise, banco de chamadas, hash da semente e hash da chave de injeção. | `selar-documento`, `proof-of-intent`, `/pre-registrar`, `/registrar-fase` |
+| `status-cego` | fork · haiku · `effort: low` | Saúde do sistema: ciclos, selos, assinaturas, health tests, lacunas. **Nunca mostra o Z.** | `painel-saude`, `auditar-fonte`, `/status-porteiro` |
+| `abrir-lacre` | `disable-model-invocation: true` (só o dono dispara) · fork · sonnet | Confere hashes, revela a semente e a chave de injeção, roda o script congelado uma vez e entrega ao `auditor-de-sinal` | `/abrir-lacre`, `abrir-dados`, `/desblindar`, `placar-selado`, `analisar-lote` |
+| `controle-de-qualidade` | fork · opus · agente `auditor-de-sinal` | Parecer antes de selar ou publicar | `revisao-cetica` (CC) |
+| `atualizar-memoria` | inline | Sincroniza o `memory/` do projeto e o auto-memory | `fechar-sessao` (CC) |
+
+**P1:**
+- `pesquisar`, `verificar-fontes` e `leitura-critica`, no serviço do time de saberes e do `auditor-de-fontes`;
+- `ficha-falsificabilidade`, para o `teorico-tri`.
+
+**P2 (a partir da F3):**
+- `registrar-sessao`, que **muda**: deixa de sortear HI/LO/BL do REG caseiro e passa a abrir sessão humana com envelope criptográfico, portão de prontidão e ata;
+- `sincronizar-parametros`.
+
+**Sai:** `mapa-intersecao`, já absorvida pelo curador.
+
+### 8.4 Ordem de criação
+
+1. `metodologo-reg`, `engenheiro-pipeline`, `analista-reg` e `auditor-de-sinal`, mais `exame-de-admissao`, `selar` e `controle-de-qualidade`. Criar num turno e spawnar só no turno seguinte (a definição só é relida aí).
+2. Fechar o `/time-saberes` (6 ou 8 áreas) e pedir o banco de chamadas.
+3. `status-cego` e `abrir-lacre` antes de ligar a coleta.
+
+---
+
+## 9. Decisões que só o dono pode tomar
+
+| # | Decisão | Recomendação deste plano |
+|---|---|---|
+| 1 | **Aceitar o critério de fracasso antes de começar.** Um nulo é resultado e se publica; "ninguém atendeu" não é saída admitida. | Aceitar e assinar no pré-registro. Sem isso, o plano perde o valor. |
+| 2 | Começar com o microfone do Mac (R$ 0) | Sim |
+| 3 | **Encomendar 1 TrueRNG v3 agora** (~US$ 40-99 + importação, a confirmar) ou só depois da F1 | Agora: a F2 depende dele para ter poder na escala do PortREG, e a entrega é o gargalo |
+| 4 | Congelar o REG-Schumann e a compra dos 31 itens | Congelar |
+| 5 | Mac ligado 24/7 por ~4 semanas, ou um Raspberry Pi | Mac primeiro |
+| 6 | Conta no OSF; pré-registro público já ou com embargo; nome do dono público | Público, com hash e OpenTimestamps |
+| 7 | Chave da API da Anthropic em `.env` (regra do projeto) e teto de gasto | Teto de US$ 10/mês até a F3 (o Moinho pede ~US$ 25/mês) |
+| 8 | Quem guarda as chaves (semente e injeção) fora da máquina | Um terceiro de confiança, ou um cofre offline do próprio dono |
+| 9 | Tradições no banco de chamadas: evocação nominal de mortos sim ou não; Umbanda só com praticantes | Convite aberto sem nomes. Umbanda só com autorização. |
+| 10 | Interlocução com casa espírita, médium e NUPES para a F3 | Começar a conversa só depois da F1 publicada |
+| 11 | O dono como operador na F3 (30-45 min/dia) | Decidir antes da F3 |
+| 12 | Fazer a Trilha M (autoexperimento moral, 8 semanas); usar wearable | Sim, com diário e humor no mínimo |
+| 13 | Separar publicamente o REG da TCI e reposicionar o README | Sim, depois do pré-registro da F1 |
+| 14 | A campanha de e-mail continua suspensa até a F1 publicada | Sim |
+| 15 | O `/time-saberes` fica com 6 ou 8 áreas (`mente-e-cerebro`, `sinal-e-metodo`) | 8, se cada uma ganhar corpus em `fontes/`; senão, viram perguntas-padrão do curador |
+| 16 | Pendências antigas: licença (CC BY 4.0 + MIT sugeridos) e limpeza do histórico | Licença antes de publicar o kit |
+
+---
+
+## Anexo: ranking dos 5 planos
+
+| Posição | Plano | Média | Velocidade | Informação | Visão |
+|---|---|---|---|---|---|
+| 1º | Interfone Primeiro | 7,67 | 7,5 | 7,0 | 8,5 |
+| 2º | O mínimo e o mais rápido | 7,50 | 9,0 | 6,5 | 7,0 |
+| 3º | Engenharia de sinal e estatística | 7,33 | 7,0 | 8,5 | 6,5 |
+| 4º | IA em escala | 7,17 | 6,0 | 7,5 | 8,0 |
+| 5º | As tradições ditam o método | 6,17 | 4,5 | 5,0 | 9,0 |
+
+**1º. Interfone Primeiro (`interfone`).** Trata o interfone como um canal binário com ruído e testa primeiro um "Porteiro codificado": a cada minuto, uma pergunta sobre a rodada drand futura, respondida por 10⁶ bits de um TrueRNG, com um segundo TrueRNG como testemunha que nunca decide. O primário é único (Z = Σsᵢzᵢ/√n, n = 1.000). Os braços de F2 (Corrente, Moinho, Oráculo do Livro) ficam pré-registrados desde já, e na F3 vêm Hadamard, pilotos, SPRT e a Caixa Postal. Venceu por ser o que mais caminha até o interfone de conteúdo. Perdeu pontos pela dependência de importar dois RNGs, pelo buraco entre os critérios de sucesso e de fracasso, pelo teto de ε que não alcança a escala do PortREG e pela ausência da lei moral.
+
+**2º. O mínimo e o mais rápido (`minimo`).** Começa com o microfone do Mac como fonte, com R$ 0 de compra e a primeira resposta em ~5-6 dias. O argumento é que, com gabarito externo e futuro, uma fonte imperfeita só aumenta a variância. Separa o braço PEDIDO (PK com direção conhecida) do braço PERGUNTA (informação) e do SILÊNCIO. Transforma Kardec em hipóteses que se excluem (A Gênese XIV-14, LM 74, 143 e 318) e rejeita automaticamente qualquer commit posterior ao alvo. Os pontos fracos foram a dúvida sobre o processamento do áudio no macOS, a falta de testemunha e de time slides, o plano B pela ANU, que não fecha a conta (~US$ 440/dia), e a pouca ambição rumo ao interfone de conteúdo.
+
+**3º. Engenharia de sinal e estatística (`sinal`).** Pergunta "de que tipo é o efeito" com um fatorial de 18 células: chamada, fluxo (XOR, hash ou PRNG) e N oficial. Os prefixos aninhados de um mesmo bloco de 10⁷ bits fazem todo ciclo alimentar a curva em √N. Tem dois primários com Bonferroni e limite de ε abaixo de 6,3e-6 numa semana, o único que alcança a escala do PortREG. Traz a tabela de assinaturas por modelo e o aviso de que um positivo significa "processo orientado a meta", não "Espírito". Foi o melhor em informação. Perdeu em visão (frio, de laboratório), em velocidade (2 RNGs, sensores, complexidade com risco de bug) e por um critério de sucesso conjuntivo que rejeitaria um efeito de meta real.
+
+**4º. IA em escala (`ia-escala`).** Usa a cadência máxima do drand (uma pergunta a cada 3 s, 28.800 por dia) para juntar ~8e10 bits em 7 dias. A condição é sorteada por HMAC, com o hash da semente publicado antes. Faz injeção cega em produção (no estilo do LIGO) e tem SILÊNCIO ativo com TTS na "sala do Porteiro". Sua melhor ideia é a regra oracular como previsão rival: a alta cadência contra uma pergunta sincera por dia. Perdeu pela injeção subdimensionada (z ≈ 1,5, que tornaria qualquer nulo inválido pela própria regra), pela cadência que contamina o contraste CHAMADA/SILÊNCIO, pela dependência de ~333 kbit/s não medidos e pelas 3-4 semanas até a primeira resposta.
+
+**5º. As tradições ditam o método (`tradicoes`).** Copia as regras das tradições ao pé da letra numa "tiptologia eletrônica com envelope lacrado": casa espírita, médium, prece canônica, código de sinais, 25 perguntas por sessão, feedback com trecho do Evangelho e um braço sem médium em paralelo, para testar o LM 74. A F2 disseca a receita sorteando os ingredientes. Foi o mais fiel à tese da interseção (visão 9) e o único que trouxe a lei de ação e reação moral, com um autoexperimento pró-social. Ficou em último por ser o mais lento (8-10 semanas e dependência de recrutar uma casa), por ter poder só para acertos de 60% ou mais e por uma olhada intermediária e uma extensão sem gasto de α declarado.
