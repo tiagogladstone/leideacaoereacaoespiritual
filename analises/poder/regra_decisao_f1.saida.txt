@@ -154,8 +154,8 @@ Com a V_dec (a V_rand e a V_TS dos injetados incluem o próprio efeito):
   aprox. normal: P(IC não exclui 0) = 0.0064; P(IC não contém eps_inj) = 0.0055; P(reprova) <= 0.0120
   Monte Carlo do portão com V_dec completa (kappa 1, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.76; reprova um pipeline correto = 0.0054 (EP 0.0010)
   Monte Carlo do portão com V_dec completa (kappa 4, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.77; reprova um pipeline correto = 0.0074 (EP 0.0012)
-Rodada 3: inversões por ciclo marcado como inteiro fixado antes do selo, k_inj = round(200 sqrt(kappa_hat)):
-  kappa_hat 1.0: k_inj = 200; kappa_hat 1.3: k_inj = 228; kappa_hat 2.0: k_inj = 283; kappa_hat 4.0: k_inj = 400  (caso S3: kappa_hat = 1.0, k_inj = 200)
+Inversões por ciclo marcado, inteiro fixado antes do selo, k_inj = round(200 sqrt(max(1, kappa_hat))):
+  kappa_hat 0.8: k_inj = 200; kappa_hat 1.0: k_inj = 200; kappa_hat 1.3: k_inj = 228; kappa_hat 2.0: k_inj = 283; kappa_hat 4.0: k_inj = 400  (caso S3: kappa_hat = 1.0, k_inj = 200)
 Se a olhada incluísse os 17 ciclos injetados do dia 1: viés em Z = +0.231
   alfa da olhada passaria de 3.17e-05 para 8.21e-05
 
@@ -184,12 +184,13 @@ tetos fixados como contagens: desvios <= 144 ciclos do calendário (1% de 14400)
     parar sem invalidar só se faltarem <= 432 ciclos primários (5.1% de 8467), espiando a cada ciclo [teto total, perdas espalhadas]: alfa = 0.00799 (EP 0.00020)
     parar sem invalidar só se faltarem <= 720 ciclos primários (8.5% de 8467), espiando a cada ciclo [teto total, perdas concentradas nos primários]: alfa = 0.00903 (EP 0.00021)
   referência sem parada opcional: 0.00497 (limite da união)
-  Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder um ciclo usa apenas
-  ciclos já selados (e o s do próprio ciclo), nunca os bits do próprio ciclo. Aí os incrementos
-  coletados são novos e independentes da decisão, e toda estratégia de pausas equivale a um
-  tempo de parada tau no passeio dos ciclos coletados, com tau >= plano - teto. É o que o
-  bloco cifrado com chave efêmera até o selo garante contra a interrupção (§12). Contra quem
-  tem a chave e edita o log depois do selo, este limite NÃO vale: ver §12, descarte seletivo.
+  Esta conta supõe quem espia o Z (conhece o s dos ciclos passados) e d independente entre
+  ciclos. Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder o ciclo c não
+  depende de s_c d_c. Isso vale (1) se quem decide não conhece s_c, que é o que a trava de
+  tempo do drand garante durante a coleta (ninguém tem a chave), ou (2) se, conhecendo s_c, o
+  d_c não puder ser previsto pelos ciclos já selados. Com deriva entre ciclos (rho > 0) e s_c
+  conhecido, o passado prediz d_c e a decisão deixa de ser independente: ver §12, linha
+  'preditivo'. Contra quem edita o log depois do selo, este limite também NÃO vale (§12).
 
 ==============================================================================
 10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)
@@ -241,7 +242,63 @@ Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:
     K =  432 descartes: P(Z_dec >= 2.58) = 0.007 (EP 0.003); Z_dec médio = -0.03
     K =  720 descartes: P(Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = 0.04
   Leitura: com os bits legíveis antes do selo, o teto limita só a parada; o descarte ciclo a
-  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo, a decisão de perder
-  um ciclo não vê o d dele e o ganho cai ao da parada (§9). Quem tem a chave e EDITA o log depois
-  do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo': a proteção contra isso
-  é só de procedimento (guardião != dono, T-042) ou trava de tempo do drand (a conferir).
+  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo e d independente
+  entre ciclos, a decisão de perder um ciclo não vê o d dele e o ganho cai ao da parada (§9).
+  As duas linhas supõem que quem decide conhece o s (quebrou o cegamento). Quem EDITA o log
+  depois do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo'.
+
+Rodada 4: descarte PREDITIVO (o s do ciclo e o d do último ciclo selado; deriva AR(1) entre ciclos)
+  portão: T = sum s d_prev / sqrt(sum d_prev^2) sobre os PEDIDO perdidos; Inválido se |T| >= 3.0
+  referência N(0,1): P(|T| >= 3.0) = 0.0027; limite de Hoeffding, dados os d (vale para qualquer número de perdas): 0.0222
+  atacante que ignora o portão: perde PEDIDO com s d_prev < -t
+    rho = 0.05, K = 144: P(Z_dec >= 2.58) = 0.007 (EP 0.003); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 0.11  (1000 exp.)
+    rho = 0.05, K = 720: P(Z_dec >= 2.58) = 0.017 (EP 0.004); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 0.47  (1000 exp.)
+    rho = 0.10, K = 144: P(Z_dec >= 2.58) = 0.013 (EP 0.004); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 0.30  (1000 exp.)
+    rho = 0.10, K = 720: P(Z_dec >= 2.58) = 0.056 (EP 0.007); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 0.97  (1000 exp.)
+    rho = 0.20, K = 144: P(Z_dec >= 2.58) = 0.020 (EP 0.004); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 0.57  (1000 exp.)
+    rho = 0.20, K = 720: P(Z_dec >= 2.58) = 0.263 (EP 0.014); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 1.99  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.58) = 0.640 (EP 0.015); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 2.95  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.58) = 1.000 (EP 0.001); P(|T| >= 3) = 1.000; P(portão passa e Z_dec >= 2.58) = 0.000 (EP 0.001); Z_dec médio = 10.37  (1000 exp.)
+  atacante que conhece o portão (heurística; o ótimo pode ganhar mais)
+    rho = 0.05, K = 144: P(Z_dec >= 2.58) = 0.009 (EP 0.003); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.009 (EP 0.003); Z_dec médio = 0.03  (1000 exp.)
+    rho = 0.05, K = 720: P(Z_dec >= 2.58) = 0.001 (EP 0.001); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.001 (EP 0.001); Z_dec médio = 0.04  (1000 exp.)
+    rho = 0.10, K = 144: P(Z_dec >= 2.58) = 0.004 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = 0.08  (1000 exp.)
+    rho = 0.10, K = 720: P(Z_dec >= 2.58) = 0.004 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = 0.10  (1000 exp.)
+    rho = 0.20, K = 144: P(Z_dec >= 2.58) = 0.008 (EP 0.003); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.008 (EP 0.003); Z_dec médio = 0.13  (1000 exp.)
+    rho = 0.20, K = 720: P(Z_dec >= 2.58) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.005 (EP 0.002); Z_dec médio = 0.17  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.58) = 0.023 (EP 0.005); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.023 (EP 0.005); Z_dec médio = 0.65  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.58) = 0.057 (EP 0.007); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.057 (EP 0.007); Z_dec médio = 1.02  (1000 exp.)
+  perdas honestas, independentes de s (taxa de Inválido por engano)
+    rho = 0.00, K =  10: P(Z_dec >= 2.58) = 0.006 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.006 (EP 0.002); Z_dec médio = -0.02  (1000 exp.)
+    rho = 0.00, K = 144: P(Z_dec >= 2.58) = 0.005 (EP 0.002); P(|T| >= 3) = 0.002; P(portão passa e Z_dec >= 2.58) = 0.005 (EP 0.002); Z_dec médio = 0.00  (1000 exp.)
+    rho = 0.00, K = 720: P(Z_dec >= 2.58) = 0.002 (EP 0.001); P(|T| >= 3) = 0.002; P(portão passa e Z_dec >= 2.58) = 0.002 (EP 0.001); Z_dec médio = -0.02  (1000 exp.)
+    rho = 0.90, K =  10: P(Z_dec >= 2.58) = 0.003 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.003 (EP 0.002); Z_dec médio = 0.01  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.58) = 0.004 (EP 0.002); P(|T| >= 3) = 0.000; P(portão passa e Z_dec >= 2.58) = 0.004 (EP 0.002); Z_dec médio = -0.03  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.58) = 0.008 (EP 0.003); P(|T| >= 3) = 0.002; P(portão passa e Z_dec >= 2.58) = 0.008 (EP 0.003); Z_dec médio = -0.01  (1000 exp.)
+  Teto aproximado do atacante que conhece o portão (conta normal, sem a mudança da V_rand): ele
+  perde os K PEDIDO de maior |d_prev|, com sinais ajustados para T = -limiar; o ganho esperado em
+  S é rho x limiar x sqrt(B), B = K x E[d^2 | |d| > a], P(|d| > a) = K/ped:
+    rho = 0.05, K = 144: ganho em Z ~ 0.05; P(Z_dec >= 2.58) ~ 0.006
+    rho = 0.10, K = 144: ganho em Z ~ 0.10; P(Z_dec >= 2.58) ~ 0.007
+    rho = 0.20, K = 144: ganho em Z ~ 0.20; P(Z_dec >= 2.58) ~ 0.009
+    rho = 0.90, K = 144: ganho em Z ~ 0.88; P(Z_dec >= 2.58) ~ 0.044
+    rho = 0.05, K = 720: ganho em Z ~ 0.08; P(Z_dec >= 2.58) ~ 0.006
+    rho = 0.10, K = 720: ganho em Z ~ 0.16; P(Z_dec >= 2.58) ~ 0.008
+    rho = 0.20, K = 720: ganho em Z ~ 0.33; P(Z_dec >= 2.58) ~ 0.012
+    rho = 0.90, K = 720: ganho em Z ~ 1.47; P(Z_dec >= 2.58) ~ 0.133
+  Leitura: com deriva, quem conhece o s no início do ciclo ganha sem ver os bits do ciclo, e os
+  limites da §9 só valem com rho = 0. O T pega o atacante que ignora o portão; o que conhece o
+  portão ainda ganha, e o ganho cresce com rho. A barreira estrutural é que ninguém conheça o s
+  durante a coleta (trava de tempo do drand, PM §7.1); o T é rede de segurança.
+
+==============================================================================
+13. Cortes de energia no teste de aceite (zero 'selo sem bloco' em N cortes)
+==============================================================================
+Com zero falhas em N cortes sorteados na janela gravação do bloco -> selo, o limite superior
+unilateral de 95% da chance de 'selo sem bloco' por corte é p_sup = 1 - 0,05^(1/N).
+  N =  10: p_sup = 0.259; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.776
+  N =  30: p_sup = 0.095; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.393
+  N =  60: p_sup = 0.049; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.221
+  N = 100: p_sup = 0.030; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.139
+  O teste não prova p = 0: a proteção é o fsync(bloco) + fsync(diretório) e a cópia
+  redundante antes do selo (PM §7.1 item 3); o teste confere que o código faz isso.

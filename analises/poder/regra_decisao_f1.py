@@ -27,6 +27,18 @@ o inteiro k_inj = round(200 sqrt(kappa_hat)) (uma linha nova na §7). Mudam os n
 §9, que passa a usar o mesmo passeio para todas as janelas; as §1 a §8, §10 e §11 mantêm
 sementes e resultados.
 
+Rodada 4 da auditoria do S3 (11/dez/2026): a §12 ganha o descarte PREDITIVO. Quem conhece o
+s do ciclo c no início dele e o d do último ciclo selado (em claro depois do selo) interrompe c
+antes do selo quando s_c d_prev < -t; com deriva entre ciclos (AR(1), rho > 0), o passado prediz
+d_c e o teto não limita o ganho. Entram: a estatística T = sum s_c d_prev(c) / sqrt(sum d_prev^2)
+sobre os PEDIDO perdidos, que vai ao portão com limiar |T| >= 3 (PARAM["limiar_T_preditivo"]);
+as linhas 'preditivo' (atacante que ignora o portão), 'ciente' (atacante que conhece o portão e
+mantém |T| < 3; heurística, não ótima) e 'honesto' (perdas independentes de s: taxa de Inválido
+por engano). A frase da §9 sobre incrementos "independentes da decisão" foi corrigida. k_inj passa
+a round(200 sqrt(max(1, kappa_hat))), a fórmula de PM §3.8. Entra a §13 (cortes de energia no
+teste de aceite: limite superior da chance de 'selo sem bloco' com zero falhas em N cortes).
+As §1 a §11 mantêm sementes e resultados; na §12, as linhas antigas também.
+
 Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
@@ -64,6 +76,7 @@ PARAM = {
     "fracao_pedido": 0.30,              # PM §3.3
     "fracao_marcados_pedido": 0.04,     # PM §3.8 / §7.1 item 2
     "kappa_hat": 1.0,                   # valor FICTÍCIO do caso S3; no real vem da T-060
+    "limiar_T_preditivo": 3.0,          # PM §3.9 (rodada 4): |T| >= 3 -> Inválido; proposta do auditor-de-sinal, adotada pelo lead
 }
 
 # Rodada 3: contagens absolutas, sem arredondamento a escolher depois.
@@ -71,7 +84,7 @@ PARAM = {
 SLOTS_PLANO = PARAM["ciclos_por_dia"] * PARAM["dias_coleta"]                     # 14400
 TETO_DESVIOS = math.floor(PARAM["fracao_teto_desvios"] * SLOTS_PLANO)            # 144
 TETO_PERDAS = math.floor(PARAM["fracao_teto_perdas"] * SLOTS_PLANO)              # 720
-K_INJ = round(200 * math.sqrt(PARAM["kappa_hat"]))                              # 200 com kappa_hat = 1
+K_INJ = round(200 * math.sqrt(max(1.0, PARAM["kappa_hat"])))                   # 200 com kappa_hat <= 1 (PM §3.8)
 
 n = PARAM["n_bits_por_ciclo"]
 M_dia = round(PARAM["ciclos_por_dia"] * PARAM["fracao_primario"])          # 864
@@ -383,6 +396,72 @@ def descarte(args):
     return modo, K, R, hit, soma_z
 
 
+def descarte_preditivo(args):
+    """§12, rodada 4. Nulo, kappa 1. d dos ciclos primários segue AR(1) com coeficiente rho e
+    variância 1 (deriva entre ciclos; o passeio considera só os ciclos primários em sequência, como
+    na conta da auditoria). Cada ciclo é PEDIDO com prob. ped/M_fim. Quem decide conhece o s do
+    PEDIDO no início do ciclo e o d do último ciclo SELADO (d_prev, em claro depois do selo); não
+    vê o d do próprio ciclo. Um ciclo perdido não muda d_prev do seguinte.
+    modo 'preditivo': perde o PEDIDO quando s d_prev < -t, P(s d_prev < -t) = K/ped, até K perdas.
+    modo 'ciente': conhece o portão. Perde PEDIDO com |d_prev| >= a (P = 1,5 K/ped), aceitando os de
+        s d_prev < 0 enquanto T fica >= -(limiar - 0,3) e os de s d_prev > 0 só para abrir folga
+        quando T < -(limiar - 0,8); até K perdas. Heurística: o ganho de um atacante ótimo pode ser maior.
+    modo 'honesto': perde cada PEDIDO com prob. K/ped, sem olhar nada (perdas independentes de s).
+    T = sum s_c d_prev(c) / sqrt(sum d_prev(c)^2) sobre os PEDIDO perdidos; portão: |T| >= limiar."""
+    modo, rho, K, ped, R, semente = args
+    r = random.Random(semente)
+    c2, L = PARAM["c_final"], PARAM["limiar_T_preditivo"]
+    p_ped = ped / M_fim
+    t_pred = inv_sf(K / ped)
+    a_cie = inv_sf(min(0.5, 0.75 * K / ped))      # 2 sf(a) = 1,5 K/ped
+    p_hon = K / ped
+    inov = math.sqrt(1 - rho * rho)
+    hit = flag = hit_passa = 0
+    soma_z = 0.0
+    for _ in range(R):
+        x = r.gauss(0, 1)
+        d_prev = None
+        S = Vr = A = B = 0.0
+        m = usados = 0
+        for _i in range(M_fim):
+            e_ped = r.random() < p_ped
+            s_ = 1 if r.random() < 0.5 else -1
+            x = rho * x + inov * r.gauss(0, 1)
+            d = x
+            perde = False
+            if e_ped and usados < K:
+                if modo == "honesto":
+                    perde = r.random() < p_hon
+                elif d_prev is not None:
+                    v = s_ * d_prev
+                    if modo == "preditivo":
+                        perde = v < -t_pred
+                    elif abs(d_prev) >= a_cie:
+                        if v < 0:
+                            perde = (A + v) / math.sqrt(B + d_prev * d_prev) >= -(L - 0.3)
+                        else:
+                            perde = B > 0 and A / math.sqrt(B) < -(L - 0.8)
+            if perde:
+                usados += 1
+                if d_prev is not None:
+                    A += s_ * d_prev
+                    B += d_prev * d_prev
+                continue
+            S += s_ * d
+            Vr += d * d
+            m += 1
+            d_prev = d
+        Vs = m * sum(r.gauss(0, 1) ** 2 for _ in range(SIL_fim)) / SIL_fim
+        z = S / math.sqrt(max(float(m), Vs, Vr))
+        T = A / math.sqrt(B) if B > 0 else 0.0
+        reprova = abs(T) >= L
+        soma_z += z
+        hit += z >= c2
+        flag += reprova
+        hit_passa += (z >= c2) and not reprova
+    return modo, rho, K, R, hit, flag, hit_passa, soma_z
+
+
 def main():
     c1, c2, alfa = PARAM["c_olhada"], PARAM["c_final"], PARAM["alfa"]
 
@@ -525,8 +604,9 @@ def main():
         print(f"  Monte Carlo do portão com V_dec completa (kappa {kappa}, eps_inj escalado, {R} portões, "
               f"semente {SEMENTE}+200..): z médio = {zs / R:.2f}; reprova um pipeline correto = {rep / R:.4f} "
               f"(EP {math.sqrt(max(rep, 1) / R * (1 - rep / R) / R):.4f})")
-    print("Rodada 3: inversões por ciclo marcado como inteiro fixado antes do selo, k_inj = round(200 sqrt(kappa_hat)):")
-    print("  " + "; ".join(f"kappa_hat {kh}: k_inj = {round(200 * math.sqrt(kh))}" for kh in (1.0, 1.3, 2.0, 4.0))
+    print("Inversões por ciclo marcado, inteiro fixado antes do selo, k_inj = round(200 sqrt(max(1, kappa_hat))):")
+    print("  " + "; ".join(f"kappa_hat {kh}: k_inj = {round(200 * math.sqrt(max(1.0, kh)))}"
+                           for kh in (0.8, 1.0, 1.3, 2.0, 4.0))
           + f"  (caso S3: kappa_hat = {PARAM['kappa_hat']}, k_inj = {K_INJ})")
     inj_olh = round(M_olh_plan * PARAM["fracao_injetada"])
     vies = PARAM["eps_injecao"] * inj_olh * n / math.sqrt(M_olh_plan * n / 4)
@@ -592,12 +672,13 @@ def main():
         print(f"    parar sem invalidar só se faltarem <= {b} ciclos primários ({b / M_fim:.1%} de {M_fim}), "
               f"espiando a cada ciclo [{janelas[b]}]: alfa = {p:.5f} (EP {math.sqrt(p * (1 - p) / R):.5f})")
     print(f"  referência sem parada opcional: {sf(c1) + sf(c2):.5f} (limite da união)")
-    print("  Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder um ciclo usa apenas")
-    print("  ciclos já selados (e o s do próprio ciclo), nunca os bits do próprio ciclo. Aí os incrementos")
-    print("  coletados são novos e independentes da decisão, e toda estratégia de pausas equivale a um")
-    print("  tempo de parada tau no passeio dos ciclos coletados, com tau >= plano - teto. É o que o")
-    print("  bloco cifrado com chave efêmera até o selo garante contra a interrupção (§12). Contra quem")
-    print("  tem a chave e edita o log depois do selo, este limite NÃO vale: ver §12, descarte seletivo.")
+    print("  Esta conta supõe quem espia o Z (conhece o s dos ciclos passados) e d independente entre")
+    print("  ciclos. Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder o ciclo c não")
+    print("  depende de s_c d_c. Isso vale (1) se quem decide não conhece s_c, que é o que a trava de")
+    print("  tempo do drand garante durante a coleta (ninguém tem a chave), ou (2) se, conhecendo s_c, o")
+    print("  d_c não puder ser previsto pelos ciclos já selados. Com deriva entre ciclos (rho > 0) e s_c")
+    print("  conhecido, o passado prediz d_c e a decisão deixa de ser independente: ver §12, linha")
+    print("  'preditivo'. Contra quem edita o log depois do selo, este limite também NÃO vale (§12).")
 
     titulo("10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec)")
     tarefas = []
@@ -674,10 +755,73 @@ def main():
             print(f"    K = {K:4d} descartes: P(Z_dec >= {PARAM['c_final']}) = {p:.3f} "
                   f"(EP {math.sqrt(max(p * (1 - p), 1 / R) / R):.3f}); Z_dec médio = {sz / R:.2f}")
     print("  Leitura: com os bits legíveis antes do selo, o teto limita só a parada; o descarte ciclo a")
-    print("  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo, a decisão de perder")
-    print("  um ciclo não vê o d dele e o ganho cai ao da parada (§9). Quem tem a chave e EDITA o log depois")
-    print("  do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo': a proteção contra isso")
-    print("  é só de procedimento (guardião != dono, T-042) ou trava de tempo do drand (a conferir).")
+    print("  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo e d independente")
+    print("  entre ciclos, a decisão de perder um ciclo não vê o d dele e o ganho cai ao da parada (§9).")
+    print("  As duas linhas supõem que quem decide conhece o s (quebrou o cegamento). Quem EDITA o log")
+    print("  depois do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo'.")
+
+    print()
+    print("Rodada 4: descarte PREDITIVO (o s do ciclo e o d do último ciclo selado; deriva AR(1) entre ciclos)")
+    print(f"  portão: T = sum s d_prev / sqrt(sum d_prev^2) sobre os PEDIDO perdidos; Inválido se |T| >= "
+          f"{PARAM['limiar_T_preditivo']}")
+    print(f"  referência N(0,1): P(|T| >= {PARAM['limiar_T_preditivo']}) = {2 * sf(PARAM['limiar_T_preditivo']):.4f}; "
+          f"limite de Hoeffding, dados os d (vale para qualquer número de perdas): "
+          f"{2 * math.exp(-PARAM['limiar_T_preditivo'] ** 2 / 2):.4f}")
+    rhos = (0.05, 0.1, 0.2, 0.9)
+    Kp = (TETO_DESVIOS, TETO_PERDAS)
+    tarefas = []
+    for i, rho in enumerate(rhos):
+        for j, K in enumerate(Kp):
+            for k, modo in enumerate(("preditivo", "ciente")):
+                tarefas += [(modo, rho, K, ped_nm12, R12 // 4, SEMENTE + 700 + 100 * k + 10 * i + 4 * j + q)
+                            for q in range(4)]
+    for i, rho in enumerate((0.0, 0.9)):
+        for j, K in enumerate((10, TETO_DESVIOS, TETO_PERDAS)):
+            tarefas += [("honesto", rho, K, ped_nm12, R12 // 4, SEMENTE + 900 + 20 * i + 4 * j + q)
+                        for q in range(4)]
+    with Pool() as pool:
+        rp = pool.map(descarte_preditivo, tarefas)
+    aggp = {}
+    for modo, rho, K, R, hit, flag, hp, sz in rp:
+        a = aggp.setdefault((modo, rho, K), [0, 0, 0, 0, 0.0])
+        for idx, val in enumerate((R, hit, flag, hp, sz)):
+            a[idx] += val
+    for modo, rot in (("preditivo", "atacante que ignora o portão: perde PEDIDO com s d_prev < -t"),
+                      ("ciente", "atacante que conhece o portão (heurística; o ótimo pode ganhar mais)"),
+                      ("honesto", "perdas honestas, independentes de s (taxa de Inválido por engano)")):
+        print(f"  {rot}")
+        for (mo, rho, K), (R, hit, flag, hp, sz) in sorted(aggp.items()):
+            if mo != modo:
+                continue
+            ep = lambda p: math.sqrt(max(p * (1 - p), 1 / R) / R)
+            print(f"    rho = {rho:4.2f}, K = {K:3d}: P(Z_dec >= {c2}) = {hit / R:.3f} (EP {ep(hit / R):.3f}); "
+                  f"P(|T| >= {PARAM['limiar_T_preditivo']:.0f}) = {flag / R:.3f}; "
+                  f"P(portão passa e Z_dec >= {c2}) = {hp / R:.3f} (EP {ep(hp / R):.3f}); "
+                  f"Z_dec médio = {sz / R:.2f}  ({R} exp.)")
+    print("  Teto aproximado do atacante que conhece o portão (conta normal, sem a mudança da V_rand): ele")
+    print("  perde os K PEDIDO de maior |d_prev|, com sinais ajustados para T = -limiar; o ganho esperado em")
+    print("  S é rho x limiar x sqrt(B), B = K x E[d^2 | |d| > a], P(|d| > a) = K/ped:")
+    for K in Kp:
+        a_ = inv_sf(K / ped_nm12 / 2)
+        phi = math.exp(-a_ * a_ / 2) / math.sqrt(2 * math.pi)
+        B_ = K * (1 + a_ * phi / sf(a_))
+        for rho in rhos:
+            dz = rho * PARAM["limiar_T_preditivo"] * math.sqrt(B_) / math.sqrt(M_fim)
+            print(f"    rho = {rho:4.2f}, K = {K:3d}: ganho em Z ~ {dz:.2f}; P(Z_dec >= {c2}) ~ {sf(c2 - dz):.3f}")
+    print("  Leitura: com deriva, quem conhece o s no início do ciclo ganha sem ver os bits do ciclo, e os")
+    print("  limites da §9 só valem com rho = 0. O T pega o atacante que ignora o portão; o que conhece o")
+    print("  portão ainda ganha, e o ganho cresce com rho. A barreira estrutural é que ninguém conheça o s")
+    print("  durante a coleta (trava de tempo do drand, PM §7.1); o T é rede de segurança.")
+
+    titulo("13. Cortes de energia no teste de aceite (zero 'selo sem bloco' em N cortes)")
+    print("Com zero falhas em N cortes sorteados na janela gravação do bloco -> selo, o limite superior")
+    print("unilateral de 95% da chance de 'selo sem bloco' por corte é p_sup = 1 - 0,05^(1/N).")
+    for Nc in (10, 30, 60, 100):
+        ps = 1 - 0.05 ** (1 / Nc)
+        print(f"  N = {Nc:3d}: p_sup = {ps:.3f}; se a coleta tiver 5 cortes reais (exemplo), "
+              f"P(algum selo sem bloco) <= {1 - (1 - ps) ** 5:.3f}")
+    print("  O teste não prova p = 0: a proteção é o fsync(bloco) + fsync(diretório) e a cópia")
+    print("  redundante antes do selo (PM §7.1 item 3); o teste confere que o código faz isso.")
 
 
 if __name__ == "__main__":
