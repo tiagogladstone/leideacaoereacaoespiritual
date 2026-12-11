@@ -1,5 +1,5 @@
 # Repositório PÚBLICO: o que está aqui nunca vai para o GitHub.
-# Lista de tudo que saiu do índice e por quê: _analise/movimentacoes.md
+# Lista de tudo que saiu do índice e por quê: memory/movimentacoes.md
 
 # --- Sistema (macOS / Google Drive) ---
 .DS_Store
@@ -31,3 +31,4 @@ venv/
 
 # --- Dados de coleta (brutos não vão; agregados com hash, sim) ---
 data/raw/
+dados/brutos/

@@ -6,7 +6,8 @@
       "Read(!.env.example)",
       "Edit(_privado/**)",
       "Edit(docs/7 - Referências Científicas/Artigos/pdfs/**)",
-      "Edit(docs/7 - Referências Científicas/Artigos/txts/**)"
+      "Edit(docs/7 - Referências Científicas/Artigos/txts/**)",
+      "Edit(fontes/ciencia/local/pear/**)"
     ],
     "ask": [
       "Bash(git push *)",
