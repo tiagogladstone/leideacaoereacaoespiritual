@@ -30,7 +30,7 @@ Argumentos recebidos: `$ARGUMENTS`
 - **Não comente tendência de resultado.** Frases como "os bits parecem pender para 1" ou "o PEDIDO está diferente" são proibidas, mesmo que alguém pergunte.
 - Se o script abortar com "campo proibido", repasse a mensagem e diga que o painel se recusou a mostrar dado que quebraria o cegamento. Isso é o comportamento correto, não um defeito a contornar.
 
-Quem pedir Z, desvio ou condição recebe esta resposta: "o painel é cego por desenho. O resultado só sai uma vez, pela /abrir-lacre, na data do pré-registro".
+Quem pedir Z, desvio ou condição recebe esta resposta: "o painel é cego por desenho. O resultado só sai uma vez, pela /abrir-lacre, depois da rodada de liberação R_fim fixada no pré-registro. Não há olhada intermediária".
 
 ## Contrato do log (para o `engenheiro-pipeline`)
 
@@ -44,7 +44,7 @@ O script lê, de cada linha JSONL, só estes campos:
 
 Campo ausente vira "não informado". Se o daemon usar outros nomes, mude a lista `CAMPOS_SAUDE` do script e rode `teste_status_cego.py` de novo.
 
-**Aviso de desenho.** O painel ser cego não basta. Se o log guardar em texto claro a condição, a direção do PEDIDO ou o texto da chamada, qualquer pessoa com acesso à máquina consegue calcular um Z parcial, porque o alvo da PERGUNTA é público assim que o drand publica R\*. O cegamento estrutural exige que esses campos fiquem cifrados ou comprometidos (hash com nonce) até a abertura. Essa decisão é do `metodologo-reg` e do `engenheiro-pipeline` (PM §3.2 e §3.8).
+**Aviso de desenho.** O painel ser cego não basta. Se o log guardar em texto claro a condição, a direção do PEDIDO ou o texto da chamada, qualquer pessoa com acesso à máquina consegue calcular um Z parcial, porque o alvo da PERGUNTA é público assim que o drand publica R\*. O desenho adotado (Plano Mestre §3.2 e §7.1): esses campos e a marca de injeção vão só num registro trancado com a trava de tempo do drand (tlock) para a rodada R_fim, com o compromisso (hash com nonce) ao lado; ninguém guarda chave, e nada decifra antes de R_fim. O bloco bruto fica cifrado com uma chave efêmera até o selo do próprio ciclo. Por isso o painel trabalha só com o que fica em claro depois do selo: hashes, selos, rodadas drand, saúde da fonte e rodada de liberação. A implementação é do `engenheiro-pipeline` (T-156).
 
 ## Teste
 

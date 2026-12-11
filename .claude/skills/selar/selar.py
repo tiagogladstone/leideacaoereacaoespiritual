@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TIPOS = {"pre-registro", "script-analise", "parametros", "banco-chamadas",
-         "hash-semente", "hash-chave-injecao", "manifesto-lacre", "relatorio", "teste", "outro"}
+         "hash-semente", "manifesto-lacre", "relatorio", "teste", "outro"}
 ZERO = "0" * 64
 
 
@@ -42,7 +42,7 @@ def caminho_relativo(arquivo, raiz):
     try:
         return str(a.relative_to(raiz)), True
     except ValueError:
-        # Fora do repositório (ex.: semente num pendrive): grava só o nome, nunca o caminho absoluto.
+        # Fora do repositório (ex.: semente do braço PRNG fora do projeto): grava só o nome, nunca o caminho absoluto.
         return a.name, False
 
 
