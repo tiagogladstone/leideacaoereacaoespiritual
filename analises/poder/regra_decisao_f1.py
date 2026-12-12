@@ -61,12 +61,16 @@ Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
 
-Parâmetros: a fonte única é config/parametros-porteiro.json (T-054). O dicionário PARAM
-abaixo permanece só para reproduzir a saída gravada em regra_decisao_f1.saida.txt (inclui
-chaves que só servem às contas deste script, como dias_escala_reduzida e o kappa_hat
-fictício do caso S3). O config/validar_parametros.py lê este PARAM pelo ast, sem rodar o
-script, e o confere contra o arquivo de parâmetros a cada execução; um valor divergente
-reprova a validação.
+Parâmetros (estado em 12/dez/2026; a versão é a gravada no próprio arquivo): a fonte única
+é config/parametros-porteiro.json (T-054). O dicionário PARAM abaixo fica só para reproduzir
+a saída gravada em regra_decisao_f1.saida.txt. Das 22 chaves, 20 têm lugar no arquivo de
+parâmetros (MAPA_PARAM em config/validar_parametros.py; o comentário de cada linha dá o bloco
+e o status lá) e 2 só servem às contas deste script (PARAM_SO_SCRIPT: dias_escala_reduzida e
+o kappa_hat FICTÍCIO do caso S3; o kappa_hat real é calibracao.kappa_hat, medido na T-060).
+O config/validar_parametros.py lê este PARAM pelo ast, sem rodar o script, e confere as 20
+chaves contra o arquivo a cada execução; um valor divergente, ou uma chave nova sem lugar no
+MAPA_PARAM ou no PARAM_SO_SCRIPT, reprova a validação. Mudou um valor no arquivo de
+parâmetros? Mude aqui também e rode o script de novo para regravar a saída.
 """
 import math
 import random
@@ -77,28 +81,28 @@ SEMENTE = 20261211
 RAPIDO = "--rapido" in sys.argv
 
 PARAM = {
-    "n_bits_por_ciclo": 10**6,          # PM §3.2 passo 4
-    "ciclos_por_dia": 1440,             # PM §3.2 (1 por minuto, 24 h)
-    "fracao_primario": 0.60,            # PM §3.3 (PEDIDO 30% + PERGUNTA 30%)
-    "fracao_silencio": 0.25,            # PM §3.3
-    "fracao_prng": 0.15,                # PM §3.3
-    "dias_coleta": 10,                  # PM §3.6 / §3.10
-    "dias_escala_reduzida": 1,          # só teste da estatística em amostra menor (§3, §4); a F1 não tem olhada
-    "fracao_injetada": 0.02,            # PM §3.8
-    "eps_injecao": 2e-4,                # PM §3.8
-    "c_final": 2.576,                   # PM §3.6 (rodada 5, sem olhada): menor c com 3 casas e P(Z >= c) <= alfa
-    "alfa": 0.005,                      # PM §3.6
-    "eps_fracasso": 1.5e-5,             # PM §3.9
-    "eps_pear": 1e-4,                   # PM cabeçalho (referência PEAR)
-    "eps_portreg": 1e-5,                # PM cabeçalho (referência PortREG)
-    "n_exp_nulos_exame": 5000,          # T-157 / SKILL.md de /exame-de-admissao
-    "fracao_teto_desvios": 0.01,        # PM §3.6 (regra das lacunas); proposta do metodologo-reg, dono decide (T-054)
-    "fracao_teto_perdas": 0.05,         # PM §3.6 (qualquer causa); proposta do metodologo-reg, dono decide (T-054)
-    "fracao_pedido": 0.30,              # PM §3.3
-    "fracao_marcados_pedido": 0.04,     # PM §3.8 / §7.1 item 2
-    "kappa_hat": 1.0,                   # valor FICTÍCIO do caso S3; no real vem da T-060
-    "limiar_T_preditivo": 3.0,          # PM §3.9 (rodada 4): |T| >= 3 -> Inválido; proposta do auditor-de-sinal, adotada pelo lead
-    "teto_lacre_sem_sorteio": 5,        # PM §3.9 (rodada 5): ciclos com lacre e sem registro de sorteio; proposta do metodologo-reg (§14), dono decide (T-054)
+    "n_bits_por_ciclo": 10**6,          # PM §3.2 passo 4; ciclo.n_bits_por_ciclo (decidido)
+    "ciclos_por_dia": 1440,             # PM §3.2 (1 por minuto, 24 h); ciclo.ciclos_por_dia (decidido)
+    "fracao_primario": 0.60,            # PM §3.3 (PEDIDO 30% + PERGUNTA 30%); bracos.fracao_primario (decidido)
+    "fracao_silencio": 0.25,            # PM §3.3; bracos.fracao_silencio (decidido)
+    "fracao_prng": 0.15,                # PM §3.3; bracos.fracao_prng (decidido)
+    "dias_coleta": 10,                  # PM §3.6 / §3.10; calendario.dias_coleta (decidido)
+    "dias_escala_reduzida": 1,          # só deste script (PARAM_SO_SCRIPT): teste da estatística em amostra menor (§3, §4); a F1 não tem olhada
+    "fracao_injetada": 0.02,            # PM §3.8; tamanho.fracao_injetada (decidido)
+    "eps_injecao": 2e-4,                # PM §3.8; injecao.eps_injecao (decidido)
+    "c_final": 2.576,                   # PM §3.6 (rodada 5, sem olhada): menor c com 3 casas e P(Z >= c) <= alfa; regra_decisao.c_final (decidido)
+    "alfa": 0.005,                      # PM §3.6; regra_decisao.alfa (decidido)
+    "eps_fracasso": 1.5e-5,             # PM §3.9; regra_decisao.eps_fracasso (decidido)
+    "eps_pear": 1e-4,                   # PM cabeçalho (referência PEAR); referencias_eps.eps_pear (decidido)
+    "eps_portreg": 1e-5,                # PM cabeçalho (referência PortREG); referencias_eps.eps_portreg (decidido)
+    "n_exp_nulos_exame": 5000,          # PM §3.8, T-157; exame_de_admissao.n_exp_nulos_exame (decidido)
+    "fracao_teto_desvios": 0.01,        # PM §3.6 (regra das lacunas); tetos_perdas.fracao_teto_desvios (proposto; o dono decide, T-054)
+    "fracao_teto_perdas": 0.05,         # PM §3.6 (qualquer causa); tetos_perdas.fracao_teto_perdas (proposto; o dono decide, T-054)
+    "fracao_pedido": 0.30,              # PM §3.3; bracos.fracao_pedido (decidido)
+    "fracao_marcados_pedido": 0.04,     # PM §3.8 / §7.1 item 2; bracos.fracao_marcados_pedido (decidido; igual a injecao.fracao_marcados_pedido)
+    "kappa_hat": 1.0,                   # só deste script (PARAM_SO_SCRIPT): valor FICTÍCIO do caso S3; o real é calibracao.kappa_hat (T-060)
+    "limiar_T_preditivo": 3.0,          # PM §3.9 (rodada 4): |T| >= 3 -> Inválido; portao_validade.limiar_T_preditivo (decidido)
+    "teto_lacre_sem_sorteio": 5,        # PM §3.9 (rodada 5): ciclos com lacre e sem registro de sorteio (§14); tetos_perdas.teto_lacre_sem_sorteio (proposto; o dono decide, T-054)
 }
 
 # Rodada 3: contagens absolutas, sem arredondamento a escolher depois.
