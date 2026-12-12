@@ -2,6 +2,14 @@
 
 > Uma entrada por sessão, com a mais recente no topo: data, o que foi feito e os commits.
 
+## 12/dez/2026: T-054, fonte única de parâmetros (rodadas 1 a 7)
+
+- **`cfd8cc1`:** `config/parametros-porteiro.json`, `config/validar_parametros.py`, `analises/poder/criterios_calibracao.py`. Rodada 1 "com ressalvas"; drand quicknet conferido em 4 relays.
+- **Rodada 5 bloqueada:** o exame aceitava comando livre e podia certificar o hash de um analisador e rodar outro.
+- **`26d8c1d` (rodadas 6 e 7):** exame roda a cópia dos bytes hasheados com `python -I` e ambiente mínimo; `/selar` só sela o arquivo de parâmetros com `--tipo parametros` e sem `--raiz`; `/abrir-lacre` exige selo de parâmetros anterior à coleta e analisador fixado por hash; travas de texto com histórico em `config/travas-historico.jsonl`; autocorrelação na coleta com tetos calculados.
+- **Testes:** validador 0 erros (55 itens não decididos; 198/198 mutações reprovadas); `--pre-selo` reprova com 96, como deve; selar 14/14; abrir-lacre 57 verificações em 22 casos; exame 55/55; `criterios_calibracao` reproduz a saída gravada.
+- **Rodada 7: "com ressalvas"**, nenhum bloqueante. As 6 ressalvas estão em `pendentes.md` e são pré-requisito do selo (T-073).
+
 ## 11/dez/2026 (noite): arquivos de disco, decisões em aberto e push
 
 - O dono moveu os TXT/PDF do PEAR para `fontes/ciencia/local/pear/` e os contatos para `_privado/`. O lead conferiu os 10 TXT, os 10 PDF e o `check-ignore`, e removeu as pastas antigas vazias.
