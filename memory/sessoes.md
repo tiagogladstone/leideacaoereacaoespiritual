@@ -2,6 +2,14 @@
 
 > Uma entrada por sessão, com a mais recente no topo: data, o que foi feito e os commits.
 
+## 12/dez/2026 (noite): S1 parcial e revisão do desenho pela T.R.I.
+
+- **Decisões:** T-034/T-035 e T-042 aprovadas. T-036, T-037 e T-039 suspensas até o desenho novo (ver `decisoes.md`).
+- **Achado:** a F1 de sala vazia testa o que a T.R.I. diz que não funcionaria. A comparação do dono com a transformada Z (um "ponto que vai ao infinito") não está escrita em lugar nenhum do repositório.
+- **`/time-saberes` (8 áreas), duas perguntas:** sintonia e pico; energia sexual canalizada. Sínteses gravadas em `pesquisa/intersecoes/` com data de 12/dez.
+- **Apresentações HTML locais** em `plano/apresentacao/`: `o-interfone-com-o-outro-lado.html` (16 slides) e `o-que-o-time-encontrou.html` (14 slides, sem transições).
+- Sem código e sem testes nesta sessão.
+
 ## 12/dez/2026 (tarde): retrato real e faxina
 
 - **Retrato:** pastas organizadas e o mapa do `CLAUDE.md` bate com o disco. O projeto está na F0: não há código de coleta (daemon, drand, leitor do microfone). A `main` pública ainda expõe os contatos de terceiros e os PDFs/TXTs do PEAR no topo, e não há PR aberto da `reestruturacao`.
