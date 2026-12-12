@@ -155,7 +155,7 @@ Recomendação de cada uma em PM §9.
 | T-047 | `/time-saberes` com 6 ou 8 áreas | P1 | T-034 | dono | Decisão registrada (executa em T-016) | PM §9 #15 |
 | T-048 | Licença: CC BY 4.0 para a documentação e MIT para o código (sugestão) | P1 | — | dono | Escolha registrada (executa em T-031) | pend; PM §9 #16; Mapa §5 |
 | T-049 | Limpeza do histórico público (contatos e PDFs nos commits antigos): `git filter-repo` e push forçado na `main`, executados pelo dono, mais pedido de remoção ao suporte do GitHub | P2 | — | dono | Decisão registrada; se "sim", histórico reescrito e conferido | pend; CC §4.1; Mapa §5 |
-| T-050 | Revisar e fazer o merge da `reestruturacao` na `main` pelo GitHub | P0 | T-033 | dono | Merge feito | pend itens 1 e 4 |
+| T-050 | **[feito, 12/dez/2026: PR #1 mesclado na `main`, merge commit 9587083, por autorização do dono sem revisão linha a linha]** Revisar e fazer o merge da `reestruturacao` na `main` pelo GitHub | P0 | T-033 | dono | Merge feito | pend itens 1 e 4 |
 | T-051 | Mover o repositório para fora do Google Drive (risco de corromper o `.git`) | P3 | — | dono | Decisão registrada | CC §4.5 |
 | T-052 | `_privado/`: negar só a edição (como hoje) ou também a leitura | P3 | — | dono | Decisão registrada; `settings.json` ajustado se mudar | CC §1.2 |
 | T-053 | Toolchain do firmware (`arduino-cli` ou PlatformIO). Fica congelada junto com o REG; só volta se a F5 pedir o hardware | P3 | T-038 | dono | Decisão registrada | pend; PR §7.3 |

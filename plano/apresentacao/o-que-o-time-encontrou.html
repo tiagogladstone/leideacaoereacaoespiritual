@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que o time encontrou</title>
+<style>
+:root {
+  --noite: #131A33;
+  --noite2: #212B4D;
+  --creme: #F6F1E6;
+  --creme2: #EDE4D0;
+  --papel: #FFFCF5;
+  --ouro: #E8B44C;
+  --azul: #8DB8E8;
+  --azulesc: #2C5F9E;
+  --tinta: #1B2240;
+  --suave: #4A5068;
+  --claro: #C9D3EA;
+  --ourotx: #8A5A08;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 96px 128px 150px;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: 'Avenir Next','Segoe UI',Verdana,sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+section.escuro { background: var(--noite); color: var(--creme); }
+section.ouro { background: var(--ouro); color: var(--tinta); }
+
+h1 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 104px; font-weight: 600; line-height: 1.04; margin: 0; }
+h2 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 58px; font-weight: 600; line-height: 1.08; margin: 0; }
+h3 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 36px; font-weight: 600; line-height: 1.15; margin: 0; }
+p { font-size: 30px; line-height: 1.35; margin: 0; }
+
+.topo { display: flex; flex-direction: column; gap: 12px; }
+.olho { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ourotx); }
+.escuro .olho { color: var(--ouro); }
+.ouro .olho { color: var(--tinta); }
+
+.txt { font-size: 30px; line-height: 1.35; color: var(--suave); }
+.escuro .txt { color: var(--claro); }
+.grande { font-size: 38px; line-height: 1.3; font-weight: 600; }
+.ouro .grande { color: var(--tinta); }
+.forte { color: var(--tinta); font-weight: 700; }
+.escuro .forte { color: var(--creme); }
+
+.fonte { position: absolute; left: 128px; bottom: 56px; width: 1560px; font-size: 24px; line-height: 1.3; color: var(--suave); }
+.escuro .fonte { color: var(--claro); }
+.ouro .fonte { color: var(--tinta); }
+
+.selo { align-self: flex-start; font-size: 26px; font-weight: 700; padding: 10px 26px; border-radius: 40px; background: var(--ouro); color: var(--tinta); }
+.selo-azul { background: var(--azul); color: var(--tinta); }
+.selo-tinta { background: var(--tinta); color: var(--creme); }
+
+.card { background: var(--papel); border-radius: 28px; padding: 30px 34px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 24px rgba(27, 34, 64, 0.08); }
+.escuro .card { background: var(--noite2); box-shadow: none; }
+.card-ouro { background: var(--ouro) !important; }
+.card-ouro .txt { color: var(--tinta); }
+.linha { display: flex; gap: 28px; }
+.linha .card { flex: 1; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+.icone { width: 60px; height: 60px; color: var(--azulesc); display: block; flex-shrink: 0; }
+.escuro .icone { color: var(--ouro); }
+
+.num { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 80px; font-weight: 600; line-height: 1; color: var(--ourotx); }
+.escuro .num { color: var(--ouro); }
+.citacao { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 72px; font-weight: 600; line-height: 1.1; }
+
+.capa { justify-content: center; padding: 128px 128px 160px; }
+.capa-linha { display: flex; align-items: center; gap: 56px; }
+.capa-texto { width: 1100px; display: flex; flex-direction: column; gap: 32px; }
+.capa-sub { font-size: 34px; line-height: 1.3; color: var(--claro); }
+.centro { justify-content: center; }
+
+/* lista numerada */
+.itens { display: flex; flex-direction: column; gap: 20px; }
+.item { display: flex; gap: 26px; align-items: center; background: var(--papel); border-radius: 24px; padding: 18px 30px; box-shadow: 0 6px 24px rgba(27, 34, 64, 0.08); }
+.escuro .item { background: var(--noite2); box-shadow: none; }
+.bola { width: 60px; height: 60px; border-radius: 30px; background: var(--ouro); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 32px; font-weight: 600; color: var(--tinta); }
+.item p { font-size: 32px; line-height: 1.25; }
+
+/* tabelas */
+table { border-collapse: separate; border-spacing: 0 10px; width: 100%; }
+th { text-align: left; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: var(--ourotx); padding: 0 24px 4px; }
+.escuro th { color: var(--ouro); }
+td { background: var(--papel); font-size: 28px; line-height: 1.25; padding: 14px 24px; color: var(--tinta); vertical-align: middle; }
+.escuro td { background: var(--noite2); color: var(--creme); }
+td:first-child { border-radius: 20px 0 0 20px; font-weight: 700; }
+td:last-child { border-radius: 0 20px 20px 0; }
+tr.dest td { background: var(--ouro); color: var(--tinta); }
+.tab-p td { font-size: 25px; padding: 9px 22px; }
+.tab-p th { font-size: 22px; }
+td.s { color: var(--suave); }
+.escuro td.s { color: var(--claro); }
+tr.dest td.s { color: var(--tinta); }
+
+.seta { width: 72px; height: 36px; align-self: center; background: var(--ouro); clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); flex: 0 0 72px; }
+.chips { display: flex; gap: 20px; align-items: center; }
+.chip { font-size: 28px; font-weight: 700; padding: 16px 28px; border-radius: 40px; background: var(--noite); color: var(--creme); }
+.chip-ouro { background: var(--ouro); color: var(--tinta); }
+.escuro .chip { background: var(--noite2); }
+.escuro .chip-ouro { background: var(--ouro); }
+.faixa { background: var(--creme2); border-radius: 28px; padding: 24px 32px; }
+.escuro .faixa { background: var(--noite2); }
+.rotulo { font-size: 24px; color: var(--suave); text-align: center; }
+.escuro .rotulo { color: var(--claro); }
+
+/* runtime */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1024; font-family: 'Avenir Next','Segoe UI',Verdana,sans-serif; }
+#palco { position: absolute; left: 50%; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--noite); overflow: hidden; }
+section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+section.ativo { display: flex; }
+.nota { display: none; }
+#contador { position: absolute; right: 40px; bottom: 20px; z-index: 5; font-size: 22px; font-weight: 700; padding: 4px 18px; border-radius: 30px; background: rgba(19,26,51,0.78); color: var(--creme); }
+#progresso { position: absolute; left: 0; bottom: 0; height: 8px; background: var(--ouro); z-index: 5; }
+#dica { position: absolute; left: 40px; top: 18px; z-index: 5; font-size: 20px; padding: 4px 16px; border-radius: 30px; background: rgba(19,26,51,0.78); color: var(--claro); display: none; pointer-events: none; }
+#dica.ver { display: block; }
+#notas { position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; overflow: auto; background: #FFFCF5; color: #1B2240; border-top: 6px solid var(--ouro); padding: 14px 4vw; font-size: clamp(16px, 2.1vh, 24px); line-height: 1.45; display: none; z-index: 10; }
+#notas b { color: var(--ourotx); }
+body.com-notas #notas { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-Lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-Star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 9 21 9.8 16.4 14.1 17.7 20.5 12 17.3 6.3 20.5 7.6 14.1 3 9.8 9.2 9"/></symbol>
+<symbol id="i-Users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.8 0 4.8 1.8 4.8 4.5"/></symbol>
+<symbol id="i-Search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-Home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-Warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v5"/><circle cx="12" cy="17.5" r="0.6"/></symbol>
+<symbol id="i-Activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+<symbol id="i-Link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+<symbol id="i-CheckCircle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/></symbol>
+<symbol id="i-Clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+<symbol id="i-Lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-Door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="0.8"/></symbol>
+</defs></svg>
+<div id="palco">
+
+<!-- 1 -->
+<section id="capa" lang="pt-BR" class="escuro capa">
+<div class="capa-linha">
+<div class="capa-texto">
+<p class="olho">Time de saberes · 12 de dezembro de 2026</p>
+<h1>O que o time encontrou</h1>
+<p class="capa-sub">Sintonia, o “polo” e o que testar.</p>
+<p class="txt" style="font-size:28px">A pergunta feita ao time: que condições de sintonia a religião, a espiritualidade e a ciência apontam para a comunicação com não encarnados, e que fator variar para procurar um pico?</p>
+<p class="selo">Hipótese em teste · nenhum dado coletado</p>
+</div>
+<svg width="460" height="460" viewBox="0 0 460 460" aria-label="Curva com um pico dourado no meio">
+<path d="M20 380 L440 380" stroke="#C9D3EA" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+<path d="M20 20 L20 380" stroke="#C9D3EA" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+<path d="M30 370 C140 370 160 90 230 90 C300 90 320 370 440 370" fill="none" stroke="#8DB8E8" stroke-width="12" stroke-linecap="round"/>
+<circle cx="230" cy="90" r="22" fill="#E8B44C"/>
+</svg>
+</div>
+<p class="fonte">Síntese do time de saberes: espiritismo, oriente, abraâmico, esoterismo, pesquisa psíquica, ciência, mente-e-cérebro e sinal-e-método</p>
+<aside class="nota">Esta apresentação conta o que oito áreas de estudo trouxeram sobre uma pergunta sua: existe uma condição de sintonia, um ponto em que o efeito dispara? Tudo aqui é hipótese e proposta. Nada foi medido ainda.</aside>
+</section>
+
+<!-- 2 -->
+<section id="resposta" lang="pt-BR">
+<div class="topo">
+<p class="olho">Resposta curta</p>
+<h2>Ninguém dá o ponto do pico. Teste o descanso primeiro.</h2>
+</div>
+<div class="itens">
+<div class="item"><div class="bola">1</div><p>Nenhuma fonte dá um ponto onde o efeito dispara. O pico é <span class="forte">ideia sua</span>: testável, nunca achado.</p></div>
+<div class="item"><div class="bola">2</div><p>Quase todas dizem: precisa de uma <span class="forte">pessoa viva preparada</span> no circuito.</p></div>
+<div class="item"><div class="bola">3</div><p>O polo não está no aparelho. Se existir, está no <span class="forte">operador ou no ritmo</span>.</p></div>
+<div class="item"><div class="bola">4</div><p>Primeiro fator a testar: o <span class="forte">descanso entre as chamadas</span>.</p></div>
+<div class="item"><div class="bola">5</div><p>Escrever antes o que conta como <span class="forte">“não achei”</span>.</p></div>
+</div>
+<p class="fonte">Síntese do time de saberes, 12/12/2026 (8 áreas). Cada ponto vem detalhado nos próximos slides.</p>
+<aside class="nota">Se você só ler um slide, leia este. Cinco ideias: o pico é ideia sua e não um achado das fontes; as tradições pedem uma pessoa viva no meio; o polo provavelmente está na pessoa e não na máquina; o primeiro teste é o descanso; e antes de testar a gente escreve o que significaria não achar nada.</aside>
+</section>
+
+<!-- 3 -->
+<section id="metafora" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">Achado 1</p>
+<h2>“Sintonia” é metáfora: nenhuma fonte dá um número</h2>
+</div>
+<table>
+<tr><th style="width:360px">Palavra</th><th>O que as fontes dizem</th></tr>
+<tr><td>Sintonia</td><td>Kardec não usa. Só aparece no índice da edição FEB. A palavra dele é “afinidade”.</td></tr>
+<tr><td>Ressonância</td><td>Zero vezes em Kardec.</td></tr>
+<tr><td>Vibração</td><td>No Kybalion (atribuído a Atkinson) é metáfora.</td></tr>
+<tr class="dest"><td>“Hz” da T.R.I.</td><td>Sem fonte em nenhuma área. Vem do Kybalion e do Novo Pensamento, de onde a T.R.I. herda: concordância circular.</td></tr>
+</table>
+<p class="grande">Então “sintonia” precisa virar algo que se mede, não ficar como palavra bonita.</p>
+<p class="fonte">Fontes: Kardec, O Livro dos Médiuns (índice da edição FEB); Kybalion (Atkinson); docs/1-teoria/teoria-da-ressonancia-intencional.md. Ligação com a T.R.I. = [INTERPRETAÇÃO]</p>
+<aside class="nota">Você usa “sintonia” e “ressonância”. O time foi procurar essas palavras nas fontes e quase não achou. Kardec fala de afinidade. A frequência em Hz da T.R.I. não tem apoio em nenhuma área: ela vem de uma linha de livros (Kybalion, Novo Pensamento) que a própria T.R.I. já tinha lido. Isso é um círculo: a ideia se apoia na fonte de onde veio. Por isso a sintonia tem que ser transformada em algo medível.</aside>
+</section>
+
+<!-- 4 -->
+<section id="vivo" lang="pt-BR">
+<div class="topo">
+<p class="olho">Convergência nº 1</p>
+<h2>Quatro tradições dizem: precisa de uma pessoa viva</h2>
+</div>
+<div class="grade2">
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Users"/></svg><h3>Espiritismo</h3><p class="txt">Kardec: a comunicação pede “uma ou muitas pessoas dotadas de especial aptidão”.</p></div>
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Star"/></svg><h3>Swedenborg</h3><p class="txt">O espírito fala “só a partir da memória do homem”.</p></div>
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Lightbulb"/></svg><h3>Budismo</h3><p class="txt">Depende do estado de quem recebe.</p></div>
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Door"/></svg><h3>Bíblia</h3><p class="txt">O Urim só funciona com o sacerdote.</p></div>
+</div>
+<div class="card card-ouro"><p class="grande">Consequência: pelas fontes, a F1 de sala vazia deve dar nulo. Isso é o controle. Escrever antes.</p></div>
+<p class="fonte">Fontes: Kardec, LM 61 e 74-XIV; Swedenborg, Céu e Inferno n. 256 (“only from the man’s memory”); Budismo, AN 10.177 e DN 2; Bíblia, Ed 2:63</p>
+<aside class="nota">Quatro tradições que não se copiam entre si dizem a mesma coisa: o contato passa por alguém vivo e preparado. Se isso vale, uma sala vazia com o aparelho ligado não deveria mostrar nada. Isso é bom: vira o nosso controle. Se a sala vazia mostrar efeito, o defeito é do aparelho.</aside>
+</section>
+
+<!-- 5 -->
+<section id="alvo" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">O outro lado da moeda</p>
+<h2>Se passa pelo vivo, o conteúdo pode vir do vivo</h2>
+</div>
+<div class="linha">
+<div class="card"><h3>Kardec</h3><p class="txt">O fluido pode ser tirado de pessoas “sem que o suspeitem”.</p></div>
+<div class="card"><h3>Sidgwick</h3><p class="txt">Atribuir tudo aos vivos, até haver prova em contrário.</p></div>
+</div>
+<p class="grande">A solução que as áreas pedem: um alvo que ninguém presente conhece.</p>
+<div class="chips">
+<p class="chip chip-ouro">Alvo sorteado por máquina (drand)</p>
+<div class="seta" aria-hidden="true"></div>
+<p class="chip">Lacrado</p>
+<div class="seta" aria-hidden="true"></div>
+<p class="chip">Ninguém na sala conhece</p>
+</div>
+<div class="card card-ouro"><p class="txt" style="font-size:32px">Se o desvio seguir o alvo, e não a intenção do operador, é pista de fonte independente. É o critério de Kardec: “contra e apesar dessa vontade”.</p></div>
+<p class="fonte">Fontes: Kardec, LM 74-XV, LM 143 e LM 74-XVIII; Sidgwick (pesquisa psíquica). Uso no projeto = [INTERPRETAÇÃO]</p>
+<aside class="nota">O risco do outro lado: se o contato passa por uma pessoa, a informação pode estar na cabeça dela, sem que ela perceba. Para separar, o alvo é sorteado por uma máquina e lacrado, de modo que ninguém na sala sabe qual é. Se o aparelho desviar na direção do alvo, e não na direção do que o operador queria, aí há uma pista de algo independente do operador. Ainda é só pista.</aside>
+</section>
+
+<!-- 6 -->
+<section id="outros" lang="pt-BR">
+<div class="topo">
+<p class="olho">O que mais as fontes dizem</p>
+<h2>As fontes pedem quietude, descanso e vínculo; a medida é fraca ou nula</h2>
+</div>
+<table class="tab-p">
+<tr><th style="width:310px">Condição</th><th style="width:690px">O que as fontes dizem</th><th>O que foi medido</th></tr>
+<tr><td>Quietude</td><td class="s">Kardec LM 62 (“obrigatório”), 1 Rs 19:12, DN 2</td><td class="s">Maier 2018, 12.571 pessoas, relaxamento: nulo</td></tr>
+<tr class="dest"><td>Sessão curta e repouso</td><td class="s">Kardec LM 221 (“fadiga que se repara pelo repouso”), LM 204 (sessões de 10 a 15 min)</td><td class="s">PEAR: efeito maior na 1ª série e caindo. Único “pico” medido em REG</td></tr>
+<tr><td>Vínculo afetivo</td><td class="s">Kardec LM 331, Swedenborg n. 193</td><td class="s">PEAR “7×” em pares, mas na tabela formal dupla ≈ indivíduo; caiu sob cegamento (Freire 2022)</td></tr>
+<tr><td>Não forçar quem responde</td><td class="s">Kardec LM 318, 1 Sm 28:6</td><td class="s">Sem medida</td></tr>
+</table>
+<p class="fonte">Fontes: Kardec, O Livro dos Médiuns (números citados); Maier et al. 2018; PEAR (docs/4-referencias/1 - PEAR (Princeton).md); Freire 2022; Bíblia (1 Rs, 1 Sm); Budismo (DN 2)</p>
+<aside class="nota">Quatro condições aparecem nas tradições. Duas têm alguma medida: o relaxamento foi testado em 12 mil pessoas e deu nulo; o PEAR relatou efeito maior no começo e depois caindo, que é o único “pico” já visto num gerador como o nosso. O vínculo afetivo parece forte nos pares do PEAR, mas na tabela formal não difere do indivíduo e sumiu quando se tapou quem sabia o quê.</aside>
+</section>
+
+<!-- 7 -->
+<section id="meio" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">O “ótimo no meio”</p>
+<h2>Várias fontes dizem: o melhor fica no meio</h2>
+</div>
+<div class="linha" style="align-items:stretch">
+<div class="card" style="flex:1.5">
+<h3>Nem de menos, nem demais</h3>
+<p class="txt"><span class="forte">Gita 6.16-17:</span> nem jejum demais, nem banquete demais.</p>
+<p class="txt"><span class="forte">Pfungst, Clever Hans, 1911:</span> tensão média funcionava melhor.</p>
+<p class="txt"><span class="forte">Plutarco, sobre Delfos:</span> alma “ardente demais” apaga a inspiração; a Pítia como “instrumento bem afinado”.</p>
+</div>
+<div class="card" style="flex:1; align-items:center; justify-content:center">
+<svg width="400" height="260" viewBox="0 0 400 260" aria-label="Curva em forma de U invertido">
+<path d="M20 230 L380 230" stroke="#C9D3EA" stroke-width="3" opacity="0.6"/>
+<path d="M30 225 C110 225 130 40 200 40 C270 40 290 225 370 225" fill="none" stroke="#8DB8E8" stroke-width="10" stroke-linecap="round"/>
+<circle cx="200" cy="40" r="14" fill="#E8B44C"/>
+</svg>
+<p class="rotulo">intensidade (pouca · média · muita)</p>
+</div>
+</div>
+<div class="card card-ouro"><p class="txt" style="font-size:32px">Contra Atkinson: “quanto mais forte e longo o pensamento, maior o efeito”. As duas ideias dão previsões diferentes, e dá para testar.</p></div>
+<p class="fonte">Fontes: Bhagavad Gita 6.16-17; Pfungst 1911; Plutarco (lido da internet, ainda não conferido no acervo); Atkinson. Ligação com o projeto = [INTERPRETAÇÃO]</p>
+<aside class="nota">Três fontes bem diferentes, de épocas diferentes, dizem que o melhor é o meio-termo. Uma linha oposta, a de Atkinson, diz que quanto mais forte, melhor. Como as duas dão previsões diferentes, o experimento consegue escolher entre elas. Atenção: a citação de Plutarco foi lida na internet e ainda não foi conferida no acervo do projeto.</aside>
+</section>
+
+<!-- 8 -->
+<section id="polo" lang="pt-BR">
+<div class="topo">
+<p class="olho">A sua analogia do polo (transformada Z)</p>
+<h2>O aparelho não tem polo. Se existir, está em quem usa.</h2>
+</div>
+<div class="linha">
+<div class="card" style="align-items:center">
+<h3>Sintonia = pico</h3>
+<svg width="520" height="230" viewBox="0 0 520 230" aria-label="Curva com pico">
+<path d="M20 205 L500 205" stroke="#4A5068" stroke-width="3"/>
+<path d="M30 200 C150 200 190 40 260 40 C330 40 370 200 490 200" fill="none" stroke="#2C5F9E" stroke-width="9" stroke-linecap="round"/>
+<circle cx="260" cy="40" r="13" fill="#E8B44C"/>
+</svg>
+<p class="rotulo">efeito × ritmo da intenção</p>
+</div>
+<div class="card" style="align-items:center">
+<h3>A fonte se cansa = queda</h3>
+<svg width="520" height="230" viewBox="0 0 520 230" aria-label="Curva que cai com o uso">
+<path d="M20 205 L500 205" stroke="#4A5068" stroke-width="3"/>
+<path d="M30 40 C110 150 220 190 490 198" fill="none" stroke="#2C5F9E" stroke-width="9" stroke-linecap="round"/>
+<circle cx="30" cy="40" r="13" fill="#E8B44C"/>
+</svg>
+<p class="rotulo">efeito × tempo de uso</p>
+</div>
+</div>
+<div class="grade2">
+<div class="card"><p class="txt">O gerador é um comparador <span class="forte">sem memória</span>: não tem polo.</p></div>
+<div class="card"><p class="txt">“Ganho infinito” não é sensibilidade infinita: amplifica sinal <span class="forte">e ruído</span>.</p></div>
+<div class="card card-ouro" style="grid-column: 1 / span 2"><p class="txt" style="font-size:30px">Polo real no aparelho daria saída sem entrada, com a sala vazia. Isso seria <span class="forte" style="color:var(--tinta)">defeito</span>. É o primeiro teste, e é barato.</p></div>
+</div>
+<p class="fonte">Tradução de engenharia da analogia do dono com a transformada Z. Ligação com a T.R.I. = [INTERPRETAÇÃO]; testável: sim (a sala vazia refuta)</p>
+<aside class="nota">Na sua linguagem: “a fonte se cansa” é uma queda com o uso, o que na engenharia chamamos de polo real. “Sintonia” seria um pico num certo ritmo. Mas o nosso gerador só compara um valor com um limite, não guarda nada do passado, então ele mesmo não tem polo. Se tivesse, daria resposta sem ninguém usando, e isso seria um defeito. Por isso, se o polo existir, estaria na pessoa ou no protocolo.</aside>
+</section>
+
+<!-- 9 -->
+<section id="delfos" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">O precedente mais próximo</p>
+<h2>Delfos testava a prontidão antes de consultar</h2>
+</div>
+<div class="linha">
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-CheckCircle"/></svg><h3>Teste antes</h3><p class="txt">Sem o tremor da vítima, nem chamavam a Pítia.</p></div>
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Activity"/></svg><h3>Força que oscilava</h3><p class="txt">“Períodos de fraqueza e força.”</p></div>
+<div class="card"><svg class="icone" aria-hidden="true"><use href="#i-Warning"/></svg><h3>Forçar deu errado</h3><p class="txt">Resposta confusa; a Pítia morreu dias depois (caso único relatado).</p></div>
+</div>
+<div class="card card-ouro">
+<h3>Regra de engenharia (proposta)</h3>
+<p class="txt" style="font-size:32px">O portão de prontidão é externo e anterior, não usa os bits da sessão, e a sessão cancelada fica registrada.</p>
+</div>
+<p class="fonte">Fonte: Plutarco, sobre Delfos (lido da internet, ainda não conferido no acervo); relato = “relatado por terceiros”. A regra é [INTERPRETAÇÃO]</p>
+<aside class="nota">Delfos é o caso histórico mais parecido com “ligar quando está sintonizado”. Antes de consultar, havia um teste. A força variava. E quando forçaram, a resposta foi ruim. Para o nosso experimento, a lição de engenharia é: se houver um portão de prontidão, ele não pode usar os próprios dados da sessão, senão a gente escolhe os momentos bons depois de ver o resultado, e isso fabrica efeito.</aside>
+</section>
+
+<!-- 10 -->
+<section id="fatores" lang="pt-BR" style="padding-top:80px">
+<div class="topo">
+<p class="olho">Os fatores para testar</p>
+<h2>Oito fatores; dois vão na frente</h2>
+</div>
+<table class="tab-p">
+<tr><th style="width:430px">Fator</th><th style="width:600px">O que varia</th><th>O que derrubaria (rascunho)</th></tr>
+<tr><td>F1 · Presença de vivo</td><td class="s">sala vazia × operador × médium</td><td class="s">efeito na sala vazia = defeito</td></tr>
+<tr class="dest"><td>F2 · Descanso ⭐ 1º</td><td class="s">intervalo sorteado entre as chamadas</td><td class="s">mesmo efeito com qualquer intervalo</td></tr>
+<tr><td>F3 · Ritmo da intenção</td><td class="s">3 a 5 períodos (o “polo”)</td><td class="s">nenhum ritmo se destaca</td></tr>
+<tr class="dest"><td>F4 · Intensidade ⭐ 2º</td><td class="s">relaxada × moderada × máxima</td><td class="s">nulo nos três níveis</td></tr>
+<tr><td>F5 · Respiração ou música</td><td class="s">respiração guiada ou música no fone</td><td class="s">igual ao silêncio</td></tr>
+<tr><td>F6 · Vínculo</td><td class="s">com laço afetivo × sem</td><td class="s">sem diferença, com cegamento</td></tr>
+<tr><td>F7 · Multilimiar</td><td class="s">vários limiares (diagnóstico grátis)</td><td class="s">não separa empurrão físico de efeito orientado ao alvo</td></tr>
+<tr><td>F8 · Após uma morte</td><td class="s">janela com alvo combinado em vida</td><td class="s">nada acima do acaso na janela</td></tr>
+</table>
+<p class="fonte">Síntese do time de saberes. F8 é o único desenho que isola não encarnados: lento e com cuidado ético. Coluna da direita = redação provisória, a fechar pelo metodólogo.</p>
+<aside class="nota">Esta é a lista de “botões” que o time sugere girar. Cada linha diz o que muda e o que faria a ideia cair. As duas estrelas são as primeiras sugestões: descanso e intensidade. A coluna da direita é um rascunho: o metodólogo vai escrever o critério definitivo antes de qualquer coleta. A F8 é a única que realmente isola quem não está encarnado, mas é lenta e exige cuidado com as pessoas envolvidas.</aside>
+</section>
+
+<!-- 11 -->
+<section id="descanso" lang="pt-BR">
+<div class="topo">
+<p class="olho">Por que o descanso vem primeiro</p>
+<h2>É de graça e testa a frase da própria T.R.I.</h2>
+</div>
+<div class="itens">
+<div class="item"><svg class="icone" aria-hidden="true"><use href="#i-Lightbulb"/></svg><p>Testa a sua frase: <span class="forte">“a fonte se cansa”</span>.</p></div>
+<div class="item"><svg class="icone" aria-hidden="true"><use href="#i-Link"/></svg><p>Kardec descreve a <span class="forte">mesma forma</span>: fadiga que o repouso repara.</p></div>
+<div class="item"><svg class="icone" aria-hidden="true"><use href="#i-Home"/></svg><p>Roda dentro da F1, <span class="forte">sem ninguém na sala</span> e sem custo.</p></div>
+<div class="item"><svg class="icone" aria-hidden="true"><use href="#i-Clock"/></svg><p>Basta <span class="forte">sortear o intervalo</span> entre os ciclos.</p></div>
+</div>
+<div class="card card-ouro"><p class="txt" style="font-size:30px"><span class="forte" style="color:var(--tinta)">Ressalva escrita antes:</span> se não houver efeito nenhum no total, esse teste não diz nada. Não pode virar desculpa.</p></div>
+<p class="fonte">Fontes: docs/1-teoria/lei-de-acao-e-reacao.md, linhas 22-25; Kardec, LM 221</p>
+<aside class="nota">O descanso é o melhor primeiro teste por quatro motivos: é a sua própria ideia; Kardec descreve algo parecido; roda junto com a sala vazia sem gastar nada extra; e só exige sortear o tempo de pausa entre uma chamada e outra. A ressalva importante: se o aparelho não mostrar nenhum efeito no total, não dá para dizer que o descanso “não importou”. Isso ficaria como desculpa, e a regra do projeto proíbe desculpa depois do fato.</aside>
+</section>
+
+<!-- 12 -->
+<section id="intensidade" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">Por que a intensidade vem em 2º</p>
+<h2>Dois autores dão previsões opostas. Dá para escolher.</h2>
+</div>
+<div class="linha">
+<div class="card"><h3>Se crescer até o máximo</h3><p class="txt">Cai Plutarco (o “ótimo no meio”).</p></div>
+<div class="card"><h3>Se o pico for no meio</h3><p class="txt">Cai Atkinson (“mais forte, maior o efeito”).</p></div>
+<div class="card"><h3>Se der nulo nos três níveis</h3><p class="txt">Caem os dois.</p></div>
+</div>
+<div class="card card-ouro"><p class="grande">É o único fator com duas previsões rivais claras.</p></div>
+<p class="fonte">Fontes: Plutarco sobre Delfos (não conferido no acervo); Atkinson. Os três cenários são lógica de desenho, ainda sem número. Proposta a decidir</p>
+<aside class="nota">A intensidade é o fator onde duas ideias disputam de forma limpa. Se a resposta subir até o máximo, a ideia do meio-termo cai. Se o melhor ficar no meio, cai a ideia de que mais força é melhor. Se nada aparecer em nenhum nível, as duas ficam sem apoio. Em qualquer caso, aprendemos algo.</aside>
+</section>
+
+<!-- 13 -->
+<section id="alertas" lang="pt-BR">
+<div class="topo">
+<p class="olho">Dois alertas</p>
+<h2>Cuidado com o convite, e com a desculpa</h2>
+</div>
+<div class="linha" style="align-items:stretch">
+<div class="card">
+<svg class="icone" aria-hidden="true"><use href="#i-Warning"/></svg>
+<h3>a) Ambiente de convite</h3>
+<p class="txt">Criar um “ambiente de convite” para mortos é o que a tradição cristã proíbe (Dt 18:11; Catecismo §2116). Blavatsky e Swedenborg também desaconselham: “abre a porta a qualquer um”.</p>
+<p class="txt">Preparar pessoas para o paranormal faz ouvir mais vozes no ruído (Nees e Phillips 2015). O braço de convite precisa de controle.</p>
+<p class="txt"><span class="forte">A intenção de um vivo sobre o gerador, sem invocar ninguém, fica fora da proibição.</span></p>
+</div>
+<div class="card">
+<svg class="icone" aria-hidden="true"><use href="#i-Clock"/></svg>
+<h3>b) “Ninguém atendeu” tem 2 mil anos</h3>
+<p class="txt">DN 23: Pāyāsi pediu a moribundos que voltassem. Ninguém voltou. O monge explicou o nulo <span class="forte">depois</span>.</p>
+<p class="txt">Por isso o critério de fracasso vem <span class="forte">antes</span> da coleta.</p>
+</div>
+</div>
+<p class="fonte">Fontes: Dt 18:11; Catecismo da Igreja Católica §2116; Blavatsky; Swedenborg; Nees e Phillips 2015; Budismo, DN 23</p>
+<aside class="nota">Primeiro alerta, de respeito e de método: um ambiente feito para convidar os mortos é justamente o que a tradição cristã proíbe, e outras tradições desaconselham. Além disso, preparar as pessoas para o paranormal faz elas “ouvirem” mais no ruído. Já a intenção de um vivo sobre o aparelho, sem chamar ninguém, não cai nessa proibição. Segundo alerta: explicar o resultado nulo depois de saber o resultado é um truque antigo. Por isso o critério de fracasso é escrito antes.</aside>
+</section>
+
+<!-- 14 -->
+<section id="proposta" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">Próximos passos</p>
+<h2>A proposta, em cinco passos</h2>
+<p class="selo">PROPOSTA · a decidir pelo dono</p>
+</div>
+<div class="itens">
+<div class="item"><div class="bola">1</div><p>Você escreve a comparação X→Z, sabendo que o polo deve estar no operador ou no ritmo.</p></div>
+<div class="item"><div class="bola">2</div><p>O metodólogo redesenha a F1: sala vazia como controle e descanso sorteado entre chamadas. Teste do aparelho sem ninguém, procurando pico no sinal bruto.</p></div>
+<div class="item"><div class="bola">3</div><p>Depois: pessoa preparada × sala vazia, com alvo lacrado que ninguém conhece, e intensidade em 3 níveis.</p></div>
+<div class="item"><div class="bola">4</div><p>Tudo escrito e selado antes da coleta.</p></div>
+<div class="item"><div class="bola">5</div><p>Fonte, máquina e gerador só depois do desenho novo.</p></div>
+</div>
+<p class="fonte">Síntese do time de saberes, 12/12/2026. Hipótese é hipótese: se ninguém atender, isso também é resposta, e se publica.</p>
+<aside class="nota">Esta é uma proposta, não uma decisão. A ordem: você escreve a sua comparação com a transformada Z; o metodólogo redesenha a primeira fase com a sala vazia como controle e o descanso sorteado; só depois entra a pessoa preparada com o alvo lacrado e os três níveis de intensidade. Tudo é escrito e selado antes de coletar. As escolhas de fonte, máquina e gerador ficam para depois do desenho novo. Quem decide é você.</aside>
+</section>
+
+<div id="dica">← → ou clique: avançar · F: tela cheia · N: notas</div>
+<div id="contador"></div>
+<div id="progresso"></div>
+</div>
+<div id="notas" aria-live="polite"></div>
+<script>
+(function () {
+  var palco = document.getElementById('palco');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#palco > section'));
+  var contador = document.getElementById('contador');
+  var prog = document.getElementById('progresso');
+  var notas = document.getElementById('notas');
+  var dica = document.getElementById('dica');
+  var idx = 0;
+
+  function escala() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var hh = document.body.classList.contains('com-notas') ? h * 0.74 : h;
+    var k = Math.min(w / 1920, hh / 1080);
+    palco.style.transform = 'translateX(' + (-960 * k) + 'px) scale(' + k + ')';
+  }
+
+  function mostra(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === idx); });
+    contador.textContent = (idx + 1) + ' / ' + slides.length;
+    prog.style.width = ((idx + 1) / slides.length * 100) + '%';
+    var a = slides[idx].querySelector('aside.nota');
+    notas.innerHTML = '<b>Notas, slide ' + (idx + 1) + ':</b> ' + (a ? a.innerHTML : '(sem notas)');
+    notas.scrollTop = 0;
+    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) {}
+  }
+
+  function proximo() { if (idx < slides.length - 1) mostra(idx + 1); }
+  function anterior() { if (idx > 0) mostra(idx - 1); }
+  function tela() {
+    var d = document, el = d.documentElement;
+    if (!d.fullscreenElement && !d.webkitFullscreenElement) {
+      (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+    } else {
+      (d.exitFullscreen || d.webkitExitFullscreen || function () {}).call(d);
+    }
+  }
+  function alternaNotas() { document.body.classList.toggle('com-notas'); escala(); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); proximo(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') { e.preventDefault(); anterior(); }
+    else if (k === 'Home') { mostra(0); }
+    else if (k === 'End') { mostra(slides.length - 1); }
+    else if (k === 'f' || k === 'F') { tela(); }
+    else if (k === 'n' || k === 'N') { alternaNotas(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (notas.contains(e.target)) return;
+    if (e.clientX < window.innerWidth * 0.2) anterior(); else proximo();
+  });
+
+  var tx = null, ty = null, moveu = false;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; moveu = false; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { moveu = true; if (dx < 0) proximo(); else anterior(); }
+    tx = null;
+  }, { passive: true });
+  document.addEventListener('click', function (e) { if (moveu) { e.stopImmediatePropagation(); moveu = false; } }, true);
+
+  window.addEventListener('resize', escala);
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  escala();
+  mostra(isNaN(h) ? 0 : h - 1);
+  dica.classList.add('ver');
+  setTimeout(function () { dica.classList.remove('ver'); }, 5000);
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,31 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 12/dez/2026 (noite): S1, primeiras decisões e revisão do desenho pela T.R.I.
+
+- **T-034 e T-035, aprovadas pelo dono.** O Plano Mestre e o backlog são a base do trabalho. O nulo se publica, e "a contraparte não quis" não explica um nulo depois do fato.
+- **T-042, aprovada pelo dono:** o cegamento é pela trava de tempo do drand (tlock), sem guardião de chave. Confirma o desenho de 11/dez.
+- **Não repetir o caminho do PEAR (dono).** A F1, como está no PM (sala vazia, sem humano, 1 ciclo por minuto, 24 h por dia, nada sintonizado), testa a versão "a vontade basta". Pela própria T.R.I., essa versão não deveria funcionar:
+  - em `I = V × F`, o F é alto com médium e ambiente preparado (`docs/1-teoria/teoria-da-ressonancia-intencional.md:27-34`);
+  - a teoria diz que "a fonte se cansa" (`docs/1-teoria/lei-de-acao-e-reacao.md:22-25`).
+
+  Por quê: um nulo na F1 atual não refutaria a T.R.I. A F1 será redesenhada para testar uma previsão da T.R.I. fixada antes da coleta.
+- **Suspensas até o desenho novo:** a T-036 (fonte), a T-039 (máquina) e a T-037 (TrueRNG). O dono não quer usar o computador pessoal 24 h por dia. O kit com máquina dedicada, TrueRNG, nobreak, cabo de rede e 2º disco ficou como **proposta**, sem decisão e sem compra.
+- **Insumo do `/time-saberes` (8 áreas):** `pesquisa/intersecoes/2026-12-12 - sintonia, polo e fatores para o REG.md`.
+  - Nenhuma fonte dá um "pico" com valor.
+  - Quatro tradições independentes pedem um vivo preparado no circuito, e por elas a sala vazia é o controle.
+  - O "polo" da analogia do dono com a transformada Z não está no aparelho; se existir, está no operador ou no protocolo.
+  - Primeiro fator sugerido: o intervalo de descanso entre as chamadas, sorteado (testa a frase "a fonte se cansa").
+  - Segundo fator: a intensidade da intenção em 3 níveis.
+  - Uma 2ª pergunta (energia sexual canalizada) está em `pesquisa/intersecoes/2026-12-12 - energia sexual canalizada e o REG.md`. Nenhuma área a sustenta como mecanismo. O teste barato é a dupla com vínculo contra o indivíduo.
+
+## 12/dez/2026: merge da `reestruturacao` na `main` (T-050)
+
+- **Decidido pelo dono:** atualizar a `main` com o estado atual, sem revisão linha a linha ("não tem como eu revisar, pode atualizar o projeto como está agora").
+- O lead abriu o PR #1 e o mesclou pelo GitHub com merge commit (9587083), preservando os 41 commits. Nada de push direto nem forçado na `main`.
+- Por quê: a `main` pública ainda mostrava os contatos de terceiros e os PDFs/TXTs no topo. Depois do merge, conferido com `git ls-tree`: 0 contatos, 0 PDFs.
+- Continua pendente a T-049: esses arquivos seguem no histórico antigo, e só o dono executa a limpeza.
+
 ## 11/dez/2026 (noite): token do GitHub isolado neste repositório
 
 - **Decidido pelo dono, com a recomendação do `claude-code-specialist`.** O token é fine-grained e só alcança este repositório: Contents e Pull requests em Read and write, Metadata em Read-only, validade de 90 dias (até 11/mar/2027).
