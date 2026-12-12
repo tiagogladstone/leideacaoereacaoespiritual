@@ -1,0 +1,6 @@
+#!/bin/bash
+# gh com o token restrito deste repositório (GH_TOKEN_REPO do .env da raiz). Nunca imprime o token.
+raiz="$(git rev-parse --path-format=absolute --git-common-dir)/.." || exit 1
+tok=$(sed -n 's/^GH_TOKEN_REPO=//p' "$raiz/.env")
+[ -n "$tok" ] || { echo "GH_TOKEN_REPO vazio ou ausente no .env" >&2; exit 1; }
+GH_TOKEN="$tok" exec gh "$@"

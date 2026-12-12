@@ -1,0 +1,573 @@
+{
+  "versao": "0.6.0",
+  "_sobre": {
+    "experimento": "F1, Interfone v0: o Porteiro com microfone (plano/plano-mestre.md §3)",
+    "nota": "Fonte única dos parâmetros do Porteiro (T-054; regra 7 do CLAUDE.md). O daemon, o analisador, o exame de admissão, a /status-cego e a /abrir-lacre leem daqui; nenhum número de protocolo vive solto no código. Este arquivo é selado com /selar --tipo parametros antes da coleta e não muda depois disso. Qualquer mudança antes do selo sobe a versão e passa de novo por config/validar_parametros.py; depois do selo, nenhuma mudança: a F2 terá arquivo e versão próprios.",
+    "status_possiveis": {
+      "decidido": "está no Plano Mestre aprovado pelo auditor-de-sinal (rodada 5 da auditoria do S3, 11/dez/2026), ou é uma conferência que o Plano Mestre manda fazer antes do selo, já feita, com a fonte citada no _fonte do bloco",
+      "proposto": "proposta do metodologo-reg; falta o dono aprovar antes do selo",
+      "pendente_verificacao": "precisa ser conferido antes de selar",
+      "definido_no_selo": "só se conhece no dia; o campo traz a regra de cálculo"
+    },
+    "convencao": "Cada bloco tem _fonte e _status. Quando um campo do bloco tem status diferente do bloco, ele aparece em _status_por_campo. Os nomes das chaves numéricas repetem os do dicionário PARAM de analises/poder/regra_decisao_f1.py sempre que existem lá; as chaves que só servem às contas do script (dias_escala_reduzida, kappa_hat fictício do caso S3) não entram aqui, e o validador confere o PARAM contra este arquivo. Só os campos sem '_' no nome valem como regra; _nota e _fonte são comentário e não decidem nada.",
+    "travas": "Rodada 6: a trava é estrutural, não uma lista de palavras. O validador guarda a impressão digital (SHA-256 do texto normalizado: Unicode NFC, espaços colapsados, JSON canônico) de TODO campo sem '_' de todo bloco, qualquer que seja o status (proposto, pendente_verificacao ou decidido), salvo os valores do dia (so_no_dia), que têm checagem de formato; guarda também o status de cada bloco e campo e o conjunto de chaves de cada bloco (TRAVAS_TEXTO, STATUS_REF e CHAVES_REF no validador). Qualquer mudança de texto ou valor, de status, ou um campo ou bloco a mais ou a menos reprova até que alguém rode python3 config/validar_parametros.py --imprimir-travas --motivo \"...\". Esse comando exige o motivo, grava um registro encadeado em config/travas-historico.jsonl (versionado: data, versão, SHA-256 do arquivo, motivo e, para cada campo mudado, as impressões antiga e nova e o texto novo) e imprime as travas novas para colar no validador; o validador reprova se as travas coladas não forem as do último registro do histórico, se a última linha do histórico não for a colada (HISTORICO_CABECA) ou se a cadeia estiver quebrada. O limite declarado: quem roda o --imprimir-travas consegue trocar o texto; o que a trava garante é que a troca fica registrada, com motivo, e aparece no diff. Assim toda troca de texto aparece no git e no parecer do auditor-de-sinal antes do selo (T-073). As checagens de sentido (seção 3 do validador) continuam valendo com ou sem as travas, com mensagem própria; a lista de palavras de exceção ou exclusão (BANIDAS) virou só aviso: ela não pega sinônimos e não é garantia de nada.",
+    "so_no_dia": "Só estes campos podem ficar como definido_no_selo, porque o valor só existe no dia (calibração, datas, hashes e comandos): calibracao.kappa_hat, h_min_por_bit, autocorrelacao_d_entre_ciclos e rho_lag1_ic_sup; injecao_valores.k_inj e eps_inj; calendario_datas.inicio_coleta_unix e fim_coleta_unix; trava_de_tempo.rodada_liberacao; persistencia.caminho_log; banco_chamadas.sha256_banco; exame_de_admissao_comandos.arquivo_simulador, sha256_simulador, arquivo_analisador e sha256_analisador (comando_simulador e comando_analisador saíram na rodada 6: as chamadas são fixas, campos chamada_simulador e chamada_analisador). Todo o resto, inclusive as regras de cálculo desses campos, tem de estar como decidido (e travado) para o selo; a lista também vive no validador (SO_NO_DIA). A rodada_alvo.prova_do_horario_do_selo saiu da lista na rodada 4: é o método da T-149, não um valor do dia. Quando preenchidos, o validador confere o formato: inicio_coleta_unix inteiro em [2026-12-01, 2028-01-01) e coerente com fim_coleta_unix e rodada_liberacao pela fórmula da gênese; sha256_* em hex minúsculo de 64; k_inj inteiro igual a round(200 * sqrt(max(1, kappa_hat))); arquivo_simulador e arquivo_analisador caminhos relativos dentro do repositório, terminados em .py, e sha256_simulador e sha256_analisador iguais ao SHA-256 desses arquivos no disco.",
+    "dono_do_arquivo": "metodologo-reg",
+    "validador": "python3 config/validar_parametros.py (consistência; reprova mutações conhecidas, com e sem as travas, e exige que os controles positivos passem); python3 config/validar_parametros.py --pre-selo (nenhum null; todo campo decidido, salvo os de so_no_dia, que ficam definido_no_selo e preenchidos, com o SHA-256 do simulador e do analisador conferido no disco); --arquivo <caminho> valida outro caminho com as mesmas regras (o /selar usa --pre-selo --arquivo); --imprimir-travas --motivo \"...\" (só sobre config/parametros-porteiro.json) grava o registro em config/travas-historico.jsonl e imprime as travas novas. O /selar --tipo parametros já roda o --pre-selo sozinho e recusa selar se ele falhar (nada é gravado), sem flag para pular; e o selar.py recusa qualquer outro tipo para config/parametros-porteiro.json ou para arquivo com o conteúdo de um arquivo de parâmetros (rodada 4). Em aberto: a /abrir-lacre ainda não exige um selo tipo parametros com o mesmo SHA-256 do manifesto (pedido ao analista-reg)"
+  },
+
+  "ciclo": {
+    "_fonte": "plano/plano-mestre.md §3.2 passos 1 a 5; analises/poder/regra_decisao_f1.py (PARAM)",
+    "_status": "decidido",
+    "duracao_s": 60,
+    "ciclos_por_dia": 1440,
+    "n_bits_por_ciclo": 1000000,
+    "taxa_amostragem_hz": 48000,
+    "bit_usado": "LSB de cada amostra do microfone",
+    "mascara_xor": {
+      "regra": "x_i = b_i XOR m_i, com m_i = 1 nas posições pares contando de 0 (máscara 1010...)",
+      "fase_primeiro_bit": 1,
+      "gravada": false,
+      "quem_calcula": "o analisador, a partir do bloco bruto selado; nenhum arquivo XOR é gravado nem lido"
+    },
+    "ordem_do_ciclo": [
+      "lacre: número do ciclo, R0 (última rodada drand publicada) e hora, com fsync do log",
+      "sorteio com os.urandom antes de abrir o áudio; registro trancado (tlock para R_fim) e compromisso SHA-256(registro || nonce) no log, com fsync",
+      "chamada do banco congelado só na memória do daemon durante a geração",
+      "geração do bloco bruto na memória; injetor no bit bruto (só PEDIDO marcado)",
+      "bloco bruto cifrado com chave efêmera, gravado com fsync do arquivo e do diretório, mais cópia redundante noutro dispositivo físico",
+      "selo num único registro: SHA-256 do bruto, health tests, registro de fim de ciclo (tlock) e chave efêmera em claro; fsync do log; cabeça da cadeia ao OpenTimestamps",
+      "tudo antes do horário de R*"
+    ]
+  },
+
+  "rodada_alvo": {
+    "_fonte": "plano/plano-mestre.md §3.2 passo 1 e regra automática de rejeição; plano/backlog.md T-149; frescor de R0 e orçamento: conta própria em config/validar_parametros.py",
+    "_status": "pendente_verificacao",
+    "_status_por_campo": {
+      "horario_rodada": "decidido",
+      "rejeicao_automatica": "decidido",
+      "max_idade_R0_s": "proposto",
+      "regra_frescor_R0": "proposto",
+      "prova_do_horario_do_selo": "pendente_verificacao"
+    },
+    "_nota": "O PM fixa R* = R0 + 20, e o validador trava esse valor; a T-149 [crítico] pode mudar o deslocamento, porque o OpenTimestamps não prova 'selo antes de R*' com precisão de 60 s. Não selar antes de a T-149 decidir o carimbo. prova_do_horario_do_selo (rodada 4 da revisão do arquivo) deixou de ser 'definido_no_selo': é o método da T-149, não um valor do dia, e precisa estar decidido e travado antes do selo. O campo traz o que o método precisa provar e o critério de aceite; o método escolhido entra em 'metodo'. Frescor de R0 (proposta, rodada 1 da revisão do arquivo): o orçamento do ciclo supõe R0 recente; com R0 velho a janela até R* encolhe e, com mais de ~60 s, R* já estaria publicado na geração. Proposta: idade máxima de 5 s (um período de 3 s mais 2 s de folga para a publicação e a rede), a conferir com a latência medida na T-058.",
+    "deslocamento_R_estrela": 20,
+    "horario_rodada": "horario(r) = trava_de_tempo.genese_unix + (r - 1) * trava_de_tempo.periodo_s",
+    "rejeicao_automatica": "o placar descarta todo ciclo cujo selo não seja anterior a horario(R*)",
+    "max_idade_R0_s": 5,
+    "regra_frescor_R0": "antes do lacre, o daemon confere hora_local - horario(R0) <= max_idade_R0_s, com R0 de assinatura verificada; se não, não lacra nem sorteia, grava um registro 'R0 velho' com a hora e o slot vira perda, contada como desvio (salvo falta da rodada no registro público do drand). Com isso, horario(R*) - lacre >= deslocamento_R_estrela * periodo_s - max_idade_R0_s",
+    "prova_do_horario_do_selo": {
+      "metodo": null,
+      "o_que_precisa_provar": "que cada selo (o registro de selo e a cabeça da cadeia que o contém) já existia antes de horario(R*) do seu ciclo, de um jeito que um terceiro confira depois da coleta sem confiar no operador, no daemon nem no relógio da máquina",
+      "criterio_aceite": [
+        "precisão documentada em fonte citada (norma, especificação ou medida própria da T-149): o atraso entre o selo e o horário do carimbo mais a incerteza declarada do carimbo fica abaixo de deslocamento_R_estrela * periodo_s - max_idade_R0_s - prazo_cifragem_fim_ciclo_s (15 s com os valores atuais), ou deslocamento_R_estrela aumenta até isso valer",
+        "verificável por terceiro com ferramenta pública e sem chave nem servidor sob controle do projeto; a hipótese de confiança que sobrar (por exemplo, uma autoridade de tempo RFC 3161) fica escrita no pré-registro",
+        "o teste com atraso forçado da T-058 tira do placar todos os ciclos selados tarde e nenhum selado no prazo",
+        "a regra rodada_alvo.rejeicao_automatica é conferida na abertura com esse carimbo, por script que não importa o analisador",
+        "parecer do auditor-de-sinal sobre o método antes de ele passar a decidido"
+      ]
+    }
+  },
+
+  "fonte_de_bits": {
+    "_fonte": "plano/plano-mestre.md §1.2, §3.2 passo 4, §3.5, §3.10, §7 risco 7",
+    "_status": "decidido",
+    "primaria": "microfone embutido do Mac, LSB a 48 kHz",
+    "plano_b": "sensor da webcam no escuro, se a calibração (T-060) reprovar o microfone",
+    "proibido_como_fonte": "ANU (só para sorteios)",
+    "sem_som_de_saida": true,
+    "fase_de_teste_do_pipeline": "os.urandom (T-056), nunca na coleta"
+  },
+
+  "bracos": {
+    "_fonte": "plano/plano-mestre.md §3.3 e §7.1 item 2; analises/poder/regra_decisao_f1.py (PARAM)",
+    "_status": "decidido",
+    "fracoes": {
+      "PEDIDO": 0.30,
+      "PERGUNTA": 0.30,
+      "SILENCIO": 0.25,
+      "PRNG": 0.15
+    },
+    "fracao_primario": 0.60,
+    "fracao_silencio": 0.25,
+    "fracao_prng": 0.15,
+    "fracao_pedido": 0.30,
+    "bracos_primarios": ["PEDIDO", "PERGUNTA"],
+    "gerador_do_sorteio": "os.urandom, no início de cada ciclo, antes de abrir o stream de áudio; nunca refeito",
+    "o_que_se_sorteia": ["condicao", "direcao (PEDIDO e SILENCIO) ou polaridade (PERGUNTA)", "id do texto do banco", "marca de injeção (só PEDIDO)", "nonce do compromisso (PM §7.1 item 3)", "semente e subtipo do PRNG (só PRNG; proposto, bloco bracos_detalhe)", "N oficial do S4 (ciclos com chamada; proposto, bloco secundarias)"],
+    "fracao_marcados_pedido": 0.04
+  },
+
+  "bracos_detalhe": {
+    "_fonte": "plano/plano-mestre.md §3.3 linha PRNG (só diz 'PRNG com semente comprometida' e 'alvo como em PEDIDO e PERGUNTA'); proposta do metodologo-reg, 11/dez/2026",
+    "_status": "proposto",
+    "_nota": "O PM não fixa o algoritmo do PRNG nem como o braço PRNG escolhe entre alvo de PEDIDO e de PERGUNTA. Proposta abaixo; o engenheiro-pipeline pode pedir outra, desde que antes do selo.",
+    "prng_algoritmo": "SHAKE-256 (hashlib) da semente do ciclo, truncado em n_bits_por_ciclo",
+    "prng_semente_bytes": 32,
+    "prng_semente_origem": "os.urandom no sorteio do ciclo; vai dentro do registro trancado (liberado em R_fim), e a abertura confere bloco == SHAKE-256(semente)",
+    "prng_subtipo": "sorteado 50/50 entre alvo de PEDIDO (direção) e alvo de PERGUNTA (polaridade)",
+    "prng_fracao_subtipo_pedido": 0.5
+  },
+
+  "alvo": {
+    "_fonte": "plano/plano-mestre.md §3.3, §3.6 primeiro item, §3.8 teste de referência, §3.9 alvos conferidos",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "convencao_lsb": "proposto"
+    },
+    "s_valores": [1, -1],
+    "s_mais_1_significa": "maioria de 1 na saída XOR",
+    "PEDIDO": "s = direção pedida, sorteada pelo daemon e trancada no registro",
+    "PERGUNTA": "alvo_bit = LSB(randomness de R*) XOR polaridade; s = 2 * alvo_bit - 1. Polaridade 0: 'sim' = maioria de 1; polaridade 1: 'sim' = maioria de 0",
+    "SILENCIO": "direção sorteada e oculta, mesmo processamento",
+    "_nota": "convencao_lsb (rodada 4 da revisão do arquivo): o randomness passa a ser recalculado localmente a partir da assinatura, e o campo randomness do relay não é usado. Na quicknet (bls-unchained-g1-rfc9380), randomness = SHA-256(assinatura); a assinatura BLS é única para a rodada, então o valor recalculado também é. 'Invalida a rodada' quer dizer: aquela resposta não serve para nada. No lacre, R0 sem resposta válida segue a regra_frescor_R0 (não lacra e o slot vira perda). Na abertura, R* é público e permanente: busca-se outra resposta da mesma rodada, e sem nenhuma válida o alvo não se define, o que reprova o portão (alvos conferidos), sem tirar o ciclo do primário. Essa leitura é do metodologo-reg; o dono confirma antes do selo. Rodada 4, segunda parte: a rodada fica amarrada. Na quicknet (unchained), a mensagem assinada é o hash do número da rodada; se o código verificasse a assinatura com o campo round da resposta, ou buscasse /public/latest, uma resposta de outra rodada passaria na verificação e no recálculo. Rodada errada sistemática esconde sinal real (o s sai aleatório); escolha entre rodadas fabrica positivo. Rodada 6: o número da rodada verificada é sempre o que o próprio programa calculou antes de buscar (R_esperado), nunca o campo round da resposta; no esquema unchained a mensagem assinada é o SHA-256 do número da rodada em 8 bytes big-endian (a conferir pelo engenheiro-pipeline contra o código do drand ou do tlock-js antes do selo), e o randomness recalculado é o de R_esperado.",
+    "convencao_lsb": "em toda verificação de rodada (R0 no lacre, R* no alvo) o programa calcula antes o número da rodada esperada, R_esperado, busca a resposta por esse número (/public/{R_esperado}, nunca /public/latest) e verifica a assinatura BLS contra trava_de_tempo.chave_publica (a chave fixada, nunca buscada na rede) sobre a mensagem derivada de R_esperado; o campo round da resposta nunca entra na verificação nem em conta nenhuma, e resposta com round diferente de R_esperado é inválida; no lacre, R_esperado = R0 = a maior rodada r com horario(r) <= hora_local (rodada_alvo.horario_rodada), e sem resposta válida dela o daemon busca de novo a mesma rodada, sem trocar de número, até a regra_frescor_R0 decidir; no alvo, R_esperado = R* = R0 do registro de lacre + deslocamento_R_estrela, calculado pelo daemon e, na abertura, de novo pelo analisador e pela verificação independente; randomness = SHA-256(assinatura), recalculado localmente depois da verificação; o campo randomness vindo do relay nunca é usado direto; se ele divergir do recalculado, a resposta da rodada é inválida e não entra em nada (nem como R0 no lacre nem no alvo), e a divergência fica registrada; LSB = int(randomness_recalculado_hex, 16) & 1, ou seja, o bit menos significativo do último byte do valor de 32 bytes",
+    "verificacao_independente": "script separado, que não importa o analisador, recalcula R* e s de cada ciclo primário na abertura; qualquer divergência reprova o portão"
+  },
+
+  "calendario": {
+    "_fonte": "plano/plano-mestre.md §3.6 'Tamanho e fim da coleta' e regra das lacunas; §3.10",
+    "_status": "decidido",
+    "dias_coleta": 10,
+    "ciclos_calendario": 14400,
+    "sem_olhada_intermediaria": true,
+    "fim": "calendário fixo: a coleta termina no fim do dia 14 do cronograma, qualquer que seja o N; lacunas e blocos reprovados reduzem o N e não mudam as fronteiras"
+  },
+
+  "calendario_datas": {
+    "_fonte": "plano/plano-mestre.md §3.6, §3.10, §7.1 item 1; regra de cálculo do metodologo-reg",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "regra_inicio": "proposto",
+      "regra_fim": "proposto",
+      "regra_ciclo_k": "proposto",
+      "tolerancia_lacre_s": "proposto",
+      "regra_slot": "proposto"
+    },
+    "_nota": "Proposta de regra: o calendário é ancorado num instante Unix (UTC), sem fuso a interpretar depois. 'Fim do dia 14' = início do dia 5 + 10 x 86.400 s. A regra do slot (rodada 1 da revisão do arquivo) fixa como o ciclo do daemon corresponde ao ciclo do calendário, para que a contagem de perdas dos tetos não fique a critério de quem conta. Rodada 4: a regra diz agora, com todas as letras, que o primeiro lacre do slot nunca é trocado por outro; com 'último lacre' ou com um lacre posterior que substitui o anterior, quem visse algo do primeiro ciclo poderia refazê-lo. O validador reprova essas variantes pela checagem de sentido; qualquer outra mudança de redação, inclusive sinônimos (como um 'lacre de reposição' que vale como ciclo do slot), reprova pela trava de texto (TRAVAS_TEXTO no validador, rodada 6), que vale para todo campo; a lista de palavras de exceção só gera aviso. Formato do dia (rodada 4): inicio_coleta_unix inteiro, de 2026-12-01 (1796083200) a antes de 2028-01-01 (1830297600), e coerente com fim_coleta_unix e com trava_de_tempo.rodada_liberacao pela fórmula da gênese.",
+    "inicio_coleta_unix": null,
+    "fim_coleta_unix": null,
+    "regra_inicio": "instante do lacre do ciclo 0 do calendário = início do dia 5 do cronograma, fixado no pré-registro antes do selo",
+    "regra_fim": "fim_coleta_unix = inicio_coleta_unix + dias_coleta * 86400",
+    "regra_ciclo_k": "o ciclo do calendário k (k = 0 .. 14399) começa em t_k = inicio_coleta_unix + 60 * k",
+    "tolerancia_lacre_s": 5,
+    "regra_slot": "um ciclo por slot: o ciclo do slot k é o primeiro lacre com hora em [t_k, t_k + tolerancia_lacre_s], e esse primeiro lacre segue sendo o ciclo do slot, qualquer que seja o destino dele (selado, abandonado ou perdido): nenhum lacre posterior o substitui; um lacre fora dessa janela, um segundo lacre no mesmo slot ou um lacre a partir de fim_coleta_unix não entra no primário, no T, na V_SIL nem nas secundárias, e conta como desvio; o slot sem ciclo válido é perda; o lacre do slot k+1 só acontece depois do selo ou do abandono do ciclo k"
+  },
+
+  "tamanho": {
+    "_fonte": "plano/plano-mestre.md §3.6 e §3.8; analises/poder/regra_decisao_f1.saida.txt seção 1",
+    "_status": "decidido",
+    "ciclos_primarios_por_dia": 864,
+    "ciclos_primarios_planejados": 8640,
+    "fracao_injetada": 0.02,
+    "ciclos_injetados_esperados": 173,
+    "ciclos_primarios_sem_injecao": 8467,
+    "n_bits_planejado": 8640000000,
+    "n_bits_primario_sem_injecao": 8467000000,
+    "ciclos_silencio_planejados": 3600
+  },
+
+  "regra_decisao": {
+    "_fonte": "plano/plano-mestre.md §3.6 e §3.9; analises/poder/regra_decisao_f1.saida.txt seções 2, 3 e 6; memory/decisoes.md 11/dez/2026; conjuntos e ordem da V_TS: proposta do metodologo-reg na rodada 1 da revisão do arquivo",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "conjunto_S_V_rand_V_TS": "proposto",
+      "conjunto_V_SIL": "proposto",
+      "ordem_V_TS": "proposto"
+    },
+    "_nota": "Os três campos propostos fecham escolhas que o PM §3.6 deixa ao autor do analisador. Como a decisão sai do máximo das quatro variâncias, escolher um subconjunto de SILENCIO sem os d^2 altos baixaria a V_SIL quando é ela que domina, e uma ordem que separa vizinhos no tempo apagaria o que a V_TS existe para pegar.",
+    "conjunto_S_V_rand_V_TS": "os mesmos M ciclos para S, V_rand e V_TS: PEDIDO e PERGUNTA de fonte física, válidos pelas regras prévias fixadas no selo (selo anterior a horario(R*), assinatura drand verificada, health tests aprovados) e não injetados; M = número desses ciclos",
+    "conjunto_V_SIL": "todos os ciclos SILENCIO válidos pelas mesmas regras prévias do primário, sem nenhuma exclusão pelo valor de d; V_SIL = M * (média de d^2 nesses ciclos)",
+    "ordem_V_TS": "os M ciclos de S em ordem crescente do número do ciclo do calendário (k), sem preencher lacunas; S_j = soma sobre i de s_((i + j) mod M) * d_i, para j = 1 .. M-1",
+    "d_por_ciclo": "d = (uns - n/2) na saída XOR derivada do bruto, n = n_bits_por_ciclo",
+    "estatistica": "S = soma de s_i * d_i sobre os ciclos primários válidos e não injetados; Z_dec = S / sqrt(V_dec)",
+    "V_dec": "max(V_bin, V_SIL, V_rand, V_TS)",
+    "V_bin": "M * n / 4",
+    "V_SIL": "M * média de d^2 nos ciclos SILENCIO",
+    "V_rand": "soma de d_i^2 nos ciclos primários",
+    "V_TS": "média de S_k^2 sobre todos os deslocamentos circulares k = 1 .. M-1 da sequência de alvos",
+    "time_slides": "todos os deslocamentos circulares",
+    "p_empirico_decide": false,
+    "p_reportado": "1 - Phi(Z_dec)",
+    "teste": "unilateral",
+    "alfa": 0.005,
+    "c_final": 2.576,
+    "olhadas": 0,
+    "estimativa": "eps_hat = S / (M * n); EP = sqrt(V_dec) / (M * n)",
+    "z_eps_sup": 1.645,
+    "eps_sup": "eps_hat + z_eps_sup * EP (limite superior unilateral de 95%)",
+    "eps_fracasso": 1.5e-5
+  },
+
+  "zonas": {
+    "_fonte": "plano/plano-mestre.md §3.9, tabela de zonas",
+    "_status": "decidido",
+    "ordem": ["Invalido", "Sucesso", "Fracasso", "Inconclusivo"],
+    "Invalido": "portão de validade reprovado: Inválido (artefato) ou Inválido (desvio); nenhuma zona se aplica",
+    "Sucesso": "portão aprovado e Z_dec >= c_final",
+    "Fracasso": "portão aprovado, não é Sucesso, e eps_sup < eps_fracasso",
+    "Inconclusivo": "portão aprovado, nem Sucesso nem Fracasso",
+    "frase_obrigatoria": "um positivo não identifica o agente",
+    "publicacao": "todo resultado vai ao OSF, inclusive nulo e Inválido; um Sucesso sai rotulado 'não replicado'"
+  },
+
+  "referencias_eps": {
+    "_fonte": "plano/plano-mestre.md cabeçalho e §3.6 'Previsões e poder no fim'; analises/poder/regra_decisao_f1.saida.txt seção 5",
+    "_status": "decidido",
+    "eps_pear": 1e-4,
+    "eps_portreg": 1e-5
+  },
+
+  "calibracao": {
+    "_fonte": "plano/plano-mestre.md §3.6 (kappa; descarte preditivo com rho), §3.8, §3.9 tabela de chances (kappa até 4), §3.10 dias 2-3 ('se reprovar, passar para a webcam'), §7.1 'O que o cegamento não cobre'; plano/backlog.md T-060; critérios de aceite: conta própria em analises/poder/criterios_calibracao.py (saída em criterios_calibracao.saida.txt)",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "kappa_hat": "definido_no_selo",
+      "regra_kappa_hat": "decidido",
+      "h_min_por_bit": "definido_no_selo",
+      "regra_h_min": "proposto",
+      "autocorrelacao_d_entre_ciclos": "definido_no_selo",
+      "regra_autocorrelacao": "decidido",
+      "formato_autocorrelacao": "proposto",
+      "rho_lag1_ic_sup": "definido_no_selo",
+      "regra_rho_lag1_ic_sup": "proposto",
+      "kappa_min": "proposto",
+      "kappa_max": "proposto",
+      "rho_lag1_ic_sup_max": "proposto",
+      "rho_lags_2_10_ic_sup_max": "proposto",
+      "r2_previsao_lags_1_10_max": "proposto",
+      "regra_r2_previsao": "proposto",
+      "teste_compat_ar1": "proposto",
+      "alfa_compat_ar1": "proposto",
+      "h_min_por_bit_min": "proposto",
+      "criterio_reprovacao": "proposto"
+    },
+    "_nota": "Critérios de aceite fixados antes da medida (rodada 1 da revisão do arquivo). kappa_max = 4: as tabelas do PM vão até kappa = 4; com kappa 4 a F1 ainda cai em Fracasso com eps = 0 em 40% das vezes, com 6 em 30% e com 8 em 25% (criterios_calibracao.saida.txt, seção 1). kappa_min = 0,8: uma fonte ideal dá kappa_hat < 0,8 com chance 4e-9 num dia de calibração (seção 2); abaixo disso, a variância menor que a de uma fonte ideal indica processamento ou anticorrelação, ou seja, defeito. rho_lag1_ic_sup_max = 0,2: o PM §3.6 e §7.1 dizem que, com rho <= 0,2, o atacante que conhece o portão fica em alfa <= 0,010; com rho = 0,9 chega a ~0,079. h_min_por_bit_min: em aberto, sem número com fonte; decide-se com o dono antes da T-060. Rodada 2: lags 2 a 10 e memória longa. O critério do lag 1 deixava passar uma deriva com rho_1 baixo e soma alta. Proposta: IC superior de 95% de cada lag de 2 a 10 <= 0,2, e R^2 do melhor preditor linear com os lags 1 a 10 (Levinson-Durbin sobre as autocorrelações medidas) <= 0,04 = 0,2^2, a mesma força de previsão do AR(1) com rho = 0,2. Uma fonte ideal reprova por esses critérios com chance <= 9e-8 (lags) e 2,3e-8 (R^2) com um dia de calibração (criterios_calibracao.saida.txt, seção 3; Monte Carlo de 400 séries, semente 20261212, nenhuma reprovação). Limite que fica: com autocorrelação constante de 0,07 nos lags 1 a 10, a fonte passa (R^2 = 0,030) e o melhor preditor tem correlação 0,173, enquanto o d_prev do T só tem 0,07; um descarte feito com média móvel fica mais fraco que o AR(1) de rho = 0,2, mas escapa do T. Fechar essa porta pede um T com o preditor de lags 1 a 10, mudança no portão (decidido), que fica para o dono e o auditor-de-sinal. Compatibilidade com AR(1): Ljung-Box nos resíduos do AR(1) ajustado, lags 1 a 10 (9 graus de liberdade), alfa 0,01; ela só escolhe o modelo do exame (bloco exame_de_admissao), não reprova o microfone.",
+    "kappa_hat": null,
+    "regra_kappa_hat": "inflação da variância de d do microfone em relação a n/4, medida na calibração (T-060) e fixada no pré-registro antes do selo; não muda depois",
+    "h_min_por_bit": null,
+    "regra_h_min": "estimativa de min-entropia por bit do LSB do microfone, da calibração (T-060), usada nos cortes dos health tests",
+    "autocorrelacao_d_entre_ciclos": null,
+    "regra_autocorrelacao": "autocorrelação do d da saída XOR entre ciclos consecutivos, lags 1 a 10, com intervalo de confiança (T-060); dimensiona o descarte preditivo (PM §3.6)",
+    "formato_autocorrelacao": "objeto com K (número de ciclos consecutivos da calibração, exatamente ciclo.ciclos_por_dia = 1440: os 1.440 primeiros ciclos consecutivos válidos da T-060), rho (lista das autocorrelações dos lags 1 a 10, com d_bar = média de d nos K ciclos, rho(h) = média de (d_k - d_bar) * (d_(k+h) - d_bar) nos K - h pares / média de (d - d_bar)^2 nos K ciclos, o mesmo estimador de portao_validade.autocorrelacao_coleta), ic_sup (lista dos limites superiores do IC bilateral de 95% de cada lag, mesmo método da regra_rho_lag1_ic_sup: ic_sup[h-1] >= rho[h-1] + 1,96 / sqrt(K - h)) e p_ljung_box_ar1 (número em [0, 1]: p do teste_compat_ar1, calculado pela T-060 com 9 graus de liberdade; o exame de admissão não aproxima e sai com erro se ele faltar); ic_sup[0] = rho_lag1_ic_sup; o validador recalcula o IC a partir de rho e K e recusa K diferente de 1440, IC informado mais estreito que o recalculado e p ausente",
+    "rho_lag1_ic_sup": null,
+    "regra_rho_lag1_ic_sup": "limite superior do intervalo de confiança bilateral de 95% da autocorrelação de lag 1 do d da saída XOR entre ciclos consecutivos da calibração (T-060), pela aproximação de Bartlett sob fonte sem memória: ic_sup(h) = rho_hat(h) + 1,96 / sqrt(K - h), com os K - h pares do lag h (o mesmo método de portao_validade.autocorrelacao_coleta e da seção 3 de analises/poder/criterios_calibracao.py); um IC mais largo (mais conservador) é aceito, um mais estreito não",
+    "kappa_min": 0.8,
+    "kappa_max": 4.0,
+    "rho_lag1_ic_sup_max": 0.2,
+    "rho_lags_2_10_ic_sup_max": 0.2,
+    "r2_previsao_lags_1_10_max": 0.04,
+    "regra_r2_previsao": "R^2 = 1 - (variância da inovação / variância), do melhor preditor linear de d com os lags 1 a 10, calculado por Levinson-Durbin sobre as autocorrelações medidas (autocorrelacao_d_entre_ciclos.rho); estimativa pontual",
+    "teste_compat_ar1": "Ljung-Box sobre os resíduos do AR(1) ajustado ao d entre ciclos consecutivos da calibração, lags 1 a 10, 9 graus de liberdade; rejeitar com p < alfa_compat_ar1 = incompatível com AR(1); o p vai em autocorrelacao_d_entre_ciclos.p_ljung_box_ar1 e é o único que decide o modelo do exame",
+    "alfa_compat_ar1": 0.01,
+    "h_min_por_bit_min": null,
+    "criterio_reprovacao": "o microfone reprova, e a F1 passa para a webcam com calibração própria (PM §3.10), se kappa_hat < kappa_min, kappa_hat > kappa_max, rho_lag1_ic_sup > rho_lag1_ic_sup_max, algum ic_sup dos lags 2 a 10 > rho_lags_2_10_ic_sup_max, R^2 de previsão dos lags 1 a 10 > r2_previsao_lags_1_10_max ou h_min_por_bit < h_min_por_bit_min; o validador recusa valores preenchidos fora dessas faixas"
+  },
+
+  "injecao": {
+    "_fonte": "plano/plano-mestre.md §3.8 'Injeção cega em produção' e §7.1 item 5; analises/poder/regra_decisao_f1.saida.txt seção 7",
+    "_status": "decidido",
+    "bracos": ["PEDIDO"],
+    "fracao_marcados_pedido": 0.04,
+    "eps_injecao": 2e-4,
+    "eps_injecao_formula": "eps_inj = eps_injecao * sqrt(max(1, kappa_hat))",
+    "k_inj_formula": "k_inj = round(200 * sqrt(max(1, kappa_hat)))",
+    "k_inj_base": 200,
+    "onde": "no bit bruto, dentro do daemon, antes do hash, da cifragem do bloco e do selo; inverte k_inj posições sorteadas entre as que a saída XOR discorda de s",
+    "contagem_medida": "popcount(bruto antes XOR bruto depois) e SHA-256 do bruto antes do injetor, no registro de fim de ciclo (tlock), em todo ciclo",
+    "portao_ic_bilateral": 0.99,
+    "z_ic_injecao": 2.5758
+  },
+
+  "injecao_valores": {
+    "_fonte": "plano/plano-mestre.md §3.8; fórmula do bloco injecao",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "regra": "decidido"
+    },
+    "k_inj": null,
+    "eps_inj": null,
+    "regra": "com kappa_hat fixado (bloco calibracao): k_inj = round(200 * sqrt(max(1, kappa_hat))), eps_inj = 2e-4 * sqrt(max(1, kappa_hat)); o validador recusa valores fora da fórmula"
+  },
+
+  "portao_validade": {
+    "_fonte": "plano/plano-mestre.md §3.9 'Portão de validade', §3.6 ('depois do selo, nenhuma causa tira um ciclo do primário') e §7.1 item 8 ('cada registro é conferido contra o compromisso gravado antes de R*')",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "V_dec_injetados": "proposto",
+      "autocorrelacao_coleta": "proposto",
+      "autocorrelacao_coleta_limites": "proposto"
+    },
+    "_nota": "V_dec_injetados (rodada 2 da revisão do arquivo): o item 'injeções recuperadas' falava da 'V_dec desses ciclos' sem dizer como ela se calcula; a escolha vivia só no código do analisador. Proposta abaixo, com os mesmos quatro termos do primário. autocorrelacao_coleta (proposta da rodada 4, redesenhada na rodada 6): a garantia contra o descarte preditivo (alfa <= 0,010 com rho <= 0,2) e o modelo de ruído do exame vêm da calibração; se a fonte derivar durante a coleta, nenhum dos dois cobre mais o que aconteceu. O desenho da rodada 4 (só SILENCIO, ~900 pares por lag, IC superior <= 0,2) reprovava uma fonte honesta: a calibração aceita rho_hat(1) até 0,2 - 1,96 / sqrt(1439) = 0,148, e com ~900 pares a coleta reprovava essa fonte em ~2/3 das vezes. Desenho da rodada 6: estimativa pontual de cada lag e do R^2 contra tetos calculados (autocorrelacao_coleta_limites), sobre o d de todos os ciclos de fonte física (~9.400 pares por lag no teto de perdas). Os alvos s são sorteados de forma independente em cada ciclo, então um sinal real não tem média nos produtos d_k * d_(k+h) e só aumenta a média de d^2 (puxa rho_hat para 0): ele não reprova este critério. O teste de mudança contra a calibração foi avaliado e descartado: a incerteza da própria calibração (1/sqrt(1439) = 0,026) domina, e uma deriva de 0,148 para 0,2 passaria em ~70% das vezes. Contas em analises/poder/criterios_calibracao.saida.txt, seção 4 (Monte Carlo de 1.000 coletas por cenário, semente 20261214, perdas no teto de 5%): AR(1) com rho = 0,148, o limite da calibração, reprova em 0 de 1.000 (limite superior de 95%: 0,003); com rho = 0,2, em 975 de 1.000; com rho = 0,3, em 1.000; memória longa de ~100 minutos no limite do R^2 da calibração reprova em 2 de 1.000 (limite superior 0,006). Fica fora da garantia a memória de horas (componente com coeficiente 0,999 por minuto): reprova em 47 de 1.000, porque nem um dia de calibração nem a coleta a estimam com precisão; é uma fonte que deriva na escala de horas. Custo: se um modelo rival produzir autocorrelação entre ciclos com chamada sem relação com s, ela vira Inválido (artefato), relatada com os valores por braço. Se o dono aprovar, o critério entra também em itens (com o texto 'autocorrelação na coleta') e no trecho Inválido (artefato) de resultado_se_falhar (campos decididos, que pedem subir a versão); o validador recusa o campo como decidido sem essas duas menções.",
+    "calculado_antes_do_Z": true,
+    "itens": [
+      "exame de admissão aprovado antes do selo, com o hash do analisador conferido",
+      "compromisso: todo registro trancado (de sorteio e de fim de ciclo) decifra com a assinatura de R_fim e confere com o compromisso SHA-256(registro || nonce) gravado antes de R*; um único que não decifre ou não confira reprova, e o ciclo não sai do primário por essa via",
+      "injetor só nos marcados: contagem 0 e hash do bruto antes == hash gravado em todo não marcado; contagem == k_inj e hashes diferentes em todo marcado",
+      "todo ciclo selado tem o seu bloco: pelo menos uma das duas cópias decifra com a chave efêmera e tem o SHA-256 selado; cadeia do log verificável de ponta a ponta",
+      "alvos conferidos por implementação independente",
+      "injeções recuperadas: IC bilateral de 99% do eps dos injetados (com a V_dec desses ciclos) contém eps_inj e exclui 0",
+      "perdas dentro dos tetos (bloco tetos_perdas)",
+      "sem descarte preditivo: |T| < limiar_T_preditivo",
+      "rodada de liberação certa: todo registro trancado para R_fim",
+      "cobertura de carimbo: todo ciclo selado coberto por cabeça com atestação OTS em bloco do Bitcoin anterior a horario(R_fim) menos a folga (bloco ots)"
+    ],
+    "V_dec_injetados": "os mesmos quatro termos de regra_decisao, sobre os M_inj ciclos PEDIDO marcados, válidos pelas mesmas regras prévias do primário: V_bin = M_inj * n / 4; V_SIL = M_inj * (média de d^2 no conjunto_V_SIL, o mesmo do primário); V_rand = soma de d_i^2 nos M_inj ciclos injetados; V_TS = média de S_j^2 sobre os deslocamentos circulares j = 1 .. M_inj-1 da sequência dos injetados em ordem crescente do número do ciclo do calendário (k); V_dec_inj = o maior dos quatro; S_inj = soma de s_i * d_i nos injetados; eps_hat_inj = S_inj / (M_inj * n); IC = eps_hat_inj +- z_ic_injecao * sqrt(V_dec_inj) / (M_inj * n)",
+    "autocorrelacao_coleta": "na abertura, antes do Z, com o d da saída XOR de todos os ciclos válidos de fonte física (PEDIDO, inclusive os marcados, PERGUNTA e SILENCIO; PRNG fora), válidos pelas mesmas regras prévias do primário e sem nenhuma exclusão pelo valor de d, em ordem crescente de k: para cada h = 1 .. 10, pares(h) = número de pares (k, k + h) com os dois ciclos no conjunto e com d_bar = média de d no conjunto, rho_hat(h) = (média de (d_k - d_bar) * (d_(k+h) - d_bar) nesses pares) / (média de (d - d_bar)^2 no conjunto), o mesmo estimador da calibração; R2_hat = R^2 de previsão dos lags 1 a 10 por Levinson-Durbin sobre rho_hat (1 se a sequência não for positiva definida); reprova se algum rho_hat(h) de h = 1 .. 10 > autocorrelacao_coleta_limites.teto_rho ou se R2_hat > autocorrelacao_coleta_limites.teto_r2; se reprovar, a F1 é Inválido (artefato), relatada com os valores medidos, e só se repete depois de nova calibração (T-060)",
+    "autocorrelacao_coleta_limites": {
+      "regra": "estimativa pontual com teto calculado; rho_cal_max = calibracao.rho_lag1_ic_sup_max - 1,96 / sqrt(K - 1), K = ciclo.ciclos_por_dia (o maior rho_hat(1) que a calibração aceita); pares_min = floor((calendario.ciclos_calendario - 10) * ((1 - bracos.fracao_prng) * (1 - tetos_perdas.fracao_teto_perdas))^2); z_coleta = quantil da normal com cauda superior alfa_falso_alarme / n_testes (Bonferroni sobre os 10 lags e o R^2); teto_rho = round(rho_cal_max + z_coleta / sqrt(pares_min), 4); teto_r2 = round(calibracao.r2_previsao_lags_1_10_max + 10 / pares_min + z_coleta * fator_memoria * 2 * sqrt(calibracao.r2_previsao_lags_1_10_max) / sqrt(pares_min), 4), em que 10 / pares_min é o viés do R2_hat com 10 lags e 2 * sqrt(R2) / sqrt(pares_min) o desvio padrão pela aproximação delta; fator_memoria = 2 porque, com memória longa de ~100 minutos no limite do R2 da calibração, o desvio padrão do R2_hat é ~2 vezes o da aproximação delta (analises/poder/criterios_calibracao.saida.txt, seção 4); o validador recalcula todos",
+      "alfa_falso_alarme": 0.01,
+      "n_testes": 11,
+      "fator_memoria": 2.0,
+      "rho_cal_max": 0.1483,
+      "pares_min": 9383,
+      "z_coleta": 3.1184,
+      "teto_rho": 0.1805,
+      "teto_r2": 0.0668
+    },
+    "limiar_T_preditivo": 3.0,
+    "estatistica_T": "T = soma s_c * d_prev(c) / sqrt(soma d_prev(c)^2), sobre os ciclos primários perdidos com registro de sorteio (PEDIDO não marcados e PERGUNTA); d_prev = d da saída XOR do último ciclo selado da fonte física (PEDIDO, PERGUNTA ou SILENCIO; PRNG fora); passa se não houver primário perdido com registro de sorteio",
+    "resultado_se_falhar": "Inválido (artefato) para exame, compromisso, injetor, blocos, alvos, injeções, T, rodada de liberação e cobertura; Inválido (desvio) para os tetos de perda",
+    "tentativas_anteriores": "toda F1 repetida depois de um Inválido é relatada com a contagem das tentativas anteriores e o motivo de cada uma"
+  },
+
+  "tetos_perdas": {
+    "_fonte": "plano/plano-mestre.md §3.6 regra das lacunas e §3.9 'perdas dentro dos tetos'; analises/poder/regra_decisao_f1.saida.txt seções 9 e 14",
+    "_status": "proposto",
+    "_nota": "Proposta do metodologo-reg, já escrita no PM; o dono decide antes do selo (T-054). Alternativa registrada no PM §3.6: teto total de 2% (288 ciclos) reduz o pior caso do conluio de ~0,0091 para ~0,0073, ao custo de invalidar a F1 com ~4,8 h de queda real. Rodada 4: as regras de perda, lacuna, desvio, lacre sem sorteio e contagem têm checagem de sentido no validador (passar a rede local fora ou a falha da cifragem para lacuna reprova). Rodada 6: qualquer mudança de redação destes campos, com palavra de exceção ou com sinônimo ('reinícios programados também ficam isentos', 'quedas atribuídas ao provedor viram lacuna'), reprova pela trava de texto (TRAVAS_TEXTO no validador), que vale para todo campo qualquer que seja o status; a lista de palavras de exceção só gera aviso e não é garantia.",
+    "unidade": "ciclo do calendário (um por minuto, qualquer braço)",
+    "teto_desvios": 144,
+    "teto_perdas": 720,
+    "teto_lacre_sem_sorteio": 5,
+    "fracao_teto_desvios": 0.01,
+    "fracao_teto_perdas": 0.05,
+    "regra_contagem": "teto = floor(fração * ciclos_calendario); contagem no log sem decifrar nada",
+    "perda": "todo ciclo do calendário que não vira ciclo válido, por qualquer causa; só a falta de rodadas no registro público do drand não conta em teto nenhum",
+    "lacuna": "perda com causa automática registrada: health test reprovado, queda de energia ou pane (log do sistema), drand fora do ar só com falta no registro público",
+    "desvio": "qualquer outra perda, inclusive rede local fora e falha da cifragem tlock registrada pelo daemon",
+    "lacre_sem_sorteio": "ciclo com lacre, sem registro de sorteio e sem registro de falha da cifragem; a falha da cifragem registrada conta como desvio, não aqui"
+  },
+
+  "persistencia": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 3 passos a, a', b, c e d (o d manda fsync no registro de falha da cifragem; o c, no registro de recuperação); §3.9 'todo ciclo selado tem o seu bloco'; caminho do log: lido pela /status-cego (.claude/skills/status-cego/SKILL.md)",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "fsync_macos": "pendente_verificacao",
+      "caminho_log": "definido_no_selo"
+    },
+    "caminho_log": null,
+    "regra_caminho_log": "caminho do log encadeado do daemon, relativo à raiz do projeto; o engenheiro-pipeline fixa ao implementar o daemon (T-055 a T-058), antes do selo. A /status-cego lê esta chave quando o caminho não vem nos argumentos",
+    "fsync_arquivo_bloco": true,
+    "fsync_diretorio_bloco": true,
+    "fsync_macos": "fcntl(F_FULLFSYNC); conferir no Mac real, no disco interno e no dispositivo da cópia (T-059), antes de selar",
+    "copia_redundante": "noutro dispositivo físico; outra partição do mesmo SSD não conta",
+    "fsync_log_apos_cada_registro": ["lacre", "sorteio", "selo", "recuperacao", "falha_cifragem"],
+    "cifra_bloco": "simétrica autenticada, chave efêmera por ciclo, só na memória até o selo, revelada em claro no selo",
+    "regra_recuperacao": "no reinício, confere a cadeia; se o último registro estiver incompleto, trunca só ele, grava registro de recuperação com o hash do trecho truncado e a hora, e o ciclo vira perda comum; quebra da cadeia em outro ponto reprova o portão"
+  },
+
+  "falha_tlock": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 3 passo d; plano/backlog.md T-054 e T-058",
+    "_status": "decidido",
+    "regra": "nova tentativa de cifrar o MESMO registro, dentro do ciclo e sem novo sorteio, até prazo_retry_tlock_s; se não der, registro de falha da cifragem com causa e hora (sem nada do sorteio), fsync, ciclo abandonado; o sorteio não é reaproveitado",
+    "conta_como": "desvio (bloco tetos_perdas), fora do teto de lacre sem sorteio",
+    "taxa_de_falha": "medida no teste de aceite (T-058) antes de selar"
+  },
+
+  "falha_tlock_prazo": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 3 passo d ('bem anterior ao horário de R*'); conta própria em config/validar_parametros.py (orçamento do ciclo)",
+    "_status": "proposto",
+    "_nota": "O PM pede o prazo e deixa o valor para depois da T-058. Proposta: 10 s contados do lacre para o registro de sorteio. Orçamento, com o frescor de R0 (bloco rodada_alvo): horario(R*) - lacre >= deslocamento_R_estrela * periodo_s - max_idade_R0_s = 60 - 5 = 55 s; geração = 10^6 / 48.000 = 20,83 s; sobram 55 - 10 - 20,83 = 24,2 s para cifrar, gravar com fsync as duas cópias e selar. A cifragem mediu 19 ms no teste de 11/dez/2026 (PM §7.1 item 1), então 10 s comportam centenas de tentativas. O registro de fim de ciclo (rodada 1 da revisão do arquivo) segue a mesma regra, com prazo de 40 s do lacre: a geração termina no máximo em 10 + 20,83 = 30,8 s, e 40 + 15 s de margem = 55 s cabe na janela mínima. Revisar com a medida da T-058.",
+    "prazo_retry_tlock_s": 10,
+    "prazo_cifragem_fim_ciclo_s": 40,
+    "regra_fim_ciclo": "o registro de fim de ciclo é cifrado depois da geração e antes do selo; em caso de falha, nova tentativa de cifrar o MESMO registro até lacre + prazo_cifragem_fim_ciclo_s; se não der, registro de falha da cifragem com causa e hora (sem nada do registro), fsync, ciclo abandonado sem selo; o bloco gravado fica sem chave (ninguém o decifra) e o ciclo conta como desvio",
+    "margem_minima_selo_s": 15,
+    "contado_a_partir_de": "lacre do ciclo"
+  },
+
+  "trava_de_tempo": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 1; parâmetros conferidos pelo engenheiro-pipeline em 11/dez/2026 em https://api.drand.sh, https://api2.drand.sh e https://api3.drand.sh (/v2/chains/<hash>/info e /<hash>/info) e https://drand.cloudflare.com (/<hash>/info); valores idênticos nos quatro. Limiar da League of Entropy: campo limiar_league (dado do engenheiro-pipeline em 11/dez/2026; limiar atual não achado em fonte oficial). Chave pública conferida pelo metodologo-reg em 11/dez/2026 por dois caminhos: (1) recomputação local, SHA-256(uint32 big-endian periodo_s || int64 big-endian genese_unix || chave_publica || group_hash || 'quicknet') = cadeia inteira (o validador refaz a conta em toda execução); (2) a mesma cadeia e a mesma chave em https://raw.githubusercontent.com/drand/tlock-js/master/src/drand/defaults.ts",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "cadeia": "decidido",
+      "genese_unix": "decidido",
+      "periodo_s": "decidido",
+      "esquema": "decidido",
+      "beacon_id": "decidido",
+      "group_hash": "decidido",
+      "chave_publica": "decidido",
+      "chave_publica_no_codigo": "decidido",
+      "regra_rodada_liberacao": "decidido",
+      "rodadas_de_liberacao_permitidas": "decidido",
+      "rodada_liberacao": "definido_no_selo",
+      "limiar_league": "pendente_verificacao"
+    },
+    "_nota": "Lido pela /abrir-lacre (cadeia, genese_unix, periodo_s, rodada_liberacao; horario(R_fim) = genese_unix + (rodada_liberacao - 1) * periodo_s). A recomputação do hash da cadeia amarra chave, gênese, período, group_hash e beacon_id à cadeia; o esquema não entra nesse hash e fica conferido pelo /info e pelo PM. O repositório tlock-js e os relays são da mesma organização (drand); a recomputação é a conferência que não depende de confiar neles além da própria cadeia, que está no PM.",
+    "cadeia": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "genese_unix": 1692803367,
+    "periodo_s": 3,
+    "esquema": "bls-unchained-g1-rfc9380",
+    "beacon_id": "quicknet",
+    "group_hash": "f477d5c89f21a17c863a7f937c6a6d15859414d2be09cd448d4279af331c5d3e",
+    "chave_publica": "83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",
+    "chave_publica_no_codigo": "o daemon usa esta chave fixada e não a busca na rede",
+    "rodada_liberacao": null,
+    "regra_rodada_liberacao": "R_fim = menor r com genese_unix + (r - 1) * periodo_s >= fim_coleta_unix + ots.f_ots_s, ou seja, r = ceil((fim_coleta_unix + f_ots_s - genese_unix) / periodo_s) + 1",
+    "rodadas_de_liberacao_permitidas": 1,
+    "limiar_league": {
+      "_nota": "Dado do engenheiro-pipeline (11/dez/2026), sem afirmar o limiar atual. Só entra no texto da garantia (PM §7.1 item 1), não em conta nenhuma. Antes do selo: achar o t atual em fonte oficial (repositório drand/drand ou canal da League of Entropy) e preencher t_atual com a fonte.",
+      "group_size_info_atual": 20,
+      "group_size_info_data": "2026-12-11",
+      "group_size_info_fonte": "/v2/chains/<hash>/info dos relays api.drand.sh, api2.drand.sh e api3.drand.sh",
+      "limiar_lancamento": "12 de 22 nós",
+      "limiar_lancamento_data": "2023-10-16",
+      "limiar_lancamento_fonte": "https://drand.love/blog/2023/10/16/quicknet-is-live",
+      "t_atual": null,
+      "t_atual_fonte": "não achado em fonte oficial em 11/dez/2026; o /info atual não traz o limiar"
+    }
+  },
+
+  "tlock_implementacao": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 1 'Ferramenta'; memory/sessoes.md (teste de 11/dez/2026); plano/backlog.md T-156",
+    "_status": "pendente_verificacao",
+    "_nota": "Nenhuma implementação está instalada no repositório (conferido pelo engenheiro-pipeline em 11/dez/2026). A versão abaixo vem dos documentos, não de instalação conferida. Antes de selar: interoperabilidade tle x tlock-js (cifrar num, decifrar no outro), porque a abertura pode usar outra implementação.",
+    "testada": "tlock-js 0.9.0, quicknet real, 11/dez/2026",
+    "cifrar_ms_medio": 19,
+    "interop_tle_tlock_js": null,
+    "registro_tamanho_fixo": "o registro de sorteio e o de fim de ciclo são preenchidos até um tamanho fixo antes de cifrar, para o tamanho não revelar o braço",
+    "registro_tamanho_bytes": null
+  },
+
+  "ots": {
+    "_fonte": "plano/plano-mestre.md §3.9 'cobertura de carimbo', §7.1 itens 1 e 8; plano/backlog.md T-149",
+    "_status": "pendente_verificacao",
+    "_nota": "Folgas propostas, a substituir pela latência do OpenTimestamps medida na T-149. f_ots_s: 24 h, proposta conservadora (o gabarito só é lido na abertura, então esperar não custa nada à F1). folga_horario_blocos_s: 2 h. Justificativa corrigida na rodada 1 da revisão do arquivo: o risco para a cobertura é o horário do bloco ficar ATRÁS do instante real da mineração (um bloco minerado depois de R_fim com horário anterior), e o único limite inferior do consenso é a mediana dos horários dos 11 blocos anteriores (MTP, BIP 113: https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki), que fica em média ~6 blocos (~1 h, com alvo de 600 s por bloco) atrás do tempo real. A regra das 2 h à frente (MAX_FUTURE_BLOCK_TIME do Bitcoin Core) atua no lado oposto, que só torna a checagem mais conservadora. Um bloco minerado no instante t > horario(R_fim) tem horário > MTP ~ t - 1 h, então horario_bloco + 2 h > horario(R_fim) e a regra o recusa, desde que o atraso da MTP fique abaixo de 2 h. A alternativa por altura sugerida na revisão (atestação em bloco de altura menor que a do primeiro bloco com MTP >= horario(R_fim)) foi avaliada pelo metodologo-reg e é mais fraca sem folga: aceitaria blocos minerados até ~1 h depois de R_fim (o atraso da MTP). Fica a regra por horário; a T-149 confere o atraso da MTP e a latência do OTS. Sem as folgas medidas, a cobertura de carimbo pode reprovar uma F1 honesta. Pisos (rodada 2 da revisão do arquivo): o validador exige folga_horario_blocos_s >= 7200 (a defasagem máxima da MTP aceita nesta nota; com folga menor, um bloco minerado depois de R_fim com horário atrasado cobriria um log reescrito depois de o s ficar público) e, quando a T-149 medir a latência do OTS (latencia_ots_max_s), f_ots_s >= latencia_ots_max_s + folga_horario_blocos_s (com f_ots abaixo da latência real, a cobertura reprova uma F1 honesta). O --pre-selo exige latencia_ots_max_s preenchida.",
+    "latencia_ots_max_s": null,
+    "f_ots_s": 86400,
+    "folga_horario_blocos_s": 7200,
+    "regra_cobertura": "cada ciclo selado coberto por uma cabeça da cadeia (a do próprio ciclo ou posterior) com atestação OTS num bloco do Bitcoin com horario_bloco + folga_horario_blocos_s < horario(R_fim)",
+    "cliente": "opentimestamps-client (T-158; não instalado em 11/dez/2026)"
+  },
+
+  "health_tests": {
+    "_fonte": "plano/plano-mestre.md §3.8 'Health tests contínuos' (NIST SP 800-90B, repetição e proporção); proposta e conta do metodologo-reg em config/validar_parametros.py",
+    "_status": "proposto",
+    "_nota": "O PM não fixa os cortes. Com alfa = 2^-20 e 10^6 bits por ciclo, uma fonte ideal reprovaria ~1 bloco por ciclo no teste de repetição (conta no validador), então a proposta é alfa = 2^-40, o extremo inferior da faixa da SP 800-90B. Conferir no texto da SP 800-90B (§4.4.1 e §4.4.2) a faixa de alfa e a fórmula dos cortes antes de selar.",
+    "alfa_falso_alarme_log2": -40,
+    "teste_repeticao": "corte C = 1 + ceil(-log2(alfa) / H), H = calibracao.h_min_por_bit",
+    "teste_proporcao_adaptativa": "janela W = 1024 (fonte binária); corte C = 1 + CRITBINOM(W, 2^-H, 1 - alfa)",
+    "janela_apt": 1024,
+    "bloco_reprovado": "marcado inválido automaticamente, antes da abertura; conta como lacuna; o resultado entra no selo e não muda depois"
+  },
+
+  "teste_de_aceite": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 9; analises/poder/regra_decisao_f1.saida.txt seção 13",
+    "_status": "decidido",
+    "n_cortes_energia": 60,
+    "janela_cortes": "do início da gravação do bloco até 5 s depois do selo",
+    "janela_cortes_pos_selo_s": 5,
+    "selo_sem_bloco_permitidos": 0,
+    "n_ciclos_injetor_ponta_a_ponta_min": 2000,
+    "intervalo_fracao_marcados": 0.99,
+    "predeterminacao_execucoes": 2,
+    "partes": ["confidencialidade", "persistencia", "injetor de ponta a ponta", "predeterminacao"]
+  },
+
+  "exame_de_admissao": {
+    "_fonte": "plano/plano-mestre.md §3.8 ('com o modelo de ruído medido na calibração (T-060)'); .claude/skills/exame-de-admissao/SKILL.md e exame.py; analises/poder/regra_decisao_f1.saida.txt seção 8",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "cenario_calibrado": "proposto",
+      "modelo_ruido_calibrado": "proposto",
+      "cenario_referencia": "proposto"
+    },
+    "_nota": "Rodada 1 da revisão do arquivo: o campo cenario_calibrado dizia 'A_ideal', que no script de poder é d iid N(0,1), sem kappa e sem autocorrelação; o PM §3.8 manda rodar o exame com o ruído medido na T-060. Proposta: o cenário calibrado passa a ser o modelo abaixo, e o A_ideal fica como cenário de referência nomeado. O exame.py (CENARIO_CALIBRADO = 'A_ideal', fixo no código) e o SKILL.md do exame (que chama o A_ideal de 'ruído calibrado') precisam ser alinhados pelo analista-reg antes do exame (T-063, T-064): ler cenario_calibrado e modelo_ruido_calibrado daqui. Rodada 2: a revisão do modelo quando a autocorrelação não for compatível com AR(1) deixou de ser 'o metodologo-reg revê' e passou a regra fixa (teste e alfa no bloco calibracao).",
+    "n_exp_nulos_exame": 5000,
+    "cenario_calibrado": "calibrado_T060",
+    "modelo_ruido_calibrado": "d em unidades de sqrt(n/4), em todos os braços de fonte física: AR(1) gaussiano estacionário com variância kappa_hat e coeficiente de lag 1 igual a calibracao.rho_lag1_ic_sup (o limite superior, o lado conservador), com os valores fixados no bloco calibracao. Rodam nele o falso positivo (5.000 nulos, intervalo 13 a 39), o poder e a cobertura. Se calibracao.teste_compat_ar1 rejeitar o AR(1) com alfa_compat_ar1, o modelo passa a ser o AR(10) gaussiano estacionário de Yule-Walker com as autocorrelações medidas (calibracao.autocorrelacao_d_entre_ciclos.rho), com o lag 1 trocado por rho_lag1_ic_sup quando isso mantiver o processo estacionário, e variância kappa_hat",
+    "cenario_referencia": "A_ideal (d iid N(0,1)): roda como cenário nomeado, com o mesmo teto de 39 rejeições",
+    "cenarios_estresse":["B_inflada_4x", "C_chamada_2x", "D_estalos", "E_deriva_ar09", "F_bug_alvo_pares"],
+    "intervalo_nulo": [13, 39],
+    "teto_estresse": 39,
+    "n_poder": 100,
+    "eps_poder_base": 2.7e-5,
+    "eps_poder_formula": "eps_poder_base * sqrt(max(1, kappa_hat))",
+    "min_cruzam_poder": 95,
+    "n_cobertura": 100,
+    "eps_cobertura": 1.5e-5,
+    "max_fracasso_cobertura": 11,
+    "referencia_pergunta": "lista fixa de rodadas públicas reais da quicknet, alvo esperado nas duas polaridades por implementação separada; passa só com 100% e R* = R0 + deslocamento_R_estrela"
+  },
+
+  "exame_de_admissao_comandos": {
+    "_fonte": ".claude/skills/exame-de-admissao/SKILL.md 'Pré-requisitos' (contrato fixo dos dois programas e chamada sem comando livre, rodada 6) e exame.py; plano/backlog.md T-063 e T-064",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "chamada_simulador": "proposto",
+      "chamada_analisador": "proposto"
+    },
+    "_nota": "Dependem do analisador (T-063) e do simulador, que ainda não existem. Preencher antes do exame; o exame vale para um único hash do analisador. Rodada 6: os modelos de comando livre (comando_simulador e comando_analisador, com marcadores) saíram. O exame de admissão e a abertura montam sozinhos a chamada fixa de chamada_simulador e chamada_analisador, sem shell e sem argumento livre, e o arquivo que roda tem o SHA-256 gravado aqui (o exame e a abertura rodam uma cópia somente-leitura com os mesmos bytes e conferem o hash antes de executar). O analisador recebe os parâmetros e a assinatura de R_fim como argumentos (cópias dos bytes conferidos), não por convenção de pasta. O validador, o exame e a abertura aplicam a mesma regra ao caminho: relativo à raiz do repositório, sem '..', dentro dele e terminado em .py; o validador confere ainda o SHA-256 no disco, e o --pre-selo exige os dois arquivos. Quando este arquivo traz arquivo_simulador ou arquivo_analisador, o exame recusa --simulador e --analisador na linha de comando (saída 2); com o caminho null, o argumento só serve para depurar, e o relatório que sai dele não abre lacre nenhum. Quem amarra o exame à abertura é a abertura: ela exige os quatro relatórios do exame (nulo, estresse, poder, cobertura) selados com /selar --tipo relatorio antes de calendario_datas.inicio_coleta_unix, com config_sha256 igual ao SHA-256 deste arquivo selado, analisador_sha256 igual a sha256_analisador, simulador_sha256 igual a sha256_simulador, passou e valido_para_admissao verdadeiros (item 'exame de admissão' do portao_validade).",
+    "chamada_simulador": "lista fixa [sys.executable, \"-I\", arquivo_simulador, semente, eps, saida, cenario, modelo, kappa, rho, n_ciclos, n_bits] (o contrato do SKILL.md do exame), montada pelo exame de admissão (subprocess sem shell) com os valores tirados deste arquivo de parâmetros; arquivo_simulador relativo à raiz do repositório, ou uma cópia somente-leitura com os mesmos bytes, conferida pelo SHA-256; nenhum outro argumento, opção ou variável de ambiente vem do arquivo de parâmetros nem da linha de comando",
+    "arquivo_simulador": null,
+    "sha256_simulador": null,
+    "chamada_analisador": "lista fixa [sys.executable, \"-I\", arquivo_analisador, parametros, assinatura, dados, saida_json], montada pelo exame de admissão e pela abertura (subprocess sem shell, ambiente mínimo (só PATH e LANG), diretório de trabalho privado); arquivo_analisador relativo à raiz do repositório, rodado de uma cópia somente-leitura com os mesmos bytes, conferida pelo SHA-256; parametros = cópia somente-leitura dos bytes conferidos do arquivo de parâmetros (na abertura, os do selo; no exame, os do arquivo examinado); assinatura = cópia somente-leitura do JSON da rodada R_fim do drand, com round, randomness e signature (no exame, uma assinatura simulada no mesmo formato, com round = trava_de_tempo.rodada_liberacao); dados = arquivo de dados do experimento (na abertura, uma cópia dos bytes conferidos); saida_json = arquivo novo, numa pasta sem nada plantado, onde o analisador grava um JSON com \"rejeita_nulo\" (booleano: zona Sucesso no teste final) e \"zona\" (Sucesso, Fracasso, Inconclusivo ou Invalido); nenhum outro argumento, opção ou variável de ambiente vem do arquivo de parâmetros nem da linha de comando",
+    "arquivo_analisador": null,
+    "sha256_analisador": null
+  },
+
+  "secundarias": {
+    "_fonte": "plano/plano-mestre.md §3.7",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "s4_distribuicao_n_oficial": "proposto"
+    },
+    "rotulo": "secundária, sem correção nenhuma que a promova a primária; exploração nunca é evidência",
+    "lista": {
+      "S1": "PEDIDO e PERGUNTA separados",
+      "S2": "contraste CHAMADA - SILENCIO",
+      "S3": "condição PRNG com hipótese própria",
+      "S4": "modelo de meta: N oficial sorteado entre 10^3 e 10^6 (prefixo do mesmo bloco); curva em sqrt(N) com os prefixos",
+      "S5": "declínio contra aumento (1ª metade contra 2ª)",
+      "S6": "variância: chi-quadrado de Z^2 por segmentos definidos antes",
+      "S7": "por tradição da chamada (exploratória)",
+      "S8": "bloco bruto: soma assinada com d centrado pela média dos ciclos SILENCIO"
+    },
+    "s4_n_oficial_min": 1000,
+    "s4_n_oficial_max": 1000000,
+    "s4_distribuicao_n_oficial": "log-uniforme entre 10^3 e 10^6, sorteada com os.urandom no sorteio do ciclo e trancada no registro (proposta; fixar no pré-registro, T-072)"
+  },
+
+  "banco_chamadas": {
+    "_fonte": "plano/plano-mestre.md §3.4; plano/backlog.md T-071",
+    "_status": "definido_no_selo",
+    "_status_por_campo": {
+      "n_textos_aprox": "decidido",
+      "regra": "decidido"
+    },
+    "n_textos_aprox": 40,
+    "sha256_banco": null,
+    "regra": "banco congelado com hash no pré-registro; nenhum texto gerado ao vivo; texto em claro só na memória do daemon durante a geração"
+  },
+
+  "status_cego": {
+    "_fonte": "plano/plano-mestre.md §3.8 'Painel só de saúde', §7.1 item 6; .claude/skills/status-cego/status_cego.py (--cadencia-s 60, --janela-h 24)",
+    "_status": "decidido",
+    "_status_por_campo": {
+      "cadencia_s": "proposto",
+      "janela_h": "proposto"
+    },
+    "_nota": "cadencia_s e janela_h vêm dos padrões do script da skill, não do PM; ficam como proposta (não afetam o sinal). nunca_mostra é decidido (PM §3.8 e §7.1 item 6).",
+    "cadencia_s": 60,
+    "janela_h": 24,
+    "nunca_mostra": ["Z", "S", "d assinado", "condição", "direção", "polaridade", "marca de injeção"]
+  },
+
+  "abertura": {
+    "_fonte": "plano/plano-mestre.md §7.1 item 8; .claude/skills/abrir-lacre/SKILL.md",
+    "_status": "decidido",
+    "aberturas_permitidas": 1,
+    "quem_dispara": "só o dono (/abrir-lacre)",
+    "antes_do_Z": "blocos, injetor, alvos independentes, rodada de liberação, cobertura de carimbo, T e tetos (bloco portao_validade)"
+  }
+}

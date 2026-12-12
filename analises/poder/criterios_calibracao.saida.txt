@@ -1,0 +1,62 @@
+1. kappa_max: decisões possíveis na F1 conforme kappa (N = 8.4670e+09 bits; aprox. normal)
+   EP(eps) = sqrt(kappa) / (2 sqrt(N)); Fracasso <=> eps_hat + 1.645 EP < 1.5e-05
+   kappa 1: Z_esp(PEAR) =  18.4, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec <  1.115; P(Fracasso | eps = 0) = 0.868; P(Fracasso | eps = 1e-5) = 0.234
+   kappa 2: Z_esp(PEAR) =  13.0, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec <  0.307; P(Fracasso | eps = 0) = 0.621; P(Fracasso | eps = 1e-5) = 0.160
+   kappa 4: Z_esp(PEAR) =   9.2, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.265; P(Fracasso | eps = 0) = 0.396; P(Fracasso | eps = 1e-5) = 0.118
+   kappa 6: Z_esp(PEAR) =   7.5, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.518; P(Fracasso | eps = 0) = 0.302; P(Fracasso | eps = 1e-5) = 0.102
+   kappa 8: Z_esp(PEAR) =   6.5, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.669; P(Fracasso | eps = 0) = 0.252; P(Fracasso | eps = 1e-5) = 0.093
+
+2. kappa_min: P(kappa_hat < corte | kappa = 1), kappa_hat = média de d^2 / (n/4) em K ciclos
+   (d gaussiano independente; K * kappa_hat ~ qui-quadrado com K graus; Wilson-Hilferty)
+   corte 0.8: K = 1440 ciclos (1 dia(s) de calibração): P = 4.26e-09
+   corte 0.8: K = 2880 ciclos (2 dia(s) de calibração): P = 1.79e-16
+   corte 0.9: K = 1440 ciclos (1 dia(s) de calibração): P = 2.84e-03
+   corte 0.9: K = 2880 ciclos (2 dia(s) de calibração): P = 4.43e-05
+
+3. lags 2 a 10 e memória longa: critérios propostos para a calibração (T-060)
+   d entre ciclos consecutivos, K ciclos; sob fonte ideal rho_hat(h) ~ N(0, 1/K) (Bartlett);
+   IC sup = rho_hat(h) + 1,96 / sqrt(K - h) (regra_rho_lag1_ic_sup; a conta analítica abaixo usa 1/sqrt(K))
+   e K * R2_hat ~ qui-quadrado com 10 graus (R2 = 1 - variância de inovação / variância, lags 1 a 10)
+   tetos lidos do arquivo: lag 1 <= 0.2; lags 2 a 10 <= 0.2; R2 <= 0.04
+   K = 1440 (1 dia(s)): P(IC sup do lag 1 > 0.2) = 9.0e-09; P(IC sup de um lag de 2 a 10 > 0.2) = 9.0e-09; 10 lags (união) <= 9.0e-08; P(R2_hat > 0.04) = 2.3e-08
+   K = 2880 (2 dia(s)): P(IC sup do lag 1 > 0.2) = 0.0e+00; P(IC sup de um lag de 2 a 10 > 0.2) = 0.0e+00; 10 lags (união) <= 0.0e+00; P(R2_hat > 0.04) = 0.0e+00
+   Monte Carlo (fonte ideal, K = 1440, 400 séries, semente 20261212): reprovam pelo lag 0, pelo R2 0; R2_hat mediano 0.0063, quantil 99% 0.0195 (qui-quadrado/K: média 0.0069)
+   R2 verdadeiro de processos de referência (o T do portão só usa o lag 1):
+     AR(1) rho = 0,2: R2 = 0.0400 (correlação do melhor preditor = 0.200); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: False; passa no R2: False
+     AR(1) rho = 0,1: R2 = 0.0100 (correlação do melhor preditor = 0.100); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,07 constante nos lags 1 a 10: R2 = 0.0301 (correlação do melhor preditor = 0.173); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,05 constante nos lags 1 a 10: R2 = 0.0172 (correlação do melhor preditor = 0.131); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,10 constante nos lags 1 a 10: R2 = 0.0526 (correlação do melhor preditor = 0.229); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: False
+
+4. reconferência da autocorrelação na coleta (rodada 6; proposta, portao_validade.autocorrelacao_coleta)
+   Desenho: estimativa pontual com teto calculado, sobre o d de TODOS os ciclos válidos de fonte física
+   (PEDIDO, inclusive os marcados, PERGUNTA e SILENCIO; PRNG fora). Os alvos s são independentes entre ciclos,
+   então um sinal real não tem média nos produtos d_k d_(k+h) e só aumenta o denominador (puxa rho_hat para 0).
+   rho_hat(h) = média de (d_k - d_bar)(d_(k+h) - d_bar) nos pares com os dois ciclos no conjunto / média de (d - d_bar)^2
+   no conjunto, d_bar = média de d no conjunto (centrado, como na seção 3 e na calibração).
+   Requisito: (a) fonte que passou na calibração com a autocorrelação no maior valor pontual que a calibração aceita
+   reprova na coleta com chance <= 1%; (b) deriva para rho >= 0,2 reprova com chance alta.
+   rho_cal_max = 0.2 - 1,96 / sqrt(1440 - 1) = 0.1483 (maior rho_hat que a calibração aceita no lag 1)
+   pares_min = floor((14400 - 10) x (0.85 x (1 - 0.05))^2) = 9383 (com o teto de perdas; sem perdas: 10396; só SILENCIO, desenho da rodada 4: 811)
+   z_coleta = z(1 - 0.01 / 11) = 3.1184 (Bonferroni: 10 lags + R2)
+   teto_rho = rho_cal_max + z_coleta / sqrt(pares_min) = 0.1805 (arquivo: 0.1805)
+   teto_r2 = r2_max + 10 / pares_min + z_coleta x fator_memoria x 2 sqrt(r2_max) / sqrt(pares_min) = 0.0668 (fator_memoria = 2.0; arquivo: 0.0668)
+   Aproximação normal, AR(1), lag 1 (Bartlett: dp(rho_hat) = sqrt(1 - rho^2) / sqrt(pares_min)):
+     rho = 0.000: P(rho_hat(1) > teto_rho) = 0.00e+00
+     rho = 0.100: P(rho_hat(1) > teto_rho) = 2.33e-15
+     rho = 0.148: P(rho_hat(1) > teto_rho) = 8.14e-04
+     rho = 0.200: P(rho_hat(1) > teto_rho) = 9.73e-01
+     rho = 0.300: P(rho_hat(1) > teto_rho) = 1.00e+00
+   Monte Carlo: 1000 coletas por cenário, 14400 slots, perdas independentes no teto (5%), semente 20261214
+     AR(1) rho = 0: reprovam pelo lag 0, pelo R2 0, por algum 0 de 1000 (P = 0.000; limite sup. 95% 0.0030); rho_hat(1) mediano 0.000; R2_hat mediano 0.0010
+     AR(1) rho = 0,1: reprovam pelo lag 0, pelo R2 0, por algum 0 de 1000 (P = 0.000; limite sup. 95% 0.0030); rho_hat(1) mediano 0.099; R2_hat mediano 0.0108
+     AR(1) rho = 0.148 (limite da calibração): reprovam pelo lag 0, pelo R2 0, por algum 0 de 1000 (P = 0.000; limite sup. 95% 0.0030); rho_hat(1) mediano 0.149; R2_hat mediano 0.0233
+     AR(1) rho = 0,2: reprovam pelo lag 975, pelo R2 0, por algum 975 de 1000 (P = 0.975; limite sup. 95% 0.9826); rho_hat(1) mediano 0.200; R2_hat mediano 0.0409
+     AR(1) rho = 0,3: reprovam pelo lag 1000, pelo R2 1000, por algum 1000 de 1000 (P = 1.000; limite sup. 95% 1.0000); rho_hat(1) mediano 0.299; R2_hat mediano 0.0903
+     memória longa phi = 0,99 (~100 min), a = 0.0888 (R2 = 0.04, limite da calibração): reprovam pelo lag 0, pelo R2 2, por algum 2 de 1000 (P = 0.002; limite sup. 95% 0.0063); rho_hat(1) mediano 0.087; R2_hat mediano 0.0397
+     memória muito longa phi = 0,999 (~17 h), a = 0.0843 (R2 = 0.04; fora da garantia): reprovam pelo lag 1, pelo R2 47, por algum 47 de 1000 (P = 0.047; limite sup. 95% 0.0595); rho_hat(1) mediano 0.070; R2_hat mediano 0.0310
+     memória longa phi = 0,99, a = 0,2 (R2 = 0.131): reprovam pelo lag 864, pelo R2 1000, por algum 1000 de 1000 (P = 1.000; limite sup. 95% 1.0000); rho_hat(1) mediano 0.194; R2_hat mediano 0.1278
+   Leitura: a garantia de <= 1% vale para memória curta (AR) e para memória longa de até ~100 minutos no limite da
+   calibração; com memória de horas (phi = 0,999) a estimativa de um dia de calibração e a da coleta oscilam demais,
+   e a fonte pode reprovar na coleta com chance acima de 1% (linha 'fora da garantia'): é uma fonte que deriva na escala
+   de horas, que a calibração de um dia não caracteriza.

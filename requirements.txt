@@ -1,0 +1,8 @@
+# Dependências de fora da biblioteca padrão do código ativo (analises/, .claude/skills/, config/).
+# Só os nomes no PyPI, sem versão fixada. Instalar: pip install -r requirements.txt
+numpy
+scipy
+pandas   # analises/validar_aleatoriedade.py
+
+# Opcional: cliente OpenTimestamps (comando "ots") usado pelo /selar para o recibo; sem ele o selo fica "pendente".
+# opentimestamps-client

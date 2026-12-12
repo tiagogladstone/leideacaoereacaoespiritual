@@ -1,0 +1,35 @@
+FONTE: GWOSC (Gravitational Wave Open Science Center), página de detalhe do evento 'blind_injection' (injeção cega de 16/set/2010, apelido 'Big Dog' em outras fontes do projeto; o apelido NÃO aparece nesta página)
+LICENCA: 'Data released under a CC BY 4.0 License' (última linha). Vale para os dados; o texto curto da página é metadado do catálogo.
+ORIGEM: https://gwosc.org/eventapi/html/event/blind_injection ; texto extraído do HTML em 2026-12-11 (só o corpo útil; menus omitidos)
+
+Documentation
+Release:
+Initial_LIGO_Virgo
+Event UID: blind_injection-v1
+Names: blind_injection
+GPS: 968654557.9
+UTC Time: 2010-09-16 06:42:19
+Timeline:
+Query for segments
+Simulated gravitational wave signal on September 16, 2010.
+H1 strain
+4096sec - 4KHz:
+HDF
+GWF
+L1 strain
+4096sec - 4KHz:
+HDF
+GWF
+See this page as
+JSON
+Other Related Sites
+Detector Status
+Low Latency Alerts
+Analysis Results on Zenodo.org
+The gravitational wave community forum
+Data released under a
+CC BY 4.0 License
+.
+Please follow
+acknowledgement guidelines
+.

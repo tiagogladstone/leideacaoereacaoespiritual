@@ -1,0 +1,84 @@
+# Genealogia: quem deriva de quem
+
+Esqueleto para a regra de independência (`REGRAS.md`, seção 2, item 1; origem em `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, seção 5.2). Mantido pelo curador da tese, que amplia as linhas. Início: 2026-12-11.
+
+**Para que serve.** Convergência entre tradições com origem comum conta como **uma** voz, não como várias. Antes de escrever "tradições X e Y concordam", o curador procura X e Y aqui e cita o número da linha (G1, G2...). Se há ligação de grau A ou B, a concordância vale como uma voz só. O que esta tabela mostra é **dependência histórica**, não verdade ou falsidade da doutrina (`REGRAS.md`, seção 1, item 5).
+
+## Graus de certeza da ligação
+
+| Grau | Significa | Etiqueta de `REGRAS.md` |
+|---|---|---|
+| **A** | O texto primário do corpus declara a ligação ou traz a prova (cita o antecessor, cria a doutrina como resposta a ele, ou o título o diz). | `[corpus]` |
+| **B** | Fonte secundária confiável, já citada em `pesquisa/`, afirma a ligação; o original não foi aberto para isso. Inclui cronologia mais autoria. | `[via secundária]` |
+| **C** | Hipótese plausível de historiografia, sem fonte no projeto. Não vale como prova de dependência nem de independência. | `[fora do corpus]` ou `[lacuna]` |
+| **N** | Nenhuma ligação conhecida (ou só colisão de nome). Convergência pode contar como voz independente, **se** o curador não achar ligação por outra via. | |
+
+**Cuidado com a palavra "depende".** Dependência de vocabulário ou de contexto não é cópia de conteúdo. A coluna "Alcance" diz o que, exatamente, foi herdado. Onde o alcance é só de vocabulário, a convergência é verbal, o grau mais fraco de `REGRAS.md`, seção 2, item 3.
+
+Os caminhos de `pesquisa/` e `fontes/` são relativos à raiz do projeto. Linhas citadas como `arquivo:linha`.
+
+## 1. Linhagem indiana, budista e o karma ocidental
+
+| # | Descendente | Ascendente | Alcance | Grau | Fonte e localizador | Para a regra de independência |
+|---|---|---|---|---|---|---|
+| G1 | Teosofia (Blavatsky) | Hinduísmo e budismo | Karma e reencarnação em ciclos como "lei" central; Blavatsky chama de crença fundamental de budistas e hindus a reencarnação cármica | **A** | `fontes/esoterismo/pd/blavatsky-key-to-theosophy-1889-gutenberg-55618.txt:6239-6241` (reencarnação cármica como "fundamental belief of both Buddhists and Hindus"); `:556-565` (Buda e ensino esotérico); `:1838-1845` (lei de retribuição, Karma). Também `pesquisa/pensadores/espiritualidade.md:99` e `pesquisa/pensadores/religiao.md:390` `[via secundária]` | Teosofia e Upanishads ou Pāli não são vozes independentes sobre karma. Contam uma. A Teosofia **reinterpreta** (karma como "Lei Última do Universo", impessoal), de modo que o conteúdo difere do original; ver `GLOSSARIO.md`, "karma" |
+| G2 | Budismo (Cânone Pāli) | Vocabulário indiano de *kamma* e *saṃsāra*, em debate com o jainismo | O Buda **critica** a leitura jainista de que tudo o que se sente vem de ato passado (MN 101, Devadaha) e debate com Nātaputta (MN 56, Upāli). Mostra vocabulário comum e doutrinas rivais, não cópia | **A** (o debate); **C** (ordem cronológica Upaniṣads × Pāli, não resolvida no projeto) | `fontes/oriente/pd/pali-majjhima-chalmers/further-dialogues-of-the-buddha-chalmers-1926-27.txt:14590` (Upāli, Nātaputta), `:27695` (Devadaha); `pesquisa/pensadores/religiao.md:219-220` `[via secundária]` | Karma indiano, jainista e budista são uma família. Quando o budismo **discorda** do karma mecânico (SN 36.21, AN 3.99), isso é divergência interna da família, com peso próprio (`REGRAS.md`, seção 2, item 4) |
+| G3 | Vivekananda (*Karma-Yoga*, 1896) | Bhagavad Gita e Vedānta | Conceito de *saṃskāra* (impressões) e "agir sem apego ao fruto" | **A** | `fontes/oriente/local/vivekananda-karma-yoga/vivekananda-karma-yoga-1896-wikisource.txt:60,160-162` (cita a Gita; "the one central idea in the Gita") | Vivekananda sobre karma não acrescenta voz independente à Gita |
+| G4 | Gita, Upaniṣads, Yoga Sūtras | Matriz védica e sāṃkhya comum | Cinco fatores da ação (Gita 18.14), *saṃskāra*, poderes como obstáculo | **C** | `pesquisa/pensadores/religiao.md:166` `[via secundária]`. Lacuna: o projeto não tem fonte sobre a origem comum | Tratar como uma família hinduísta até haver fonte; não contar como três vozes |
+| G5 | Judaísmo rabínico (*Avot* 4:2, *middah k'neged middah*) | Bíblia hebraica (Provérbios, Jó, Eclesiastes) | A consequência do ato como o próximo ato | **B** | `pesquisa/pensadores/religiao.md:318,403` | Pertence à linhagem abraâmica: Paulo, Kardec e Emmanuel não são independentes dela |
+| G6 | Paulo (Gl 6:7, "o que o homem semear") | Tradição judaica da retribuição | A "semeadura" | **B** | `pesquisa/pensadores/religiao.md:138` (a frase "a semeadura é livre, mas a colheita é obrigatória" **não** tem fonte primária em Emmanuel; a ideia vem de Gl 6:7) | Atribuição a Emmanuel: não usar. Gl 6:7 é a fonte da imagem |
+
+## 2. Linhagem espírita e afro-brasileira
+
+| # | Descendente | Ascendente | Alcance | Grau | Fonte e localizador | Para a regra de independência |
+|---|---|---|---|---|---|---|
+| G7 | Espiritismo (Kardec) | Magnetismo animal e sonambulismo | O magnetismo é "o princípio" dos fenômenos mediúnicos para Kardec; "fluido magnético" e "fluido universal" na explicação | **A** | `fontes/espiritismo/pd/kardec_livre-des-mediums_1862-3e-ed_ocr-archive.txt:3498` ("Le magnétisme est sans aucun doute le principe de ces phénomènes"), `:6894` (fluido magnético); `kardec_livre-des-esprits_1860-2e-ed_ocr-archive.txt:2591,2613` (fluido universal) | A "física" de Kardec (fluidos) herda o vocabulário do magnetismo. Convergência de "fluido" com outras tradições: ver `GLOSSARIO.md` |
+| G8 | Espiritismo (Kardec) | Espiritualismo americano (mesas girantes) | Ponto de partida do fenômeno observado | **A** | `fontes/espiritismo/pd/kardec_livre-des-esprits_1860-2e-ed_ocr-archive.txt:373` (as "tables tournantes" "paraît avoir été observé d'abord en Amérique") | Espiritismo e espiritualismo anglo-americano compartilham o ponto de partida, mas **divergem** na reencarnação (G10) |
+| G9 | Espiritismo (Kardec) | Evangelho cristão | Ética (*O Evangelho segundo o Espiritismo*, título) | **A** | `fontes/espiritismo/pd/kardec_evangile-selon-le-spiritisme_1866-3e-ed_ocr-archive.txt` (título e conteúdo); `pesquisa/pensadores/religiao.md:288,426` | Kardec cita o Evangelho como fonte: concordância Kardec e Jesus não é independente |
+| G10 | Espiritismo (Kardec) | **Swedenborg** (relação) | Kardec conhece e cita Swedenborg ("Swedenborg et ses adeptes ont eu une nombreuse école"; o nome consta entre os Espíritos signatários do *Livro dos Espíritos*) | **A** (que conhecia); **B** (que foi influenciado, `espiritualidade.md:86`); **C** (que alguma doutrina específica derive dele) | `fontes/espiritismo/pd/kardec_livre-des-mediums_1862-3e-ed_ocr-archive.txt:20257`; `kardec_livre-des-esprits_1860-2e-ed_ocr-archive.txt:2117`; `pesquisa/pensadores/espiritualidade.md:86` `[via secundária]` | A semelhança "o mal traz a própria punição" (Swedenborg, *Céu e Inferno* n. 509; Kardec, CI item 5º) é **convergência a verificar**. Não afirmar derivação; `[lacuna]`: comparar CI com *Heaven and Hell* n. 509 |
+| G11 | Teosofia (Blavatsky) | Espiritismo (Kardec): **independência declarada** | Blavatsky **rejeita** a reencarnação kardecista ("neither Devachan, Karma", reencarnação "arbitrária e imediata") e a identifica como doutrina diferente da sua | **A** | `fontes/esoterismo/pd/blavatsky-key-to-theosophy-1889-gutenberg-55618.txt:6228-6258` | Reencarnação em Kardec e na Teosofia **não** são a mesma voz, apesar do vocabulário: Teosofia deriva de G1, Kardec de G7-G9. Mas ambas nascem do mesmo ambiente espiritualista do séc. XIX (`espiritualidade.md:252`, grau B), o que reduz, sem anular, a independência |
+| G12 | André Luiz (psicografia de Chico Xavier) | Kardec | Doutrina espírita; reencarnação; "lei de causa e efeito" | **A** (a obra se declara espírita); **B** (que usa vocabulário a mais, p. ex. "carma dos hindus") | `pesquisa/pensadores/religiao.md:88-123` (nota de que parte dos kardecistas critica acréscimos, `:121`); `:95` (cita "carma dos hindus"); `:390` (ambiente teosófico, grau B); `pesquisa/pesquisa-chico-xavier.md` | André Luiz e Kardec contam **uma** voz. O vocabulário "carma" em André Luiz pode vir da Teosofia (G1), hipótese `[INTERPRETAÇÃO]` |
+| G13 | Chico Xavier / Emmanuel | André Luiz e Kardec | A mesma obra; "Emmanuel" e "André Luiz" são autorias espirituais declaradas, camadas de autoria separadas (`REGRAS.md`, seção 1, item 4) | **A** | `pesquisa/pensadores/religiao.md:127-138` | Mesma voz |
+| G14 | Umbanda (ala "branca") | Kardec e matriz afro-brasileira | Reencarnação, evolução e "lei do carma" vêm em boa parte do Espiritismo; a ala africanizada fica mais perto do Candomblé | **B** | `pesquisa/pensadores/religiao.md:372,375` (Prandi e estudos) | "Lei do retorno" na Umbanda **não** é voz independente de Kardec. O Candomblé tem outra ética (coletiva), então diverge |
+
+## 3. Linhagem hermética, teosófica e do Novo Pensamento
+
+| # | Descendente | Ascendente | Alcance | Grau | Fonte e localizador | Para a regra de independência |
+|---|---|---|---|---|---|---|
+| G15 | *O Caibalion* (1908) | Novo Pensamento (Atkinson) | Vocabulário de "vibração do pensamento", "lei", "mentalismo"; autoria atribuída a William Walker Atkinson (disputada: Paul Foster Case, Michael Whitty) | **B** | `pesquisa/pensadores/espiritualidade.md:30,45`; `fontes/esoterismo/INDICE.md:77` (autoria disputada); `fontes/esoterismo/pd/kybalion-1908-gutenberg-14209.txt` (capítulo IX, "Vibration") e `atkinson-thought-vibration-1908-archive-ocr.txt` | *Caibalion* e Novo Pensamento: **uma** voz. O *Caibalion* dar "Lei" à causa e efeito não é concordância independente com o karma |
+| G16 | *O Caibalion* | Hermetismo antigo e renascentista (Hermes Trismegisto, *Corpus Hermeticum*) | O **texto** reivindica a descendência ("Hermes... the Great Central Sun of Occultism"; "ancient teachings of India... have their roots in the original Hermetic Teachings"). Não há prova de conteúdo: o *Corpus Hermeticum* real é greco-egípcio dos séc. I a III d.C. e o *Caibalion* é de 1908 | **C** (que haja derivação de conteúdo); a reivindicação em si é grau A (o texto a faz) | `fontes/esoterismo/pd/kybalion-1908-gutenberg-14209.txt:125-134,232-238`; `pesquisa/pensadores/espiritualidade.md:30`; `fontes/esoterismo/pd/mead-thrice-greatest-hermes-vol1-1906-archive-ocr.txt` (acervo de comparação) | A pseudo-antiguidade **não conta como independência**. `[lacuna]`: comparar os sete princípios do *Caibalion* com Mead (1906) e com a literatura renascentista (Ficino); o projeto ainda não fez |
+| G17 | Princípio da "vibração" | David Hartley (1705-1757) | Teoria das vibrações nervosas e associação de ideias; o Novo Pensamento tomou a "vibração" como metáfora | **B** | `pesquisa/pensadores/espiritualidade.md:30` (Chapel, citado via Wikipedia) | Vibração do *Caibalion* é metáfora do séc. XVIII-XIX, não física. Ver `GLOSSARIO.md` |
+| G18 | Novo Pensamento (Mulford, Atkinson, Holmes) | Quimby (1802-1866) e cura mental americana | Linhagem americana de "pensamento cria realidade" | **B** | `pesquisa/pensadores/espiritualidade.md:220-229` | Descendentes (Byrne, McTaggart) são vozes dependentes |
+| G19 | Novo Pensamento | Swedenborg (relação) | Influência de Swedenborg citada como fato histórico | **B** | `pesquisa/pensadores/espiritualidade.md:86` | Voz parcialmente dependente; alcance não detalhado no projeto |
+| G20 | T.R.I. (o projeto) | *Caibalion* e Novo Pensamento | "Distância em frequência", "vibração", "vontade como força", "lei de atração" | **B** | `pesquisa/pensadores/espiritualidade.md:45,236` ("a T.R.I. reinventa o *Caibalion* em vocabulário de física"; "a tradição de onde a T.R.I. mais herda vocabulário") | **Atenção:** concordância entre a T.R.I. e o *Caibalion* é circular: a primeira herda do segundo. Não usar como convergência |
+| G21 | Teosofia (Blavatsky) | Hermetismo, neoplatonismo e "Sabedoria-Religião esotérica" | A Teosofia se apresenta como a continuidade de uma tradição esotérica antiga (Buda, Pitágoras, Orfeu, Sócrates, Jesus "sem escritos") | **A** (que ela o declara); **C** (que haja prova histórica) | `fontes/esoterismo/pd/blavatsky-key-to-theosophy-1889-gutenberg-55618.txt:380-389`; `pesquisa/pensadores/religiao.md:392` (pseudo-história, fraude do séc. XIX) | A reivindicação de antiguidade não é prova de independência |
+| G22 | Antroposofia (Steiner) | Teosofia (Steiner foi da Sociedade Teosófica até 1913) e Goethe | O ciclo *Manifestações do Karma* (GA 120) é de 1910, ainda dentro da Teosofia | **B** | `pesquisa/pensadores/espiritualidade.md:127-131`; corpus de Steiner: `fontes/esoterismo/pd/steiner-goethes-weltanschauung-1897-gutenberg-53569.txt` (Goethe, anterior) | Karma antroposófico não é voz independente do teosófico. Steiner **diverge** em pontos específicos (analogia física do karma), ver `GLOSSARIO.md` |
+
+## 4. Linhagem da pesquisa psíquica, da psicologia e da ciência
+
+| # | Descendente | Ascendente | Alcance | Grau | Fonte e localizador | Para a regra de independência |
+|---|---|---|---|---|---|---|
+| G23 | Jung (sincronicidade) | J. B. Rhine (dados de ESP) e Pauli | Jung baseou boa parte do ensaio nos experimentos de Rhine; Pauli propõe psique e matéria como aspectos complementares | **B** | `pesquisa/pensadores/espiritualidade.md:153-154` | Jung e o REG usam a **mesma linhagem de dados** (Rhine, depois Schmidt e PEAR). Concordância "o efeito não cai com a distância" não é duas observações independentes |
+| G24 | PEAR (Jahn e Dunne) e FieldREG | Linha experimental de Rhine e Schmidt (REG) | Desenho experimental; palavra "ressonância" para o vínculo operador e aparelho | **B** | `pesquisa/pensadores/ciencia.md:22,33,73-78`; `fontes/ciencia/INDICE.md` | O REG do projeto herda o PEAR; não é replicação independente |
+| G25 | Teoria da "transmissão" (o cérebro como filtro ou receptor) | James (1898), depois Bergson, Broad (1949), Huxley (1954), *Irreducible Mind* (2007) | Cadeia de citação explícita, cada elo citando o anterior | **B** | `pesquisa/pensadores/espiritualidade.md:250` (Huxley cita Broad, que remetia a Bergson, via Wikipedia "Mind at Large"); `:210` (*Irreducible Mind* retoma Myers e James) | Cadeia longa de **uma** hipótese. "Cinco autores dizem que o cérebro é receptor" conta como uma linhagem. Axioma da T.R.I. também (`pesquisa/pensadores/00 - Pensadores x Perguntas do Projeto.md:17`) |
+| G26 | Pesquisa psíquica (SPR) | Espiritualismo | A SPR nasceu investigando os fenômenos do espiritualismo; investigou Blavatsky (Relatório Hodgson, 1885) | **B** | `pesquisa/pensadores/espiritualidade.md:116,340` | Relação de **investigação**, não de herança doutrinária |
+| G27 | Kant (*Sonhos de um visionário*, 1766) | Swedenborg (objeto de crítica) | Crítica ao incêndio de Estocolmo (1759) e ao visionarismo | **A** | `fontes/esoterismo/pd/kant-traeume-eines-geistersehers-1766-gutenberg-36076.txt`; `pesquisa/pensadores/espiritualidade.md:88` | Kant é voz **independente e crítica** (não herdeira) |
+| G28 | "Ressonância Intencional" (T.R.I.) | "Ressonância mórfica" (Sheldrake, 1981) | Só o nome. Sem derivação conhecida | **N** | `pesquisa/pensadores/ciencia.md:324` (colisão de nome, nota de posicionamento) | Não contar como convergência. Registrar a colisão no texto do projeto |
+
+## Como acrescentar uma linha
+
+1. Número seguinte (G29...). Colunas iguais às da seção mais próxima.
+2. Escrever o **alcance**: o que foi herdado (vocabulário, doutrina, método de dados). Sem alcance, a linha não vale.
+3. Dar o grau (A, B, C, N) com a fonte e o localizador. Sem fonte, o grau é C e a linha vai marcada `[lacuna]`.
+4. Se a ligação for hipótese do curador, marcar `[INTERPRETAÇÃO]`.
+5. Quando duas linhas mostrarem ciclo (ex.: G15 e G20), anotar o ciclo no campo "regra de independência".
+
+## Lacunas conhecidas
+
+- **Hermetismo:** comparar os sete princípios do *Caibalion* com Mead (1906) e a tradição renascentista (G16). Nenhum corpus do projeto cobre a literatura de Ficino ou de Casaubon.
+- **Swedenborg e Kardec:** conferir CI (1865) contra *Céu e Inferno* n. 509 antes de afirmar influência (G10). O projeto não tem a fonte de Swedenborg em `fontes/` além das citações de `espiritualidade.md`.
+- **Magnetismo animal (Mesmer, Puységur):** G7 cita Kardec, não Mesmer. Faltam as fontes primárias.
+- **Origem comum Vedānta, sāṃkhya e budismo (G4):** sem fonte no projeto; ver `oriente/INDICE.md`, Lacunas.
+- **Ordem cronológica Upaniṣads, jainismo, Pāli (G2):** não resolvida; a regra de independência assume a família única até haver fonte.
+- **Umbanda, Candomblé e Teosofia (G14):** o projeto só tem fonte secundária (Prandi).
+- **Novo Pensamento e Teosofia:** relações entre Atkinson e a Sociedade Teosófica não verificadas.

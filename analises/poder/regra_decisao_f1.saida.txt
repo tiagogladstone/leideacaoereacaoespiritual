@@ -1,0 +1,340 @@
+
+==============================================================================
+1. Tamanhos (conta própria a partir de PARAM)
+==============================================================================
+ciclos primários por dia           = 864
+ciclos primários planejados (10 d) = 8640  -> bits = 8.640e+09
+ciclos injetados (2%)              = 173
+ciclos primários sem injeção, fim  = 8467  -> N = 8.467e+09 bits
+escala reduzida de 1 dia (só teste da estatística, §3 e §4; a F1 não tem olhada) = 847 ciclos
+ciclos SILÊNCIO: 1 dia = 360, fim = 3600
+ciclos do calendário no plano = 14400
+
+==============================================================================
+2. Gasto de alfa (rodada 5: sem olhada; o alfa inteiro vai para o teste final)
+==============================================================================
+alfa pré-registrado = 0.005; z_(1-alfa) exato = 2.57583
+fronteira final c = 2.576 (menor valor com 3 casas e P(Z >= c) <= alfa): P(Z >= 2.576) = 0.004998  (<= 0.005? True); com 2.575: 0.005012 (<= 0.005? False)
+referência, desenho anterior com olhada (c1 = 4,0; c2 = 2,58): 3.167e-05 + 0.00494 = 0.00497
+Monte Carlo do teste único (2000000 sorteios, semente 20261211): alfa = 0.00493 (EP 0.00005)
+
+==============================================================================
+3. Por que o p empírico dos time slides não decide
+==============================================================================
+Menor p empírico com B time slides = 1/(B+1).
+B para erro padrão relativo de 10% no p da fronteira final (p = 5.00e-03): 19910
+deslocamentos circulares distintos disponíveis: fim = 8466; escala de 1 dia = 846
+-> o p empírico por deslocamento não alcança erro relativo de 10% na fronteira (faltam 11444 deslocamentos); decide só o Z_dec.
+Referência para uma olhada futura (F2) com fronteira 4,0: B >= 31574 só para o p mínimo alcançá-la.
+Erro relativo de V_TS com todos os deslocamentos (aprox. sqrt(2/(M-1))): 1 dia = 0.049, fim = 0.015
+
+==============================================================================
+4. Nulo por Monte Carlo: taxa de cruzamento (Z >= c) por estatística
+==============================================================================
+bin  = S/sqrt(M n/4) (variância teórica)       sil = S/sqrt(V_SIL) (regra antiga, só SILÊNCIO)
+rand = S/sqrt(sum d_i^2)                       dec = S/sqrt(max(V_bin, V_SIL, V_rand[, V_TS]))
+Valores de referência N(0,1): P(Z>=2.0) = 0.02275, P(Z>=2.576) = 0.00500, P(Z>=3.0) = 0.00135
+
+[A_ideal] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02145, Z>=2.576: 0.00515, Z>=3.0: 0.00175
+  sil   Z>=2.0: 0.02195, Z>=2.576: 0.00505, Z>=3.0: 0.00175
+  rand  Z>=2.0: 0.02175, Z>=2.576: 0.00505, Z>=3.0: 0.00175
+  dec   Z>=2.0: 0.02105, Z>=2.576: 0.00495, Z>=3.0: 0.00170
+
+[A_ideal] escala 1 dia (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02291, Z>=2.576: 0.00482, Z>=3.0: 0.00133
+  sil   Z>=2.0: 0.02336, Z>=2.576: 0.00502, Z>=3.0: 0.00134
+  rand  Z>=2.0: 0.02311, Z>=2.576: 0.00464, Z>=3.0: 0.00124
+  dec   Z>=2.0: 0.02064, Z>=2.576: 0.00417, Z>=3.0: 0.00099
+
+[B_inflada_4x] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.16225, Z>=2.576: 0.09965, Z>=3.0: 0.06825
+  sil   Z>=2.0: 0.02425, Z>=2.576: 0.00600, Z>=3.0: 0.00150
+  rand  Z>=2.0: 0.02440, Z>=2.576: 0.00595, Z>=3.0: 0.00155
+  dec   Z>=2.0: 0.02370, Z>=2.576: 0.00580, Z>=3.0: 0.00150
+
+[B_inflada_4x] escala 1 dia (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.15991, Z>=2.576: 0.10102, Z>=3.0: 0.06949
+  sil   Z>=2.0: 0.02312, Z>=2.576: 0.00513, Z>=3.0: 0.00149
+  rand  Z>=2.0: 0.02303, Z>=2.576: 0.00481, Z>=3.0: 0.00144
+  dec   Z>=2.0: 0.02109, Z>=2.576: 0.00430, Z>=3.0: 0.00124
+
+[C_chamada_2x] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.07890, Z>=2.576: 0.03435, Z>=3.0: 0.01585
+  sil   Z>=2.0: 0.07920, Z>=2.576: 0.03460, Z>=3.0: 0.01570
+  rand  Z>=2.0: 0.02250, Z>=2.576: 0.00420, Z>=3.0: 0.00165
+  dec   Z>=2.0: 0.02250, Z>=2.576: 0.00420, Z>=3.0: 0.00165
+
+[C_chamada_2x] escala 1 dia (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.07787, Z>=2.576: 0.03370, Z>=3.0: 0.01635
+  sil   Z>=2.0: 0.07831, Z>=2.576: 0.03389, Z>=3.0: 0.01673
+  rand  Z>=2.0: 0.02219, Z>=2.576: 0.00510, Z>=3.0: 0.00128
+  dec   Z>=2.0: 0.02219, Z>=2.576: 0.00510, Z>=3.0: 0.00128
+
+[D_estalos] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.03510, Z>=2.576: 0.00930, Z>=3.0: 0.00330
+  sil   Z>=2.0: 0.02130, Z>=2.576: 0.00515, Z>=3.0: 0.00140
+  rand  Z>=2.0: 0.02155, Z>=2.576: 0.00455, Z>=3.0: 0.00130
+  dec   Z>=2.0: 0.02010, Z>=2.576: 0.00420, Z>=3.0: 0.00120
+
+[D_estalos] escala 1 dia (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.03572, Z>=2.576: 0.01065, Z>=3.0: 0.00370
+  sil   Z>=2.0: 0.02482, Z>=2.576: 0.00625, Z>=3.0: 0.00185
+  rand  Z>=2.0: 0.02234, Z>=2.576: 0.00464, Z>=3.0: 0.00132
+  dec   Z>=2.0: 0.01900, Z>=2.576: 0.00364, Z>=3.0: 0.00091
+
+[E_deriva_ar09] escala fim (M = 8467), 20000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02395, Z>=2.576: 0.00645, Z>=3.0: 0.00160
+  sil   Z>=2.0: 0.02435, Z>=2.576: 0.00605, Z>=3.0: 0.00195
+  rand  Z>=2.0: 0.02370, Z>=2.576: 0.00615, Z>=3.0: 0.00155
+  dec   Z>=2.0: 0.02180, Z>=2.576: 0.00535, Z>=3.0: 0.00140
+
+[E_deriva_ar09] escala 1 dia (M = 847), 100000 experimentos nulos, V_TS na máx.: não
+  bin   Z>=2.0: 0.02284, Z>=2.576: 0.00537, Z>=3.0: 0.00133
+  sil   Z>=2.0: 0.02658, Z>=2.576: 0.00738, Z>=3.0: 0.00261
+  rand  Z>=2.0: 0.02250, Z>=2.576: 0.00511, Z>=3.0: 0.00125
+  dec   Z>=2.0: 0.01728, Z>=2.576: 0.00350, Z>=3.0: 0.00071
+
+[F_bug_alvo_pares] escala 1 dia (M = 847), 3000 experimentos nulos, V_TS na máx.: sim
+  bin   Z>=2.0: 0.07367, Z>=2.576: 0.03133, Z>=3.0: 0.01267
+  sil   Z>=2.0: 0.08000, Z>=2.576: 0.03600, Z>=3.0: 0.01800
+  rand  Z>=2.0: 0.07700, Z>=2.576: 0.03000, Z>=3.0: 0.01233
+  dec   Z>=2.0: 0.02033, Z>=2.576: 0.00300, Z>=3.0: 0.00200
+
+[A_ideal] escala 1 dia (M = 847), 3000 experimentos nulos, V_TS na máx.: sim
+  bin   Z>=2.0: 0.02000, Z>=2.576: 0.00333, Z>=3.0: 0.00167
+  sil   Z>=2.0: 0.02000, Z>=2.576: 0.00300, Z>=3.0: 0.00133
+  rand  Z>=2.0: 0.01967, Z>=2.576: 0.00333, Z>=3.0: 0.00200
+  dec   Z>=2.0: 0.01767, Z>=2.576: 0.00300, Z>=3.0: 0.00067
+
+EP de uma taxa de 0,005 com 20.000 experimentos = 0.00050; com 100.000 = 0.00022; com 3.000 = 0.00129
+
+==============================================================================
+5. Previsões e poder no teste final (aprox. normal; kappa = inflação da variância do microfone)
+==============================================================================
+Z_esp = 2 eps sqrt(N/kappa) ; P(cruzar 2.576) = Phi(Z_esp - c sqrt(1 + 4 eps^2 n / kappa)); N = 8.467e+09
+  eps PEAR 1e-4       kappa 1: Z_esp = 18.40, P(Sucesso) = 1.000
+  eps PEAR 1e-4       kappa 2: Z_esp = 13.01, P(Sucesso) = 1.000
+  eps PEAR 1e-4       kappa 4: Z_esp =  9.20, P(Sucesso) = 1.000
+  eps PortREG 1e-5    kappa 1: Z_esp =  1.84, P(Sucesso) = 0.231
+  eps PortREG 1e-5    kappa 2: Z_esp =  1.30, P(Sucesso) = 0.101
+  eps PortREG 1e-5    kappa 4: Z_esp =  0.92, P(Sucesso) = 0.049
+  eps fracasso 1,5e-5 kappa 1: Z_esp =  2.76, P(Sucesso) = 0.573
+  eps fracasso 1,5e-5 kappa 2: Z_esp =  1.95, P(Sucesso) = 0.266
+  eps fracasso 1,5e-5 kappa 4: Z_esp =  1.38, P(Sucesso) = 0.116
+  Monte Carlo com V_TS na máx., escala de 1 dia (eps = 0.0001, 1000 exp.): P(Z_dec >= 2.576) = 0.999; V_dec médio / (M n/4) = 1.0807  (só mede o custo da V_TS; não decide)
+
+==============================================================================
+6. Zona de Fracasso em Z (eps_sup < 1,5e-5, 95% unilateral, com V_dec)
+==============================================================================
+  kappa 1: EP(eps) = 5.434e-06; Fracasso <=> Z_dec < 1.116
+  kappa 2: EP(eps) = 7.685e-06; Fracasso <=> Z_dec < 0.307
+  kappa 4: EP(eps) = 1.087e-05; Fracasso <=> Z_dec < -0.265
+  z_0,95 unilateral = 1.6449
+  (Z_dec < 2.576 em todos os casos: Sucesso e Fracasso não se sobrepõem.)
+
+==============================================================================
+7. Injeção cega: tamanho e portão de validade
+==============================================================================
+ciclos injetados = 173, bits = 1.730e+08, EP(eps) = 3.801e-05, z esperado = 5.26
+Portão: IC de 99% (bilateral, z = 2.5758) do eps dos injetados contém 2e-4 e exclui 0
+  P(IC exclui 0 | pipeline correto, kappa 1) = 0.9964
+  P(IC contém 2e-4 | pipeline correto) = 0.99 (cobertura nominal)
+  P(portão reprova um pipeline correto) <= 0.0136 (limite da união)
+  kappa 2: z esperado = 3.72; P(exclui 0) = 0.8738
+  kappa 4: z esperado = 2.63; P(exclui 0) = 0.5218
+Com a V_dec (a V_rand e a V_TS dos injetados incluem o próprio efeito):
+  fator sqrt(1 + 4 eps_inj^2 n / kappa) = 1.0770 (igual para todo kappa, porque eps_inj = 2e-4 x sqrt(kappa))
+  z esperado com V_dec = 4.88
+  aprox. normal: P(IC não exclui 0) = 0.0064; P(IC não contém eps_inj) = 0.0055; P(reprova) <= 0.0120
+  Monte Carlo do portão com V_dec completa (kappa 1, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.76; reprova um pipeline correto = 0.0054 (EP 0.0010)
+  Monte Carlo do portão com V_dec completa (kappa 4, eps_inj escalado, 5000 portões, semente 20261211+200..): z médio = 4.77; reprova um pipeline correto = 0.0074 (EP 0.0012)
+Inversões por ciclo marcado, inteiro fixado antes do selo, k_inj = round(200 sqrt(max(1, kappa_hat))):
+  kappa_hat 0.8: k_inj = 200; kappa_hat 1.0: k_inj = 200; kappa_hat 1.3: k_inj = 228; kappa_hat 2.0: k_inj = 283; kappa_hat 4.0: k_inj = 400  (caso S3: kappa_hat = 1.0, k_inj = 200)
+
+==============================================================================
+8. Exame de admissão (T-064 / T-157)
+==============================================================================
+5000 experimentos nulos; intervalo binomial de 99% em alfa = 0.005: 13 a 39 rejeições
+  P(dentro | taxa real = 0.00500) = 0.994
+  P(reprovar | taxa real = 2 alfa) = 0.936
+  P(reprovar | taxa real = 0,0025, analisador conservador demais) = 0.519
+Injeção de poder: eps com 99% de poder na final (kappa 1) = 2.664e-05
+  usando eps = 2,7e-5: poder = 0.9916; P(>= 95 de 100 cruzam) = 0.9998
+  se o pipeline perdesse metade do efeito (eps efetivo 1,35e-5): poder = 0.464; P(>= 95 de 100) = 1.87e-14
+Cobertura do eps_sup: 100 arquivos com eps = 1,5e-5; quantos caem em Fracasso (esperado 5%)
+  aceitar <= 11: P(reprovar | cobertura correta) = 0.0043; P(reprovar | 20% caem em Fracasso) = 0.987
+
+==============================================================================
+9. Parada opcional depois de espiar o Z (nulo; motivo da regra das lacunas)
+==============================================================================
+tetos fixados como contagens: desvios <= 144 ciclos do calendário (1% de 14400); perdas totais <= 720 (5% de 14400)
+  sem regra, espia no fim de cada um dos 10 dias e para se Z >= 2.576: alfa = 0.02381 (EP 0.00034, 200000 exp.)
+  com a regra (mesmo passeio para todas as janelas, 200000 exp., semente 20261211+320..327):
+    parar sem invalidar só se faltarem <= 86 ciclos primários (1.0% de 8467), espiando a cada ciclo [teto dos desvios, perdas espalhadas]: alfa = 0.00613 (EP 0.00017)
+    parar sem invalidar só se faltarem <= 144 ciclos primários (1.7% de 8467), espiando a cada ciclo [teto dos desvios, perdas concentradas nos primários]: alfa = 0.00660 (EP 0.00018)
+    parar sem invalidar só se faltarem <= 288 ciclos primários (3.4% de 8467), espiando a cada ciclo [alternativa de 2%, concentradas]: alfa = 0.00728 (EP 0.00019)
+    parar sem invalidar só se faltarem <= 432 ciclos primários (5.1% de 8467), espiando a cada ciclo [teto total, perdas espalhadas]: alfa = 0.00791 (EP 0.00020)
+    parar sem invalidar só se faltarem <= 720 ciclos primários (8.5% de 8467), espiando a cada ciclo [teto total, perdas concentradas nos primários]: alfa = 0.00908 (EP 0.00021)
+  referência sem parada opcional: 0.00500
+  Esta conta supõe quem espia o Z (conhece o s dos ciclos passados) e d independente entre
+  ciclos. Pausar e retomar não ganha mais que parar SÓ SE a decisão de perder o ciclo c não
+  depende de s_c d_c. Isso vale (1) se quem decide não conhece s_c, que é o que a trava de
+  tempo do drand garante durante a coleta (ninguém tem a chave; sem olhada, todo registro
+  libera só em R_fim), ou (2) se, conhecendo s_c, o d_c não puder ser previsto pelos ciclos já
+  selados. Com deriva entre ciclos (rho > 0) e s_c conhecido, o passado prediz d_c e a decisão
+  deixa de ser independente: ver §12, linha 'preditivo'. Contra quem edita o log depois do
+  selo, este limite também NÃO vale (§12).
+
+==============================================================================
+10. Chance de cada zona por modelo e por kappa (aprox. normal, EP com V_dec; sem olhada)
+==============================================================================
+  eps = 0.0e+00, kappa 1: P(Sucesso) = 0.005, P(Fracasso) = 0.868, P(Inconclusivo) = 0.127  (200000 sorteios)
+  eps = 0.0e+00, kappa 2: P(Sucesso) = 0.005, P(Fracasso) = 0.623, P(Inconclusivo) = 0.372  (200000 sorteios)
+  eps = 0.0e+00, kappa 4: P(Sucesso) = 0.005, P(Fracasso) = 0.397, P(Inconclusivo) = 0.598  (200000 sorteios)
+  eps = 1.0e-05, kappa 1: P(Sucesso) = 0.231, P(Fracasso) = 0.233, P(Inconclusivo) = 0.536  (200000 sorteios)
+  eps = 1.0e-05, kappa 2: P(Sucesso) = 0.101, P(Fracasso) = 0.160, P(Inconclusivo) = 0.738  (200000 sorteios)
+  eps = 1.0e-05, kappa 4: P(Sucesso) = 0.048, P(Fracasso) = 0.118, P(Inconclusivo) = 0.833  (200000 sorteios)
+  eps = 1.5e-05, kappa 1: P(Sucesso) = 0.573, P(Fracasso) = 0.050, P(Inconclusivo) = 0.378  (200000 sorteios)
+  eps = 1.5e-05, kappa 2: P(Sucesso) = 0.265, P(Fracasso) = 0.051, P(Inconclusivo) = 0.684  (200000 sorteios)
+  eps = 1.5e-05, kappa 4: P(Sucesso) = 0.116, P(Fracasso) = 0.049, P(Inconclusivo) = 0.834  (200000 sorteios)
+  eps = 1.0e-04, kappa 1: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  eps = 1.0e-04, kappa 2: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  eps = 1.0e-04, kappa 4: P(Sucesso) = 1.000, P(Fracasso) = 0.000, P(Inconclusivo) = 0.000  (200000 sorteios)
+  (o portão de validade e a regra das lacunas ficam fora desta conta: ela supõe o portão aprovado)
+
+==============================================================================
+11. Injetor que mexe em ciclos não marcados (motivo da contagem de bits alterados)
+==============================================================================
+PEDIDO planejados = 4320; marcados = 173; não marcados no primário = 4147
+Bug 'injeta em todo PEDIDO, marca só os sorteados', kappa 1:
+  fim: S = 4147 x 200 = 8.294e+05; Z_dec = 17.4 (com V_bin só: 18.0)
+  ciclos não marcados com +200 que bastam para Z_dec >= 2.576 no fim: 596 (14.4% dos PEDIDO não marcados)
+  O portão das injeções não vê isso (olha só os marcados), e o exame de admissão roda sobre
+  dados simulados, não sobre o daemon. Daí a contagem popcount(bruto antes XOR bruto depois) e o
+  hash do bruto antes do injetor, no registro cifrado de fim de ciclo, conferidos na abertura:
+  um único ciclo não marcado com contagem != 0 já torna o resultado Inválido (artefato).
+
+==============================================================================
+12. Descarte de ciclos depois de os bits existirem (rodada 3; nulo, kappa 1, sem olhada)
+==============================================================================
+8467 ciclos primários não injetados, dos quais ~4147 PEDIDO; SILÊNCIO = 3600; 1000 experimentos por linha; fronteira 2.576
+  desenho antigo (bits legíveis antes do selo): descarta PEDIDO com s d < -t
+    K =    0 descartes: P(Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = 0.04
+    K =   86 descartes: P(Z_dec >= 2.576) = 0.344 (EP 0.015); Z_dec médio = 2.18
+    K =  144 descartes: P(Z_dec >= 2.576) = 0.810 (EP 0.012); Z_dec médio = 3.38
+    K =  200 descartes: P(Z_dec >= 2.576) = 0.968 (EP 0.006); Z_dec médio = 4.45
+    K =  432 descartes: P(Z_dec >= 2.576) = 1.000 (EP 0.001); Z_dec médio = 8.18
+    K =  720 descartes: P(Z_dec >= 2.576) = 1.000 (EP 0.001); Z_dec médio = 11.83
+  desenho novo (bits só depois do selo): descarta sem ver o d, quando Z corrente >= 2.576
+    K =    0 descartes: P(Z_dec >= 2.576) = 0.002 (EP 0.001); Z_dec médio = -0.07
+    K =   86 descartes: P(Z_dec >= 2.576) = 0.001 (EP 0.001); Z_dec médio = -0.03
+    K =  144 descartes: P(Z_dec >= 2.576) = 0.006 (EP 0.002); Z_dec médio = 0.00
+    K =  200 descartes: P(Z_dec >= 2.576) = 0.007 (EP 0.003); Z_dec médio = 0.02
+    K =  432 descartes: P(Z_dec >= 2.576) = 0.007 (EP 0.003); Z_dec médio = -0.03
+    K =  720 descartes: P(Z_dec >= 2.576) = 0.004 (EP 0.002); Z_dec médio = 0.04
+  Leitura: com os bits legíveis antes do selo, o teto limita só a parada; o descarte ciclo a
+  ciclo fabrica um positivo dentro dos tetos. Com o bloco cifrado até o selo e d independente
+  entre ciclos, a decisão de perder um ciclo não vê o d dele e o ganho cai ao da parada (§9).
+  As duas linhas supõem que quem decide conhece o s (quebrou o cegamento). Quem EDITA o log
+  depois do selo (apaga ciclos selados e refaz a cadeia) volta à linha 'seletivo'.
+
+Rodadas 4 e 5: descarte PREDITIVO (o s do ciclo e o d do último ciclo selado; deriva AR(1) por minuto)
+  calendário inteiro: 14400 ciclos, braços 30/30/25/15, 4% dos PEDIDO marcados; primários esperados ~8467; d_prev = último ciclo selado da fonte física (sem PRNG)
+  portão: T = sum s d_prev / sqrt(sum d_prev^2) sobre os PEDIDO não marcados e os PERGUNTA perdidos com registro de sorteio; Inválido se |T| >= 3.0. T_ped = o T da rodada 4 (só PEDIDO), para comparação
+  referência N(0,1): P(|T| >= 3.0) = 0.0027; limite de Hoeffding, dados os d (vale para qualquer número de perdas): 0.0222
+  atacante que ignora o portão: perde primário (PEDIDO ou PERGUNTA) com s d_prev < -t
+    rho = 0.05, K = 144: P(Z_dec >= 2.576) = 0.012 (EP 0.003); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.10  (1000 exp.)
+    rho = 0.05, K = 720: P(Z_dec >= 2.576) = 0.015 (EP 0.004); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.36  (1000 exp.)
+    rho = 0.10, K = 144: P(Z_dec >= 2.576) = 0.004 (EP 0.002); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.22  (1000 exp.)
+    rho = 0.10, K = 720: P(Z_dec >= 2.576) = 0.041 (EP 0.006); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.84  (1000 exp.)
+    rho = 0.20, K = 144: P(Z_dec >= 2.576) = 0.020 (EP 0.004); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.47  (1000 exp.)
+    rho = 0.20, K = 720: P(Z_dec >= 2.576) = 0.221 (EP 0.013); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 1.80  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.576) = 0.726 (EP 0.014); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 3.16  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.576) = 1.000 (EP 0.001); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 1.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 12.17  (1000 exp.)
+  o mesmo só em PERGUNTA (achado da rodada 4: escapava do T só de PEDIDO)
+    rho = 0.05, K = 144: P(Z_dec >= 2.576) = 0.004 (EP 0.002); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.15  (1000 exp.)
+    rho = 0.05, K = 720: P(Z_dec >= 2.576) = 0.016 (EP 0.004); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.38  (1000 exp.)
+    rho = 0.10, K = 144: P(Z_dec >= 2.576) = 0.010 (EP 0.003); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.21  (1000 exp.)
+    rho = 0.10, K = 720: P(Z_dec >= 2.576) = 0.040 (EP 0.006); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.91  (1000 exp.)
+    rho = 0.20, K = 144: P(Z_dec >= 2.576) = 0.018 (EP 0.004); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 0.42  (1000 exp.)
+    rho = 0.20, K = 720: P(Z_dec >= 2.576) = 0.227 (EP 0.013); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 1.80  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.576) = 0.630 (EP 0.015); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 2.94  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.576) = 1.000 (EP 0.001); P(|T| >= 3) = 1.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.000 (EP 0.001); Z_dec médio = 10.34  (1000 exp.)
+  atacante que conhece o portão novo (heurística; o ótimo pode ganhar mais)
+    rho = 0.05, K = 144: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.026; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = -0.01  (1000 exp.)
+    rho = 0.05, K = 720: P(Z_dec >= 2.576) = 0.006 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.030; P(portão passa e Z_dec >= 2.576) = 0.006 (EP 0.002); Z_dec médio = 0.06  (1000 exp.)
+    rho = 0.10, K = 144: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.030; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = 0.04  (1000 exp.)
+    rho = 0.10, K = 720: P(Z_dec >= 2.576) = 0.003 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.029; P(portão passa e Z_dec >= 2.576) = 0.003 (EP 0.002); Z_dec médio = 0.08  (1000 exp.)
+    rho = 0.20, K = 144: P(Z_dec >= 2.576) = 0.010 (EP 0.003); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.032; P(portão passa e Z_dec >= 2.576) = 0.010 (EP 0.003); Z_dec médio = 0.09  (1000 exp.)
+    rho = 0.20, K = 720: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.034; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = 0.12  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.576) = 0.023 (EP 0.005); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.020; P(portão passa e Z_dec >= 2.576) = 0.023 (EP 0.005); Z_dec médio = 0.70  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.576) = 0.079 (EP 0.009); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.037; P(portão passa e Z_dec >= 2.576) = 0.079 (EP 0.009); Z_dec médio = 1.12  (1000 exp.)
+  perdas honestas, independentes de s (taxa de Inválido por engano)
+    rho = 0.00, K =  10: P(Z_dec >= 2.576) = 0.003 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.003 (EP 0.002); Z_dec médio = -0.03  (1000 exp.)
+    rho = 0.00, K = 144: P(Z_dec >= 2.576) = 0.008 (EP 0.003); P(|T| >= 3) = 0.002; P(|T_ped| >= 3) = 0.004; P(portão passa e Z_dec >= 2.576) = 0.008 (EP 0.003); Z_dec médio = -0.01  (1000 exp.)
+    rho = 0.00, K = 720: P(Z_dec >= 2.576) = 0.003 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.001; P(portão passa e Z_dec >= 2.576) = 0.003 (EP 0.002); Z_dec médio = 0.00  (1000 exp.)
+    rho = 0.90, K =  10: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = 0.02  (1000 exp.)
+    rho = 0.90, K = 144: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.001; P(|T_ped| >= 3) = 0.003; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = -0.04  (1000 exp.)
+    rho = 0.90, K = 720: P(Z_dec >= 2.576) = 0.006 (EP 0.002); P(|T| >= 3) = 0.002; P(|T_ped| >= 3) = 0.002; P(portão passa e Z_dec >= 2.576) = 0.006 (EP 0.002); Z_dec médio = -0.04  (1000 exp.)
+  Teto aproximado do atacante que conhece o portão (conta normal, sem a mudança da V_rand): ele
+  perde os K primários de maior |d_prev|, com sinais ajustados para T = -limiar; o ganho esperado
+  em S é rho x limiar x sqrt(B), B = K x E[d^2 | |d| > a], P(|d| > a) = K/n_alvo:
+    rho = 0.05, K = 144: ganho em Z ~ 0.05; P(Z_dec >= 2.576) ~ 0.006
+    rho = 0.10, K = 144: ganho em Z ~ 0.11; P(Z_dec >= 2.576) ~ 0.007
+    rho = 0.20, K = 144: ganho em Z ~ 0.21; P(Z_dec >= 2.576) ~ 0.009
+    rho = 0.90, K = 144: ganho em Z ~ 0.96; P(Z_dec >= 2.576) ~ 0.053
+    rho = 0.05, K = 720: ganho em Z ~ 0.09; P(Z_dec >= 2.576) ~ 0.007
+    rho = 0.10, K = 720: ganho em Z ~ 0.19; P(Z_dec >= 2.576) ~ 0.008
+    rho = 0.20, K = 720: ganho em Z ~ 0.38; P(Z_dec >= 2.576) ~ 0.014
+    rho = 0.90, K = 720: ganho em Z ~ 1.70; P(Z_dec >= 2.576) ~ 0.191
+  Leitura: com deriva, quem conhece o s no início do ciclo ganha sem ver os bits do ciclo, e os
+  limites da §9 só valem com rho = 0. O T pega o atacante que ignora o portão, nos dois braços; o
+  que conhece o portão ainda ganha, e o ganho cresce com rho. A barreira estrutural é que ninguém
+  conheça o s durante a coleta (trava de tempo do drand, PM §7.1); o T é rede de segurança e só
+  vê perdas posteriores à gravação do registro de sorteio (as anteriores: §14).
+
+==============================================================================
+13. Cortes de energia no teste de aceite (zero 'selo sem bloco' em N cortes)
+==============================================================================
+Com zero falhas em N cortes sorteados na janela gravação do bloco -> selo, o limite superior
+unilateral de 95% da chance de 'selo sem bloco' por corte é p_sup = 1 - 0,05^(1/N).
+  N =  10: p_sup = 0.259; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.776
+  N =  30: p_sup = 0.095; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.393
+  N =  60: p_sup = 0.049; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.221
+  N = 100: p_sup = 0.030; se a coleta tiver 5 cortes reais (exemplo), P(algum selo sem bloco) <= 0.139
+  O teste não prova p = 0: a proteção é o fsync(bloco) + fsync(diretório), a cópia redundante
+  noutro dispositivo físico antes do selo e o fsync do log depois de cada registro (PM §7.1
+  item 3); o teste confere que o código faz isso. Rodada 5: em cada um dos N cortes exige-se
+  também cadeia verificável depois do reinício (regra de recuperação: trunca o registro final
+  incompleto, registra o fato, e o ciclo vira perda comum). O mesmo limite p_sup vale para
+  'cadeia que não verifica' por corte.
+
+==============================================================================
+14. Ciclos com lacre e sem registro de sorteio (rodada 5: teto próprio)
+==============================================================================
+Quem instrumenta o daemon lê o s logo depois do sorteio e pode interromper o ciclo antes de o
+registro de sorteio ser gravado: a perda não tem registro e o T (§12) não a vê. Ganho desse ataque
+('invisível'; conhece o s, usa d_prev, sem T; nulo, kappa 1, 1000 exp. por linha):
+    rho = 0.20, K =   3: P(Z_dec >= 2.576) = 0.003 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.003 (EP 0.002); Z_dec médio = -0.05  (1000 exp.)
+    rho = 0.20, K =   5: P(Z_dec >= 2.576) = 0.004 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.004 (EP 0.002); Z_dec médio = 0.06  (1000 exp.)
+    rho = 0.20, K =  10: P(Z_dec >= 2.576) = 0.005 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.005 (EP 0.002); Z_dec médio = 0.03  (1000 exp.)
+    rho = 0.20, K =  20: P(Z_dec >= 2.576) = 0.002 (EP 0.001); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.002 (EP 0.001); Z_dec médio = 0.07  (1000 exp.)
+    rho = 0.90, K =   3: P(Z_dec >= 2.576) = 0.004 (EP 0.002); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.004 (EP 0.002); Z_dec médio = 0.10  (1000 exp.)
+    rho = 0.90, K =   5: P(Z_dec >= 2.576) = 0.010 (EP 0.003); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.010 (EP 0.003); Z_dec médio = 0.15  (1000 exp.)
+    rho = 0.90, K =  10: P(Z_dec >= 2.576) = 0.014 (EP 0.004); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.014 (EP 0.004); Z_dec médio = 0.25  (1000 exp.)
+    rho = 0.90, K =  20: P(Z_dec >= 2.576) = 0.016 (EP 0.004); P(|T| >= 3) = 0.000; P(|T_ped| >= 3) = 0.000; P(portão passa e Z_dec >= 2.576) = 0.016 (EP 0.004); Z_dec médio = 0.49  (1000 exp.)
+Conta normal do ganho esperado (perde os K primários de s d_prev mais negativo; sem a mudança da
+V_rand): ganho em S ~ rho x K x E[-s d_prev | s d_prev < -t], P(s d_prev < -t) = K/n_alvo:
+    K =  3: rho = 0.2: ganho em Z ~ 0.02, P(Z_dec >= 2.576) ~ 0.0054; rho = 0.9: ganho em Z ~ 0.11, P(Z_dec >= 2.576) ~ 0.0068
+    K =  5: rho = 0.2: ganho em Z ~ 0.04, P(Z_dec >= 2.576) ~ 0.0056; rho = 0.9: ganho em Z ~ 0.17, P(Z_dec >= 2.576) ~ 0.0081
+    K = 10: rho = 0.2: ganho em Z ~ 0.07, P(Z_dec >= 2.576) ~ 0.0061; rho = 0.9: ganho em Z ~ 0.32, P(Z_dec >= 2.576) ~ 0.0122
+    K = 20: rho = 0.2: ganho em Z ~ 0.14, P(Z_dec >= 2.576) ~ 0.0073; rho = 0.9: ganho em Z ~ 0.61, P(Z_dec >= 2.576) ~ 0.0247
+Taxa honesta: a janela lacre -> registro de sorteio gravado (sorteio + tlock ~19 ms + fsync do log)
+tem duração w; uma interrupção em instante uniforme no minuto cai nela com chance w/60 s.
+Teto proposto: <= 5 ciclos do calendário com lacre e sem registro de sorteio (mais -> Inválido).
+  w = 0.1 s,  20 interrupções honestas na coleta: esperado 0.033 ciclos nessa condição; P(> 5) = 8.14e-13
+  w = 0.1 s, 100 interrupções honestas na coleta: esperado 0.167 ciclos nessa condição; P(> 5) = 2.23e-08
+  w = 1.0 s,  20 interrupções honestas na coleta: esperado 0.333 ciclos nessa condição; P(> 5) = 6.79e-07
+  w = 1.0 s, 100 interrupções honestas na coleta: esperado 1.667 ciclos nessa condição; P(> 5) = 6.75e-03
+  (w e o número de interrupções são exemplos; w é medido no teste de aceite, T-058/T-059.)
