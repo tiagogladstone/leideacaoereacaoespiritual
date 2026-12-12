@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Interfone com o Outro Lado</title>
+<style>
+:root {
+  --noite: #131A33;
+  --noite2: #212B4D;
+  --creme: #F6F1E6;
+  --creme2: #EDE4D0;
+  --papel: #FFFCF5;
+  --ouro: #E8B44C;
+  --azul: #8DB8E8;
+  --azulesc: #2C5F9E;
+  --tinta: #1B2240;
+  --suave: #4A5068;
+  --claro: #C9D3EA;
+  --ourotx: #8A5A08;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: 'Avenir Next','Segoe UI',Verdana,sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+section.escuro { background: var(--noite); color: var(--creme); }
+section.ouro { background: var(--ouro); color: var(--tinta); }
+
+h1 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 104px; font-weight: 600; line-height: 1.04; margin: 0; }
+h2 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 64px; font-weight: 600; line-height: 1.08; margin: 0; }
+h3 { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 36px; font-weight: 600; line-height: 1.15; margin: 0; }
+p { font-size: 28px; line-height: 1.4; margin: 0; }
+
+.topo { display: flex; flex-direction: column; gap: 12px; }
+.olho { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ourotx); }
+.escuro .olho { color: var(--ouro); }
+.ouro .olho { color: var(--tinta); }
+
+.txt { font-size: 26px; line-height: 1.4; color: var(--suave); }
+.escuro .txt { color: var(--claro); }
+.grande { font-size: 36px; line-height: 1.3; }
+
+.fonte { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.3; color: var(--suave); }
+.escuro .fonte { color: var(--claro); }
+.ouro .fonte { color: var(--tinta); }
+
+.selo { align-self: flex-start; font-size: 24px; font-weight: 700; padding: 10px 24px; border-radius: 40px; background: var(--ouro); color: var(--tinta); }
+.selo-azul { background: var(--azul); color: var(--tinta); }
+.selo-tinta { background: var(--tinta); color: var(--creme); }
+
+.card { background: var(--papel); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 24px rgba(27, 34, 64, 0.08); }
+.escuro .card { background: var(--noite2); box-shadow: none; }
+.linha { display: flex; gap: 28px; }
+.linha .card { flex: 1; }
+
+.icone { width: 56px; height: 56px; color: var(--azulesc); }
+.escuro .icone { color: var(--ouro); }
+
+/* capa */
+.capa { justify-content: center; padding: 128px 128px 160px; }
+.capa-linha { display: flex; align-items: center; gap: 56px; }
+.capa-texto { width: 1060px; display: flex; flex-direction: column; gap: 32px; }
+.capa-sub { font-size: 36px; line-height: 1.3; color: var(--claro); }
+
+/* chegada */
+@keyframes sobe {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@keyframes surge {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.entra { animation: sobe 560ms ease-out both; animation-delay: calc(var(--i) * 110ms); }
+.aparece { animation: surge 700ms ease-out both; animation-delay: calc(var(--i) * 110ms); }
+
+/* passos clicáveis */
+.passo.fragment { opacity: 0.16; transform: translateY(14px); transition: opacity 450ms ease, transform 450ms ease; }
+.passo.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* números e citações */
+.num { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 88px; font-weight: 600; line-height: 1; color: var(--ourotx); }
+.escuro .num { color: var(--ouro); }
+.citacao { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 80px; font-weight: 600; line-height: 1.1; }
+.chips { display: flex; gap: 20px; }
+.chip { font-size: 24px; font-weight: 700; padding: 14px 26px; border-radius: 40px; background: var(--noite); color: var(--creme); }
+.seta { width: 72px; height: 36px; align-self: center; background: var(--ouro); }
+.centro { justify-content: center; }
+
+/* PEAR */
+.gigante { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 160px; font-weight: 600; line-height: 1; color: var(--ourotx); }
+.colunas { display: flex; gap: 48px; align-items: stretch; }
+.fatos { flex: 1; display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.fato { display: flex; gap: 24px; align-items: flex-start; }
+.fato .icone { flex-shrink: 0; }
+
+/* interfone */
+.ponte { display: flex; align-items: center; gap: 24px; }
+.ponta { width: 340px; align-items: center; }
+.ponte-meio { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rotulo { font-size: 24px; color: var(--claro); text-align: center; }
+.passo-titulo { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 28px; font-weight: 600; line-height: 1.2; }
+
+/* escada */
+.escada { display: flex; gap: 16px; align-items: flex-end; flex: 1; }
+.degrau { flex: 1; display: flex; flex-direction: column; }
+.degrau-card { background: var(--papel); border-radius: 20px 20px 0px 0px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.degrau-card.destaque { background: var(--ouro); }
+.destaque .txt { color: var(--tinta); }
+.fase { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 40px; font-weight: 600; line-height: 1; color: var(--azulesc); }
+.destaque .fase { color: var(--tinta); }
+.base { background: var(--azulesc); }
+.base-ouro { background: var(--ourotx); }
+.txt-p { font-size: 24px; line-height: 1.35; color: var(--suave); }
+.destaque .txt-p { color: var(--tinta); }
+.pilulas { display: flex; gap: 20px; }
+
+/* um minuto */
+.grade { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.passo-cab { display: flex; gap: 16px; align-items: center; }
+.bola { width: 56px; height: 56px; border-radius: 28px; background: var(--ouro); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bola-n { font-family: 'Avenir Next Rounded','Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif; font-size: 28px; font-weight: 600; line-height: 1; color: var(--tinta); }
+.escuro .gigante { color: var(--ouro); }
+.legenda { display: flex; justify-content: space-around; }
+.legenda .rotulo { width: 240px; }
+.faixa { background: var(--creme2); border-radius: 28px; padding: 28px 32px; }
+
+/* kit */
+.kit { display: flex; gap: 28px; }
+.kit-grade { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.escuro .faixa { background: var(--noite2); }
+
+/* finais */
+.selo-creme { background: var(--creme); color: var(--tinta); }
+.selo-cinza { background: #A7AFC2; color: var(--tinta); }
+.acao { font-size: 26px; line-height: 1.4; font-weight: 700; color: var(--creme); }
+
+/* mapa das sessões */
+.mapa { display: flex; flex-direction: column; gap: 12px; }
+.trilho { display: flex; background: var(--creme2); border-radius: 40px; padding: 8px; }
+.parada { flex: 1; display: flex; justify-content: center; }
+.bola-off { background: var(--papel); border: 3px solid var(--azulesc); box-sizing: border-box; }
+.rotulos { display: flex; }
+.rotulo-s { flex: 1; font-size: 24px; line-height: 1.3; text-align: center; color: var(--suave); padding: 0px 6px; }
+.rotulo-s.agora { color: var(--tinta); font-weight: 700; }
+
+/* o que vem agora */
+.lista { font-size: 26px; line-height: 1.4; color: var(--claro); margin: 0px; padding-left: 36px; }
+.lista li { margin-top: 0px; margin-bottom: 10px; }
+.trilha-txt { font-size: 26px; line-height: 1.5; font-weight: 700; color: var(--ouro); }
+
+/* ---- runtime do HTML autocontido ---- */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1024; font-family: 'Avenir Next','Segoe UI',Verdana,sans-serif; }
+#palco { position: absolute; left: 50%; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--noite); overflow: hidden; }
+section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+section.ativo { display: flex; }
+.nota { display: none; }
+#contador { position: absolute; right: 40px; bottom: 20px; z-index: 5; font-size: 22px; font-weight: 700; padding: 4px 18px; border-radius: 30px; background: rgba(19,26,51,0.78); color: var(--creme); }
+#progresso { position: absolute; left: 0; bottom: 0; height: 8px; background: var(--ouro); z-index: 5; transition: width 300ms ease; }
+#dica { position: absolute; left: 40px; top: 18px; z-index: 5; font-size: 20px; padding: 4px 16px; border-radius: 30px; background: rgba(19,26,51,0.78); color: var(--claro); opacity: 0; transition: opacity 500ms; pointer-events: none; }
+#dica.ver { opacity: 1; }
+#notas { position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; overflow: auto; background: #FFFCF5; color: #1B2240; border-top: 6px solid var(--ouro); padding: 14px 4vw; font-size: clamp(16px, 2.1vh, 24px); line-height: 1.45; display: none; z-index: 10; }
+#notas b { color: var(--ourotx); }
+body.com-notas #notas { display: block; }
+.h2-menor { font-size: 52px; }
+.descoberta { gap: 24px; padding-top: 96px; padding-bottom: 170px; }
+.descoberta .card { padding: 24px 28px; gap: 10px; }
+.descoberta h3 { font-size: 32px; }
+.card-ouro { background: var(--ouro) !important; }
+.card-ouro .txt-p { color: var(--tinta); }
+.seta { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); flex: 0 0 72px; }
+.icone { display: block; flex-shrink: 0; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grade2 .card { gap: 18px; }
+.fragment { }
+.passo.fragment { opacity: 0.16; }
+.passo.fragment.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .entra, .aparece { animation: none !important; } }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-Globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18c-3-3-3-15 0-18z"/></symbol><symbol id="i-Lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-Star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 9 21 9.8 16.4 14.1 17.7 20.5 12 17.3 6.3 20.5 7.6 14.1 3 9.8 9.2 9"/></symbol><symbol id="i-GraduationCap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 22 9 12 14 2 9"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></symbol><symbol id="i-Users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.8 0 4.8 1.8 4.8 4.5"/></symbol><symbol id="i-Search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol><symbol id="i-Home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-Warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v5"/><circle cx="12" cy="17.5" r="0.6"/></symbol><symbol id="i-Wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol><symbol id="i-Activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol><symbol id="i-Code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol><symbol id="i-Lightning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10"/></symbol><symbol id="i-Link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-Database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol><symbol id="i-CheckCircle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/></symbol></defs></svg>
+<div id="palco">
+<section id="capa" lang="pt-BR" class="escuro capa" data-transition="fade">
+<div class="capa-linha">
+<div class="capa-texto">
+<p class="olho entra" style="--i:0">Lei de Ação e Reação Espiritual · T.R.I.</p>
+<h1 class="entra" style="--i:1">O Interfone com o Outro Lado</h1>
+<p class="capa-sub entra" style="--i:2">Como o projeto quer descobrir se existe linha, antes de construir o telefone.</p>
+<p class="selo entra" style="--i:3">Hipótese em teste · nenhum dado coletado ainda</p>
+</div>
+<svg class="aparece" style="--i:2" width="560" height="560" viewBox="0 0 560 560" aria-label="Desenho de um interfone emitindo ondas no meio de pontinhos de chiado">
+<circle cx="404" cy="120" r="7" fill="#C9D3EA" opacity="0.45"/>
+<circle cx="470" cy="210" r="6" fill="#C9D3EA" opacity="0.4"/>
+<circle cx="520" cy="150" r="5" fill="#C9D3EA" opacity="0.35"/>
+<circle cx="430" cy="330" r="6" fill="#C9D3EA" opacity="0.45"/>
+<circle cx="505" cy="400" r="7" fill="#C9D3EA" opacity="0.4"/>
+<circle cx="380" cy="450" r="5" fill="#C9D3EA" opacity="0.35"/>
+<circle cx="540" cy="290" r="5" fill="#C9D3EA" opacity="0.35"/>
+<circle cx="455" cy="500" r="6" fill="#C9D3EA" opacity="0.4"/>
+<circle cx="490" cy="270" r="9" fill="#E8B44C"/>
+<path d="M190.7 195.7 A110 110 0 0 1 190.7 364.3" fill="none" stroke="#8DB8E8" stroke-width="14" stroke-linecap="round"/>
+<path d="M235.7 142.1 A180 180 0 0 1 235.7 417.9" fill="none" stroke="#8DB8E8" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+<path d="M280.8 88.5 A250 250 0 0 1 280.8 471.5" fill="none" stroke="#8DB8E8" stroke-width="14" stroke-linecap="round" opacity="0.48"/>
+<path d="M325.8 34.9 A320 320 0 0 1 325.8 525.1" fill="none" stroke="#8DB8E8" stroke-width="14" stroke-linecap="round" opacity="0.26"/>
+<circle cx="120" cy="280" r="60" fill="#E8B44C"/>
+<circle cx="120" cy="280" r="22" fill="#131A33"/>
+</svg>
+</div>
+<p class="fonte">12 de dezembro de 2026 · um passeio visual pelo projeto, para o dono</p>
+<aside class="nota">Esta apresentação mostra o projeto inteiro como um desenho: de onde a ideia veio, que pergunta ele faz, como um minuto da coleta vai funcionar e onde estamos hoje. Tudo aqui é plano e hipótese. Nenhum dado foi coletado ainda.</aside>
+</section>
+<section id="origem" lang="pt-BR">
+<div class="topo">
+<p class="olho">Janeiro de 2026 · a origem</p>
+<h2>De onde tudo veio</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<svg class="icone" aria-hidden="true"><use href="#i-Globe"/></svg>
+<h3>Newton, na física</h3>
+<p class="txt">Força = massa × aceleração. Nada se move sem uma força agindo sobre ele.</p>
+</div>
+<div class="seta" aria-hidden="true"></div>
+<div class="card entra" style="--i:2">
+<svg class="icone" aria-hidden="true"><use href="#i-Lightbulb"/></svg>
+<h3>Lei de Ação e Reação Espiritual</h3>
+<p class="txt">A sua ideia: a Vontade faz para o espírito o papel que a Força faz na física.</p>
+</div>
+<div class="seta" aria-hidden="true"></div>
+<div class="card entra" style="--i:4">
+<svg class="icone" aria-hidden="true"><use href="#i-Star"/></svg>
+<h3>T.R.I.</h3>
+<p class="txt">Teoria da Ressonância Intencional: o efeito aqui depende da Vontade e de quão “aberto” está o meio. Médium e ambiente preparado abririam a porta.</p>
+</div>
+</div>
+<p class="selo selo-azul entra" style="--i:6">Analogia e hipótese, não lei comprovada. O experimento testa só o pedaço que dá para medir.</p>
+<p class="fonte">Fontes: docs/1-teoria/lei-de-acao-e-reacao.md e teoria-da-ressonancia-intencional.md (boa parte é transcrição de conversa com IA, jan/2026)</p>
+<aside class="nota">A ideia nasceu como analogia com as leis de Newton: assim como a força move a matéria, a Vontade moveria algo no mundo espiritual e, por tabela, no nosso. Daí veio a T.R.I. Tudo isso é hipótese de trabalho; o projeto não diz que está provado.</aside>
+</section>
+<section id="leis" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">A T.R.I. em três figurinhas</p>
+<h2>As três leis propostas</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<p class="num">1ª</p>
+<h3>Inércia vibracional</h3>
+<p class="txt">Uma consciência fica na sua própria “frequência” até que uma Vontade aja. Por isso não veríamos espíritos o tempo todo.</p>
+</div>
+<div class="card entra" style="--i:2">
+<p class="num">2ª</p>
+<h3>I = V × F</h3>
+<p class="txt">Interação aqui = Vontade × permeabilidade do meio. Vontade forte num meio “fechado” daria pouco efeito.</p>
+</div>
+<div class="card entra" style="--i:4">
+<p class="num">3ª</p>
+<h3>Ação e reação entrópica</h3>
+<p class="txt">Pôr ordem em algo aqui custaria coerência lá. Por isso a comunicação seria curta e instável.</p>
+</div>
+</div>
+<div class="card entra" style="--i:6">
+<p class="txt">A ponte para o laboratório (revisão 1.1): não existe “voltímetro de Vontade”, então mede-se o efeito. V vira o que sobra no ruído depois de descontar o acaso, o “Resíduo V”.</p>
+</div>
+<p class="fonte">Cada lei é ANALOGIA, ainda sem medida própria. Fontes: docs/1-teoria/teoria-da-ressonancia-intencional.md §2 e lei-de-acao-e-reacao-melhoria.md §1</p>
+<aside class="nota">As três leis copiam a forma das leis de Newton. A segunda é a mais importante para o experimento: se a Vontade age, o efeito dela deveria aparecer como um pequeno desvio num sorteio. A revisão 1.1 transformou isso em algo medível: procurar o que sobra no ruído depois de tirar o acaso.</aside>
+</section>
+<section id="pergunta" lang="pt-BR" class="ouro centro">
+<p class="olho entra" style="--i:0">A pergunta do projeto, em uma frase</p>
+<p class="citacao entra" style="--i:1">A intenção de uma consciência, encarnada ou não, consegue empurrar um sorteio físico?</p>
+<div class="chips entra" style="--i:3">
+<p class="chip">Encarnada: você, um médium</p>
+<p class="chip">Não encarnada: o “outro lado”</p>
+<p class="chip">Sorteio físico: cara ou coroa elétrico</p>
+</div>
+<p class="grande entra" style="--i:5">O diferencial do projeto é a segunda parte: perguntar também pelas consciências não encarnadas.</p>
+<p class="fonte">Fonte: CLAUDE.md do projeto, seção “Missão”</p>
+<aside class="nota">Esta é a pergunta que guia tudo. Um sorteio físico é como jogar uma moeda elétrica milhões de vezes: em média dá metade de cada lado. Se uma intenção empurra a moeda, mesmo que pouquinho, isso deveria aparecer quando se somam muitos sorteios.</aside>
+</section>
+<section id="pear" lang="pt-BR">
+<div class="topo">
+<p class="olho">O que outros já relataram</p>
+<h2>O laboratório PEAR, em Princeton</h2>
+</div>
+<div class="colunas">
+<div class="card entra" style="--i:0;width:700px">
+<p class="gigante">5.001</p>
+<p class="txt">em vez de 5.000, a cada 10 mil sorteios de cara ou coroa: cerca de 1 a mais na direção pedida (ε ≈ 1 em 10 mil por bit).</p>
+<p class="selo">Relatado pelo PEAR, não medido por nós</p>
+</div>
+<div class="fatos">
+<div class="fato entra" style="--i:2">
+<svg class="icone" aria-hidden="true"><use href="#i-GraduationCap"/></svg>
+<p class="txt">De 1979 a 2007, pessoas sentadas diante de um gerador de sorteios pediam “mais uns” ou “mais zeros”.</p>
+</div>
+<div class="fato entra" style="--i:4">
+<svg class="icone" aria-hidden="true"><use href="#i-Users"/></svg>
+<p class="txt">Outros laboratórios que tentaram repetir tiveram resultados mistos.</p>
+</div>
+<div class="fato entra" style="--i:6">
+<svg class="icone" aria-hidden="true"><use href="#i-Search"/></svg>
+<p class="txt">A referência seguinte é umas 10 vezes menor: cerca de 1 em 100 mil, a ordem do consórcio PortREG.</p>
+</div>
+</div>
+</div>
+<p class="fonte">Fontes: docs/4-referencias/1 - PEAR (Princeton).md (período e críticas); plano/plano-mestre.md, linha 6 (ε de referência do PEAR e do PortREG)</p>
+<aside class="nota">O efeito que o PEAR relatou é minúsculo: algo como um acerto a mais em cada dez mil sorteios. Por isso é preciso somar milhões de bits para enxergar qualquer coisa. E é um resultado relatado por eles, que outros laboratórios não conseguiram repetir de forma clara. O projeto usa esse tamanho como régua, não como verdade.</aside>
+</section>
+<section id="metafora" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">A metáfora do projeto</p>
+<h2>Um interfone com chiado</h2>
+</div>
+<div class="ponte">
+<div class="card ponta entra" style="--i:0">
+<svg class="icone" aria-hidden="true"><use href="#i-Home"/></svg>
+<h3>Cá</h3>
+<p class="txt">o aparelho, ligado dia e noite</p>
+</div>
+<div class="ponte-meio aparece" style="--i:2">
+<svg width="760" height="160" viewBox="0 0 760 160" aria-label="Linha de chiado ligando o lado de cá ao lado de lá">
+<polyline points="0,80 20,52 40,104 60,70 80,96 100,44 120,88 140,112 160,62 180,90 200,58 220,100 240,74 260,118 280,50 300,86 320,66 340,108 360,78 380,40 400,96 420,72 440,116 460,56 480,90 500,64 520,106 540,48 560,84 580,110 600,60 620,92 640,70 660,102 680,54 700,88 720,76 740,96 760,80" fill="none" stroke="#8DB8E8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<p class="rotulo">o chiado: um sorteio de 0 e 1 sem fim</p>
+</div>
+<div class="card ponta entra" style="--i:4">
+<svg class="icone" aria-hidden="true"><use href="#i-Star"/></svg>
+<h3>Lá</h3>
+<p class="txt">quem quiser atender, se houver alguém</p>
+</div>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:6">
+<p class="passo-titulo">1. Primeiro, ver se existe linha</p>
+<p class="txt">Antes de construir o telefone, testar se alguém do outro lado consegue mexer no chiado.</p>
+</div>
+<div class="card entra" style="--i:7">
+<p class="passo-titulo">2. Uma voz seria um empurrão mínimo</p>
+<p class="txt">Só dá para ver somando milhões de bits, como no PEAR.</p>
+</div>
+<div class="card entra" style="--i:8">
+<p class="passo-titulo">3. O comunicador vem depois</p>
+<p class="txt">O aparelho que você quer (sim/não, letras) é a F4 e a F5. Só faz sentido se a linha existir.</p>
+</div>
+</div>
+<p class="fonte">Fonte: plano/plano-mestre.md, título (“o Interfone Primeiro”) e §4</p>
+<aside class="nota">O seu objetivo é um aparelho para se comunicar com o outro lado. O plano chega lá por etapas: primeiro confirma se existe linha, ou seja, se algo do outro lado consegue mexer no chiado. Só então vale construir o telefone, que é o comunicador de sim/não e letras.</aside>
+</section>
+<section id="escada" lang="pt-BR">
+<div class="topo">
+<p class="olho">As fases do plano</p>
+<h2>A escada até o comunicador</h2>
+</div>
+<div class="escada">
+<div class="degrau entra" style="--i:0">
+<div class="degrau-card">
+<p class="fase">F0</p>
+<p class="passo-titulo">Construir o interfone</p>
+<p class="txt-p">e checar que ele não inventa vozes</p>
+</div>
+<div class="base" style="height:20px"></div>
+</div>
+<div class="degrau entra" style="--i:1">
+<div class="degrau-card">
+<p class="fase">F1</p>
+<p class="passo-titulo">Tem alguém na linha?</p>
+<p class="txt-p">canal aberto, sem ninguém na sala</p>
+</div>
+<div class="base" style="height:66px"></div>
+</div>
+<div class="degrau entra" style="--i:2">
+<div class="degrau-card">
+<p class="fase">F2</p>
+<p class="passo-titulo">Confirmar</p>
+<p class="txt-p">com outra fonte de ruído (TrueRNG)</p>
+</div>
+<div class="base" style="height:112px"></div>
+</div>
+<div class="degrau entra" style="--i:3">
+<div class="degrau-card">
+<p class="fase">F3</p>
+<p class="passo-titulo">Quem consegue?</p>
+<p class="txt-p">casa espírita, médium, você mesmo</p>
+</div>
+<div class="base" style="height:158px"></div>
+</div>
+<div class="degrau entra" style="--i:4">
+<div class="degrau-card destaque">
+<p class="fase">F4</p>
+<p class="passo-titulo">Mensagens</p>
+<p class="txt-p">sim/não e letras: o comunicador</p>
+</div>
+<div class="base base-ouro" style="height:204px"></div>
+</div>
+<div class="degrau entra" style="--i:5">
+<div class="degrau-card destaque">
+<p class="fase">F5</p>
+<p class="passo-titulo">Conteúdo</p>
+<p class="txt-p">conversas e, só então, o aparelho final</p>
+</div>
+<div class="base base-ouro" style="height:250px"></div>
+</div>
+</div>
+<div class="pilulas entra" style="--i:7">
+<p class="selo selo-tinta">Hoje: antes da F0</p>
+<p class="selo selo-azul">Tudo nulo? Encerramento já combinado, e o nulo se publica</p>
+</div>
+<p class="fonte">Fonte: plano/plano-mestre.md §4.1 a §4.8 (F4 só com efeito replicado; encerramento pré-registrado em §4.8)</p>
+<aside class="nota">Cada degrau só se sobe se o anterior deu certo. A F0 testa o próprio aparelho. A F1 pergunta se há alguém na linha, sem pessoa nenhuma na sala. A F2 confirma com outro gerador. A F3 coloca gente no circuito: casa espírita, médium, você. A F4 e a F5 são o comunicador que você imagina, e só entram se houver efeito replicado. Se tudo der nulo, isso também se publica.</aside>
+</section>
+<section id="minuto" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">1 ciclo por minuto, 24 horas por dia, sem ninguém na sala</p>
+<h2>Um minuto da coleta, passo a passo</h2>
+</div>
+<div class="grade">
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">1</p></div><h3>Sorteio secreto</h3></div>
+<p class="txt">A máquina tira o tipo do ciclo: PEDIDO 30%, PERGUNTA 30%, SILÊNCIO 25% e CONTROLE 15% (bits de fórmula).</p>
+</div>
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">2</p></div><h3>Cofre com relógio</h3></div>
+<p class="txt">O sorteio vai trancado numa trava de tempo pública (drand). Ninguém abre antes do fim: nem você, nem a IA.</p>
+</div>
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">3</p></div><h3>O convite</h3></div>
+<p class="txt">Uma oração ou convite fica aberto só na memória do programa. Sem tela, sem som, sem pessoa presente.</p>
+</div>
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">4</p></div><h3>O chiado fala</h3></div>
+<p class="txt">A fonte de ruído gera 1 milhão de bits, zeros e uns, e ninguém olha para eles.</p>
+</div>
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">5</p></div><h3>Selo no tempo</h3></div>
+<p class="txt">Tudo recebe selo com carimbo de tempo antes de o alvo existir. Selo atrasado: ciclo descartado.</p>
+</div>
+<div class="card passo fragment">
+<div class="passo-cab"><div class="bola"><p class="bola-n">6</p></div><h3>Placar fechado</h3></div>
+<p class="txt">Ninguém vê o placar durante a coleta. A abertura é uma só, no fim.</p>
+</div>
+</div>
+<p class="fonte">Fonte: plano/plano-mestre.md §3.2 (o ciclo) e §3.3 (os quatro tipos e as frações). Clique para avançar cada passo.</p>
+<aside class="nota">Os quatro tipos de ciclo: no PEDIDO, o convite pede que os bits pendam para 1 ou para 0. Na PERGUNTA, pergunta-se algo que ninguém sabe ainda: o último bit de um número público que só sai um minuto depois. No SILÊNCIO não há convite, para comparar. No CONTROLE os bits vêm de uma fórmula de computador, não do chiado. A trava de tempo do drand é um cofre que só abre numa data marcada, e ninguém tem a chave antes. O selo prova que os dados foram guardados antes de o alvo existir.</aside>
+</section>
+<section id="cuidado" lang="pt-BR">
+<div class="topo">
+<p class="olho">Por trás de cada passo</p>
+<h2>Por que tanto cuidado?</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<svg class="icone" aria-hidden="true"><use href="#i-Search"/></svg>
+<h3>O acaso desenha rostos nas nuvens</h3>
+<p class="txt">Ruído aleatório sempre forma padrões. Sem regra fixada antes, qualquer padrão vira “mensagem”.</p>
+</div>
+<div class="card entra" style="--i:2">
+<svg class="icone" aria-hidden="true"><use href="#i-Warning"/></svg>
+<h3>Já aconteceu aqui</h3>
+<p class="txt">O analisador antigo do projeto (analise_dados.py) fabricava sinal por um erro de conta. Foi aposentado.</p>
+</div>
+<div class="card entra" style="--i:4">
+<svg class="icone" aria-hidden="true"><use href="#i-Wrench"/></svg>
+<h3>É engenharia do aparelho</h3>
+<p class="txt">Os cuidados dizem se a “voz” veio do outro lado, do acaso ou de um defeito da máquina.</p>
+</div>
+</div>
+<div class="faixa entra" style="--i:6">
+<p class="grande">Por isso a regra de leitura é escrita e selada antes da coleta, e um programa de análise só entra depois de passar num exame com dados de mentira.</p>
+</div>
+<p class="fonte">Fontes: CLAUDE.md (seções “Foco” e “Agentes do projeto”); plano/plano-mestre.md §7, risco 1</p>
+<aside class="nota">Não é desconfiança do outro lado nem defesa contra céticos. É como calibrar uma balança antes de pesar: se o aparelho inventa vozes sozinho, nenhuma mensagem que ele mostrar vale. O projeto já pegou um caso real: o analisador antigo achava sinal onde não havia, por um erro de conta, e foi aposentado.</aside>
+</section>
+<section id="chiado" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">E se o aparelho tiver defeitinhos?</p>
+<h2>Chiado comum dilui, não vicia</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<h3>O chiado não sabe o alvo</h3>
+<svg width="600" height="200" viewBox="0 0 600 200" aria-label="Duas barras do mesmo tamanho, uma para cima e outra para baixo, que se anulam">
+<rect x="130" y="20" width="110" height="80" rx="10" fill="#8DB8E8"/>
+<rect x="360" y="100" width="110" height="80" rx="10" fill="#E8B44C"/>
+<line x1="40" y1="100" x2="560" y2="100" stroke="#C9D3EA" stroke-width="4"/>
+</svg>
+<div class="legenda">
+<p class="rotulo">acertos a mais</p>
+<p class="rotulo">erros a mais</p>
+</div>
+<p class="txt">O alvo é sorteado à parte. Um defeito que puxa para o 1 acerta tantas vezes quanto erra, e some na soma.</p>
+</div>
+<div class="card entra" style="--i:3">
+<h3>O que ele estraga</h3>
+<p class="gigante">60%</p>
+<p class="txt">Com chiado forte, um “ninguém na linha” verdadeiro sai Inconclusivo 60% das vezes, contra 13% num aparelho limpo.</p>
+<p class="txt">Defeito grave (máquina falha, dados somem) vira Inválido: conserta e repete.</p>
+</div>
+</div>
+<p class="fonte">Fonte: plano/plano-mestre.md §3.3 (o viés não vira acerto) e tabela da §3.9 (linha “Nulo”, κ = 1 e κ = 4; conta própria do plano)</p>
+<aside class="nota">Um gerador imperfeito não fabrica acertos, porque não sabe qual é o alvo de cada minuto: o alvo é sorteado separado e trancado. O defeito só deixa a resposta mais borrada. Na prática, um chiado ruim faz o experimento terminar em “não deu para decidir” com mais frequência. O que realmente estraga é falha de máquina, que vira Inválido.</aside>
+</section>
+<section id="kit" lang="pt-BR">
+<div class="topo">
+<p class="olho">O aparelho</p>
+<h2>O kit proposto</h2>
+<p class="selo">PROPOSTA · decisão suspensa até o desenho novo da F1 · nada comprado</p>
+</div>
+<div class="kit">
+<div class="card entra" style="--i:0;width:640px">
+<svg class="icone" aria-hidden="true"><use href="#i-Activity"/></svg>
+<h3>Gerador TrueRNG v3</h3>
+<p class="txt">Um pendrive de ruído de avalanche. O fabricante declara mais de 400 mil bits por segundo.</p>
+<p class="txt">Preço: US$ 40-99, preço a confirmar (mais importação).</p>
+</div>
+<div class="kit-grade">
+<div class="card entra" style="--i:2">
+<div class="passo-cab"><svg class="icone" aria-hidden="true"><use href="#i-Code"/></svg><h3>Mini PC dedicado</h3></div>
+<p class="txt">Linux e SSD, ligado só para a coleta</p>
+</div>
+<div class="card entra" style="--i:3">
+<div class="passo-cab"><svg class="icone" aria-hidden="true"><use href="#i-Lightning"/></svg><h3>Nobreak</h3></div>
+<p class="txt">segura quedas de energia no meio de um ciclo</p>
+</div>
+<div class="card entra" style="--i:4">
+<div class="passo-cab"><svg class="icone" aria-hidden="true"><use href="#i-Link"/></svg><h3>Cabo de rede</h3></div>
+<p class="txt">para o relógio público (drand) e o carimbo de tempo</p>
+</div>
+<div class="card entra" style="--i:5">
+<div class="passo-cab"><svg class="icone" aria-hidden="true"><use href="#i-Database"/></svg><h3>Segundo disco</h3></div>
+<p class="txt">uma cópia de cada bloco em outro lugar</p>
+</div>
+</div>
+</div>
+<div class="faixa entra" style="--i:7">
+<p class="txt">O Mac fica livre. No plano escrito, a F1 usa o microfone do Mac (R$ 0) e o TrueRNG entra na F2.</p>
+</div>
+<p class="fonte">Fontes: plano/plano-mestre.md §3.5 e §4.3; pesquisa/ideias-ia/00 - Top ideias com IA.md (taxa declarada e faixa de preço); memory/decisoes.md (cópia em outro dispositivo)</p>
+<aside class="nota">Este é o kit que está sendo proposto para a coleta, mas ainda não foi decidido nem comprado. O plano escrito começa pelo microfone do Mac, que custa zero, e traz o TrueRNG na fase seguinte. O preço do TrueRNG não foi confirmado: as listagens encontradas variam bastante. A escolha da fonte, da máquina e da compra fica suspensa até o desenho novo da F1 (veja o fim da apresentação).</aside>
+</section>
+<section id="finais" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">Como a F1 pode terminar</p>
+<h2>Os quatro finais possíveis</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<p class="selo">Sucesso</p>
+<p class="txt">Sinal forte: a chance de ser só acaso fica abaixo de 0,5%.</p>
+<p class="acao">Publica como “não replicado” e repete na F2.</p>
+</div>
+<div class="card entra" style="--i:2">
+<p class="selo selo-azul">Fracasso</p>
+<p class="txt">Nada do tamanho que o PEAR relatou.</p>
+<p class="acao">Publica o limite e segue para a F2, numa escala menor.</p>
+</div>
+<div class="card entra" style="--i:4">
+<p class="selo selo-creme">Inconclusivo</p>
+<p class="txt">Nem um nem outro.</p>
+<p class="acao">Publica; a F2 decide com dados novos.</p>
+</div>
+<div class="card entra" style="--i:6">
+<p class="selo selo-cinza">Inválido</p>
+<p class="txt">A máquina falhou ou dados se perderam.</p>
+<p class="acao">Publica o relatório, conserta e repete a F1.</p>
+</div>
+</div>
+<div class="faixa entra" style="--i:8">
+<p class="grande">Todos ensinam algo. Todo resultado se publica, inclusive o nulo, e “ninguém quis atender” não vale como explicação depois.</p>
+</div>
+<p class="fonte">Fonte: plano/plano-mestre.md §3.9 (portão de validade e zonas) e §4.2</p>
+<aside class="nota">O jeito de ler o resultado foi combinado antes, para ninguém ajustar a régua depois de ver o placar. Sucesso não é prova: é um sinal que precisa ser repetido. Fracasso também é informação: diz que um efeito do tamanho que o PEAR relatou não apareceu neste canal. Inválido quer dizer que a máquina falhou, e aí se conserta e se repete.</aside>
+</section>
+<section id="descoberta" lang="pt-BR" class="descoberta">
+<div class="topo">
+<p class="olho">Descoberta de hoje · 12 de dezembro de 2026</p>
+<h2 class="h2-menor">A F1 testa o que a T.R.I. diz que não funcionaria</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<h3>A fórmula pede F alto</h3>
+<p class="txt-p">Pela I = V × F, o efeito depende também de F, a permeabilidade do meio. Para a teoria, F é alto com médium e ambiente preparado; com meio cético ou denso, a interação é mínima.</p>
+</div>
+<div class="card entra" style="--i:1">
+<h3>A F1 faz o contrário</h3>
+<p class="txt-p">Roda em sala vazia, sem ninguém (F baixo), sem nada sintonizado, e chama 1 vez por minuto, 24 horas por dia.</p>
+</div>
+<div class="card entra" style="--i:2">
+<h3>E a “fonte se cansa”</h3>
+<p class="txt-p">A teoria diz que gerar ordem aqui gasta coerência lá e que a fonte se cansa. Chamar sem parar vai no sentido oposto.</p>
+</div>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:4">
+<p class="selo selo-azul">Relatado pelo PEAR, não medido por nós</p>
+<h3>O que o PEAR relatou</h3>
+<p class="txt-p">Efeito perto de 7 vezes maior em pares com vínculo afetivo (“bonded pairs”), e desvios em grupos “ressonantes”, enquanto os ambientes comuns ficaram mais quietos que o acaso.</p>
+</div>
+<div class="card card-ouro entra" style="--i:5">
+<p class="selo selo-tinta">Decisão do dono</p>
+<h3>Não repetir o caminho do PEAR</h3>
+<p class="txt-p">O desenho deve CRIAR a condição de ressonância que a teoria pede, escrita ANTES da coleta. Um nulo na F1, do jeito que ela está, não refutaria a T.R.I.</p>
+</div>
+</div>
+<p class="fonte">[INTERPRETAÇÃO] a leitura da F1 contra a fórmula é do projeto; a T.R.I. é hipótese. Fontes: docs/1-teoria/teoria-da-ressonancia-intencional.md:27-34; docs/1-teoria/lei-de-acao-e-reacao.md:22-25; docs/4-referencias/Artigos/06 - The PEAR Proposition.md:147 e 149; 05 - FieldREG Anomalies in Group Situations.md:98</p>
+<aside class="nota">Esta é a descoberta de hoje. A teoria diz que o efeito depende de um meio “aberto”, com médium e ambiente preparado. Só que a F1, do jeito que está desenhada, roda numa sala vazia, sem nada sintonizado, chamando todo minuto, e a própria teoria diz que a fonte se cansa. Então um resultado nulo na F1 não refutaria a T.R.I.: mostraria só que não há efeito nessas condições pobres. O PEAR relatou efeito maior justamente onde havia vínculo e grupos ressonantes. Sua decisão: não repetir o caminho do PEAR. O novo desenho tem de criar a condição de ressonância que a teoria pede, e escrever isso antes da coleta. Tudo aqui é leitura do projeto sobre a própria hipótese.</aside>
+</section>
+<section id="polo" lang="pt-BR" class="escuro" style="gap:24px;padding-top:100px">
+<div class="topo">
+<p class="olho">A peça que falta</p>
+<h2>O ponto que vai ao infinito</h2>
+</div>
+<div class="colunas">
+<div class="fatos" style="max-width:700px;justify-content:flex-start;gap:24px">
+<div class="card entra" style="--i:0">
+<p class="txt">Na transformada Z, um “polo” faz a resposta ir ao infinito. Em palavras simples: é a ressonância.</p>
+</div>
+<div class="card entra" style="--i:1">
+<p class="txt">A comparação do dono: a T.R.I. se pareceria com isso. Fora da sintonia quase nada responde; na sintonia certa, a resposta dispara.</p>
+</div>
+<p class="selo selo-azul entra" style="--i:2">[INTERPRETAÇÃO] · analogia, não demonstração</p>
+</div>
+<div class="card aparece" style="--i:2;flex:1;align-items:center;justify-content:center">
+<svg width="780" height="416" viewBox="0 0 900 480" style="max-width:100%" role="img" aria-label="Desenho ilustrativo: curva quase reta que dispara num pico agudo na sintonia certa">
+<line x1="50" y1="400" x2="880" y2="400" stroke="#C9D3EA" stroke-width="3"/>
+<line x1="50" y1="400" x2="50" y2="40" stroke="#C9D3EA" stroke-width="3"/>
+<polygon points="880,392 896,400 880,408" fill="#C9D3EA"/>
+<polygon points="42,56 50,38 58,56" fill="#C9D3EA"/>
+<line x1="470" y1="40" x2="470" y2="400" stroke="#E8B44C" stroke-width="2" stroke-dasharray="8 10" opacity="0.7"/>
+<polyline points="60.0,387.7 68.0,387.7 76.0,387.6 84.0,387.6 92.0,387.6 100.0,387.6 108.0,387.6 116.0,387.6 124.0,387.5 132.0,387.5 140.0,387.5 148.0,387.5 156.0,387.4 164.0,387.4 172.0,387.4 180.0,387.3 188.0,387.3 196.0,387.3 204.0,387.2 212.0,387.2 220.0,387.1 228.0,387.1 236.0,387.0 244.0,386.9 252.0,386.8 260.0,386.7 268.0,386.6 276.0,386.5 284.0,386.4 292.0,386.2 300.0,386.1 308.0,385.9 316.0,385.7 324.0,385.4 332.0,385.1 340.0,384.7 348.0,384.3 356.0,383.8 364.0,383.1 372.0,382.3 380.0,381.3 388.0,379.9 396.0,378.1 404.0,375.7 412.0,372.2 414.0,371.1 416.0,369.9 418.0,368.6 420.0,367.1 422.0,365.4 424.0,363.6 426.0,361.5 428.0,359.1 430.0,356.5 432.0,353.4 434.0,349.9 436.0,345.9 438.0,341.3 440.0,335.8 442.0,329.5 444.0,322.0 446.0,313.1 448.0,302.6 450.0,290.0 452.0,274.9 454.0,256.8 456.0,235.2 458.0,209.8 460.0,180.7 462.0,148.6 464.0,116.0 466.0,86.5 468.0,65.6 470.0,58.0 472.0,65.6 474.0,86.5 476.0,116.0 478.0,148.6 480.0,180.7 482.0,209.8 484.0,235.2 486.0,256.8 488.0,274.9 490.0,290.0 492.0,302.6 494.0,313.1 496.0,322.0 498.0,329.5 500.0,335.8 502.0,341.3 504.0,345.9 506.0,349.9 508.0,353.4 510.0,356.5 512.0,359.1 514.0,361.5 516.0,363.6 518.0,365.4 520.0,367.1 522.0,368.6 524.0,369.9 526.0,371.1 528.0,372.2 530.0,373.2 538.0,376.4 546.0,378.6 554.0,380.3 562.0,381.5 570.0,382.5 578.0,383.3 586.0,383.9 594.0,384.4 602.0,384.8 610.0,385.2 618.0,385.5 626.0,385.7 634.0,385.9 642.0,386.1 650.0,386.3 658.0,386.4 666.0,386.6 674.0,386.7 682.0,386.8 690.0,386.9 698.0,386.9 706.0,387.0 714.0,387.1 722.0,387.1 730.0,387.2 738.0,387.2 746.0,387.3 754.0,387.3 762.0,387.3 770.0,387.4 778.0,387.4 786.0,387.4 794.0,387.5 802.0,387.5 810.0,387.5 818.0,387.5 826.0,387.6 834.0,387.6 842.0,387.6 850.0,387.6 858.0,387.6 866.0,387.6 874.0,387.7" fill="none" stroke="#8DB8E8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="470" cy="58" r="9" fill="#E8B44C"/>
+<text x="492" y="64" fill="#E8B44C" font-size="30" font-weight="700" font-family="sans-serif">∞ (o “polo”)</text>
+<text x="470" y="440" fill="#E8B44C" font-size="26" font-weight="700" text-anchor="middle" font-family="sans-serif">sintonia certa</text>
+<text x="230" y="368" fill="#C9D3EA" font-size="24" text-anchor="middle" font-family="sans-serif">fora da sintonia: quase nada</text>
+<text x="66" y="30" fill="#C9D3EA" font-size="24" font-family="sans-serif">resposta</text>
+<text x="880" y="440" fill="#C9D3EA" font-size="24" text-anchor="end" font-family="sans-serif">o que se ajusta →</text>
+</svg>
+</div>
+</div>
+<div class="faixa entra" style="--i:4">
+<p class="txt" style="color:var(--tinta)">Essa comparação ainda não está escrita em lugar nenhum do projeto: escrevê-la é o próximo passo do dono.</p>
+</div>
+<p class="fonte">Fonte: comparação proposta pelo dono em 12/12/2026, ainda não escrita no projeto. O desenho é ilustrativo, sem dados nem números. Analogia matemática, não parte da T.R.I. escrita.</p>
+<aside class="nota">Na matemática da transformada Z, quando a conta tem um “polo”, a resposta do sistema cresce sem limite naquele ponto: é o que chamamos de ressonância, como empurrar um balanço no ritmo certo. Você compara a T.R.I. a isso: quase nenhum efeito na maior parte das condições, e um efeito muito grande numa sintonia precisa. Essa ideia ainda não está escrita no projeto; o desenho ao lado é só uma figura para imaginar, sem número nenhum. É uma analogia, e escrevê-la direito é o seu próximo passo.</aside>
+</section>
+<section id="onde" lang="pt-BR">
+<div class="topo">
+<p class="olho">12 de dezembro de 2026</p>
+<h2>Onde estamos</h2>
+</div>
+<div class="linha">
+<div class="card entra" style="--i:0">
+<p class="num">25 de 159</p>
+<p class="txt">tarefas feitas, todas da preparação (onda 0)</p>
+</div>
+<div class="card entra" style="--i:1">
+<p class="num">0 de 37</p>
+<p class="txt">tarefas do experimento (onda 1) feitas; 7 em andamento</p>
+</div>
+<div class="card entra" style="--i:2">
+<p class="num">0</p>
+<p class="txt">dados coletados até hoje</p>
+</div>
+</div>
+<div class="mapa entra" style="--i:4">
+<p class="selo selo-tinta">VOCÊ ESTÁ AQUI: S1</p>
+<div class="trilho">
+<div class="parada"><div class="bola"><p class="bola-n">S1</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S2</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S3</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S4</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S5</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S6</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S7</p></div></div>
+<div class="parada"><div class="bola bola-off"><p class="bola-n">S8</p></div></div>
+</div>
+<div class="rotulos">
+<p class="rotulo-s agora">Decisões do dono</p>
+<p class="rotulo-s">Vitrine pública</p>
+<p class="rotulo-s">Travas e parâmetros</p>
+<p class="rotulo-s">Programa de coleta</p>
+<p class="rotulo-s">Fonte de ruído</p>
+<p class="rotulo-s">Analisador e exame</p>
+<p class="rotulo-s">Pré-registro</p>
+<p class="rotulo-s">Restos e acervo</p>
+</div>
+</div>
+<div class="faixa entra" style="--i:6">
+<p class="txt"><b>Já aprovados hoje:</b> o plano e o critério de fracasso (T-034 e T-035) e a trava de tempo drand (T-042).<br><b>Em andamento:</b> o time de saberes estuda que condições de sintonia as três frentes (religião, espiritualidade e ciência) apontam.</p>
+</div>
+<p class="fonte">Fontes: plano/backlog.md, linhas 52 e 55 (contagem de 12/12/2026) e tarefas T-034, T-035 e T-042; memory/pendentes.md (fila de sessões S1 a S8)</p>
+<aside class="nota">O projeto tem 159 tarefas no backlog. As 25 feitas são de preparação: agentes, acervo, organização e o desenho do plano. Da parte do experimento, nenhuma tarefa está concluída ainda, e nenhum dado foi coletado. O trabalho segue em oito sessões, uma frente por vez. Estamos na S1, a das suas decisões. Hoje foram aprovados o plano, o critério de fracasso e a trava de tempo drand, e o time de saberes estuda quais condições de sintonia as três frentes apontam.</aside>
+</section>
+<section id="agora" lang="pt-BR" class="escuro">
+<div class="topo">
+<p class="olho">Próximos passos</p>
+<h2>O que vem agora</h2>
+</div>
+<div class="grade2">
+<div class="card entra" style="--i:0">
+<div class="passo-cab"><div class="bola"><p class="bola-n">1</p></div><h3>O dono escreve a comparação</h3></div>
+<p class="txt">A T.R.I. posta ao lado da transformada Z (X→Z): o polo, a ressonância, a sintonia.</p>
+</div>
+<div class="card entra" style="--i:1">
+<div class="passo-cab"><div class="bola"><p class="bola-n">2</p></div><h3>O time de saberes traz candidatos</h3></div>
+<p class="txt">Fatores de sintonia que religião, espiritualidade e ciência apontam, cada um com obra e localizador.</p>
+</div>
+<div class="card entra" style="--i:2">
+<div class="passo-cab"><div class="bola"><p class="bola-n">3</p></div><h3>O metodólogo faz a previsão</h3></div>
+<p class="txt">Transforma isso numa previsão testável, com o que a refutaria, e redesenha a F1.</p>
+</div>
+<div class="card entra" style="--i:3">
+<div class="passo-cab"><div class="bola"><p class="bola-n">4</p></div><h3>Decisões ficam em espera</h3></div>
+<p class="txt">Fonte, máquina e gerador ficam suspensas até o desenho novo. Nada é comprado antes.</p>
+</div>
+</div>
+<p class="grande entra" style="--i:6">Hipótese é hipótese. Se ninguém atender, isso também é resposta, e se publica.</p>
+<p class="fonte">Fonte: combinado com o dono em 12/12/2026 (ainda não registrado em memory/pendentes.md); plano/plano-mestre.md §4 (fases) para a F1</p>
+<aside class="nota">A ordem mudou hoje. Primeiro você escreve a comparação da T.R.I. com a transformada Z. Depois o time de saberes traz os candidatos a fator de sintonia. Com isso, o metodólogo transforma a ideia numa previsão que dá para testar e redesenha a F1. As decisões de fonte, máquina e gerador (microfone ou TrueRNG, qual computador, comprar ou não) ficam suspensas até o desenho novo existir, porque dependem dele.</aside>
+</section>
+<div id="dica">← → ou clique: avançar · F: tela cheia · N: notas</div>
+<div id="contador"></div>
+<div id="progresso"></div>
+</div>
+<div id="notas" aria-live="polite"></div>
+<script>
+
+(function () {
+  var palco = document.getElementById('palco');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#palco > section'));
+  var contador = document.getElementById('contador');
+  var prog = document.getElementById('progresso');
+  var notas = document.getElementById('notas');
+  var dica = document.getElementById('dica');
+  var idx = 0;
+
+  function frags(s) { return Array.prototype.slice.call(s.querySelectorAll('.fragment')); }
+
+  function escala() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var hh = document.body.classList.contains('com-notas') ? h * 0.74 : h;
+    var k = Math.min(w / 1920, hh / 1080);
+    palco.style.transform = 'translateX(' + (-960 * k) + 'px) scale(' + k + ')';
+  }
+
+  function mostra(i, fim) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === idx); });
+    var f = frags(slides[idx]);
+    f.forEach(function (e) { e.classList.toggle('visible', !!fim); });
+    contador.textContent = (idx + 1) + ' / ' + slides.length;
+    prog.style.width = ((idx + 1) / slides.length * 100) + '%';
+    var a = slides[idx].querySelector('aside.nota');
+    notas.innerHTML = '<b>Notas, slide ' + (idx + 1) + ':</b> ' + (a ? a.innerHTML : '(sem notas)');
+    notas.scrollTop = 0;
+    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) {}
+  }
+
+  function proximo() {
+    var f = frags(slides[idx]).filter(function (e) { return !e.classList.contains('visible'); });
+    if (f.length) { f[0].classList.add('visible'); return; }
+    if (idx < slides.length - 1) mostra(idx + 1, false);
+  }
+  function anterior() {
+    var f = frags(slides[idx]).filter(function (e) { return e.classList.contains('visible'); });
+    if (f.length) { f[f.length - 1].classList.remove('visible'); return; }
+    if (idx > 0) mostra(idx - 1, true);
+  }
+  function tela() {
+    var d = document, el = d.documentElement;
+    if (!d.fullscreenElement && !d.webkitFullscreenElement) {
+      (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+    } else {
+      (d.exitFullscreen || d.webkitExitFullscreen || function () {}).call(d);
+    }
+  }
+  function alternaNotas() { document.body.classList.toggle('com-notas'); escala(); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); proximo(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') { e.preventDefault(); anterior(); }
+    else if (k === 'Home') { mostra(0, false); }
+    else if (k === 'End') { mostra(slides.length - 1, true); }
+    else if (k === 'f' || k === 'F') { tela(); }
+    else if (k === 'n' || k === 'N') { alternaNotas(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (notas.contains(e.target)) return;
+    if (e.clientX < window.innerWidth * 0.2) anterior(); else proximo();
+  });
+
+  var tx = null, ty = null, moveu = false;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; moveu = false; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { moveu = true; if (dx < 0) proximo(); else anterior(); }
+    tx = null;
+  }, { passive: true });
+  // evita clique duplo após deslizar
+  document.addEventListener('click', function (e) { if (moveu) { e.stopImmediatePropagation(); moveu = false; } }, true);
+
+  window.addEventListener('resize', escala);
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  escala();
+  mostra(isNaN(h) ? 0 : h - 1, false);
+  dica.classList.add('ver');
+  setTimeout(function () { dica.classList.remove('ver'); }, 5000);
+})();
+
+</script>
+</body>
+</html>
