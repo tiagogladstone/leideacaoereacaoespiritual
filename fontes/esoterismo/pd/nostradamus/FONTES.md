@@ -2,7 +2,7 @@
 
 Data de acesso de todas as fontes: 10/12/2026.
 
-> **Movido em 11/12/2026** de `_analise/fontes/nostradamus/` para `fontes/esoterismo/pd/nostradamus/` (decisão do lead, `_analise/1c - desenho-time-saberes.md` seção 7). Os arquivos `.txt` citados abaixo estão agora nesta pasta. Referências antigas a `_analise/fontes/nostradamus/` em `_analise/pesquisa-nostradamus.md`, `_analise/movimentacoes.md` e `memory/` precisam ser atualizadas pelo lead (fora do escopo desta pasta). Listados em `fontes/esoterismo/INDICE.md`.
+> **Movido em 11/12/2026** de `_analise/fontes/nostradamus/` para `fontes/esoterismo/pd/nostradamus/` (decisão do lead, `historico/diagnostico-2026-12/1c - desenho-time-saberes.md` seção 7). Os arquivos `.txt` citados abaixo estão agora nesta pasta. Os registros do movimento estão em `memory/movimentacoes.md`, e a pesquisa sobre Nostradamus em `pesquisa/pesquisa-nostradamus.md`. Listados em `fontes/esoterismo/INDICE.md`.
 
 ## 1. `garencieres-1672-pg68907.txt` (bilíngue francês + inglês)
 

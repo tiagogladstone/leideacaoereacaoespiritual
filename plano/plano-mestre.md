@@ -2,7 +2,7 @@
 
 > **Data:** 11/12/2026.
 > **Base:** o plano vencedor do torneio de cinco planos estratégicos ("Interfone Primeiro", média 7,67), com enxertos dos outros quatro. Cada enxerto traz a etiqueta **[enxerto: plano]**; as correções que os juízes pediram trazem **[correção: juiz]**.
-> **Insumos lidos:** `00 - Mapa do Projeto.md`, `pensadores/00 - Pensadores x Perguntas do Projeto.md`, `intersecoes/00 - Interseções - respostas que já existem.md`, `ideias-ia/00 - Top ideias com IA.md`, `pesquisa-tci.md` §4, as três avaliações `1b`, `1c - desenho-time-saberes.md`, `memory/decisoes.md`, `memory/pendentes.md` e a skill `.claude/skills/time-saberes/` (em criação).
+> **Insumos lidos:** `historico/diagnostico-2026-12/00 - Mapa do Projeto.md`, `pesquisa/pensadores/00 - Pensadores x Perguntas do Projeto.md`, `pesquisa/intersecoes/00 - Interseções - respostas que já existem.md`, `pesquisa/ideias-ia/00 - Top ideias com IA.md`, `pesquisa/pesquisa-tci.md` §4, as três avaliações `1b` (`historico/diagnostico-2026-12/`), `historico/diagnostico-2026-12/1c - desenho-time-saberes.md`, `memory/decisoes.md`, `memory/pendentes.md` e a skill `.claude/skills/time-saberes/` (em criação).
 > **Contas:** as contas novas deste documento (poder, limites de ε, fronteira final, injeção) foram refeitas em Python nesta sessão e estão marcadas como **conta própria**. O ε de referência é ~1e-4 por bit (PEAR) e ~1e-5 (ordem do consórcio PortREG).
 > **Nada aqui é resultado.** É plano. Nenhum dado foi coletado ainda.
 

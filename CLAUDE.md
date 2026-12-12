@@ -71,13 +71,14 @@ Pesquisa e documentação avançadas; a execução física ainda não começou. 
 | `plano/` | O que está vivo: `plano-mestre.md`, `backlog.md`, `divulgacao/` e, quando existir, `pareceres/` (o `/controle-de-qualidade`) |
 | `pesquisa/` | O que se estudou a partir das fontes: `pensadores/`, `intersecoes/` (o `/time-saberes` grava aqui), `ideias-ia/` e as pesquisas históricas `pesquisa-*.md` |
 | `fontes/` | Acervo por área: `INDICE.md`, `fichas/`, `pd/` (domínio público) e `local/` (só no disco) |
+| `config/` | Fonte única de parâmetros do Porteiro: `parametros-porteiro.json`, o validador `validar_parametros.py` e `travas-historico.jsonl` |
 | `analises/` | Código de análise: `poder/`, `validar_aleatoriedade.py` e, quando existir, `analisador/` (T-063) |
 | `testes/` | Testes reexecutáveis: `agentes/` (casos, insumos e o resultado de cada rodada) |
 | `historico/` | Registro que não se reescreve: `documentos-originais/` (docs 1, 8 e 9, de jan/2026), `diagnostico-2026-12/` (Mapa, avaliações 1b, desenho 1c) e `codigo-aposentado/` (`analise_dados.py`, `gerar_prova.py`) |
 | `memory/` | Memória do projeto: `MEMORY.md`, `decisoes.md`, `pendentes.md`, `sessoes.md`, `movimentacoes.md` |
-| `.claude/` | `settings.json` (permissões e hooks), `hooks/`, `agents/` e `skills/` |
+| `.claude/` | `settings.json` (permissões e hooks), `hooks/`, `bin/` (`gh-projeto`, o `gh` amarrado ao token do repositório), `agents/` e `skills/` |
 
-Pastas futuras, já citadas por agentes e skills: `config/` (`parametros-porteiro.json`), `porteiro/` (daemon), `dados/` (`brutos/` fora do git), `selos/`, `resultados/`.
+Pastas futuras, já citadas por agentes e skills: `porteiro/` (daemon), `dados/` (`brutos/` fora do git), `selos/`, `resultados/`.
 
 Os caminhos têm espaços e acentos: use sempre aspas em comandos.
 
@@ -112,8 +113,14 @@ Ao fim de cada etapa, de cada push ou quando o próximo passo mudar, atualize os
 ## Comandos
 
 ```bash
-# análise (Python 3; requirements.txt ainda a criar)
+# dependências (Python 3): pip install -r requirements.txt
+
+# análise
 python3 analises/validar_aleatoriedade.py <arquivo.csv> [n_bits]
 ```
 
 Para selar arquivos, use `/selar` (o `gerar_prova.py` ficou só como registro histórico). O `analise_dados.py` está aposentado (ver "Agentes do projeto").
+
+As dependências de fora da biblioteca padrão estão em `requirements.txt` (`pip install -r requirements.txt`).
+
+Testes (cada um roda sozinho, da raiz): `python3 .claude/skills/selar/teste_selar.py`, `python3 .claude/skills/status-cego/teste_status_cego.py`, `python3 .claude/skills/exame-de-admissao/teste_exame.py`, `python3 .claude/skills/abrir-lacre/teste_abrir_lacre.py`; o validador dos parâmetros é `python3 config/validar_parametros.py`.

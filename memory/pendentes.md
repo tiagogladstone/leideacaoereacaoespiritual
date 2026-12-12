@@ -1,57 +1,49 @@
-# Pendentes
+# Pendentes: fila de sessões
 
-> O hook de SessionStart injeta as primeiras 60 linhas: este arquivo fica com no máximo 60.
-> Backlog completo (159 tarefas, ondas 0 a 3, com dependências, entregáveis e origem): `plano/backlog.md`. Plano: `plano/plano-mestre.md`.
-> Ao concluir, marque **feito** no backlog, risque aqui e registre em `sessoes.md` (decisão também em `decisoes.md`).
+> Uma frente por sessão. O dono diz "pega o próximo da fila"; o lead faz só aquele item, marca no backlog, atualiza as memórias (`/atualizar-memoria`) e para. Item feito sai da fila.
+> Backlog completo (159 tarefas, status de 12/dez): `plano/backlog.md`. Plano: `plano/plano-mestre.md`. Teto deste arquivo: 60 linhas (o hook SessionStart só injeta essas).
 
-## Agora (branch `reestruturacao`)
+## Fila de sessões
 
-Fila: **3 decisões do dono, com recomendação do lead em `decisoes.md` (11/dez, noite): T-034/T-035 (Plano Mestre e critério de fracasso), T-048 (licença: CC BY 4.0 + MIT) e T-037 (TrueRNG agora ou depois da F1)** → T-054 em andamento (arquivo e validador commitados em `26d8c1d`, auditoria "com ressalvas" na rodada 7; faltam os 55 itens não decididos e 6 ressalvas do auditor para antes do selo: verificador/decifrador BLS+tlock separado do analisador e fixado por hash; contrato da abertura com blocos, cópia redundante e recibos; recibo OTS conferido de verdade; `passou` do exame recalculado e com sementes; validador do `/selar` com `-I` e ambiente mínimo; `--assinatura` livre na abertura) → T-056 a T-062 e T-156 (pipeline com trava de tempo) → T-063/T-064 (analisador e exame). Antes de selar: limiar da League e chave pública da quicknet, `F_FULLFSYNC` no Mac, `tle`×`tlock-js`, folga do OTS (T-149). Feitas em 11/dez: os 3 `mv` do disco (dono), T-033 push da `reestruturacao`, agentes T-019 a T-022 (testes 19/20), skills T-023 a T-026, reorganização das pastas, desenho da F1 auditado (PM §3.6, §3.9, §7.1; ver `decisoes.md`). Pendentes da onda 0: T-013, T-010, `/time-saberes` (T-011, T-016).
+Sem commit ainda (12/dez): faxina de textos e caminhos, `requirements.txt` (T-030) e avisos de aposentadoria nos `.py` (T-066). Commitar no começo da S1.
+
+1. **S1 Decisões do dono**, conduzidas pelo lead uma a uma, com recomendação: T-034/T-035, T-042, T-036, T-039, T-043, T-037, T-048, T-158, T-040, T-047, T-052 e T-045 (a S2 executa a T-045).
+   - Partida: `memory/decisoes.md` (11/dez, noite: 3 recomendações), linhas T-034 a T-053 e T-158 de `plano/backlog.md`.
+   - Pronto: cada resposta registrada em `decisoes.md` (T-032) e no auto-memory. **É a própria sessão de decisão do dono.**
+2. **S2 Vitrine pública:** README novo e separação REG/TCI (T-045); `LICENSE` (T-031, depois da T-048).
+   - Partida: `README.md`, PM §9 #13 e #16. Pronto: README revisado pelo `/controle-de-qualidade` e licença na raiz citada no README.
+   - **Depende do dono:** T-045 e T-048 decididas na S1.
+3. **S3 T-054, as 6 ressalvas da rodada 7, e a T-149.** Ressalvas: verificador/decifrador BLS+tlock separado do analisador e fixado por hash; contrato da abertura com blocos, cópia redundante e recibos; recibo OTS conferido de verdade; `passou` do exame recalculado e com sementes; validador do `/selar` com `-I` e ambiente mínimo; `--assinatura` livre na abertura.
+   - Partida: `config/parametros-porteiro.json`, `config/validar_parametros.py`, skills `/selar`, `/abrir-lacre`, `/exame-de-admissao`. T-149: decidir o carimbo e medir a latência do OTS.
+   - Pronto: auditor sem ressalva aberta e validador com 0 erros. Depende de T-158 (cliente `ots`) para conferir recibo real.
+4. **S4 Pipeline 1:** cliente drand com assinatura (T-057), daemon com `os.urandom` (T-056), selo e rejeição de ciclo tardio (T-058), cegamento do log (T-156).
+   - Partida: PM §3.2 e §7.1; backlog T-056 a T-058 e T-156. Pronto: testes de aceite das 4 tarefas passando (T-156: as 4 partes de PM §7.1 item 9).
+   - **Depende do dono:** T-042 (trava de tempo) e T-039 (máquina). Usa o carimbo decidido na S3 (T-149).
+5. **S5 Fonte:** leitor do microfone (T-059), calibração (T-060), health tests (T-061), injetor cego (T-062).
+   - Partida: backlog T-059 a T-062. Pronto: calibração gravada no arquivo de parâmetros e testes de fonte travada e de injeção passando. **Depende do dono:** T-036.
+6. **S6 Analisador novo** (T-063) e exame válido (T-064, T-157); hook H5 (T-065).
+   - Partida: PM §3.6, §3.8 e §3.9; skill `/exame-de-admissao`. Pronto: exame válido sobre a calibração da S5 aprovado; H5 dispara ao editar o analisador.
+7. **S7 Pré-registro:** modelos rivais e árvore (T-055), banco de chamadas (T-071), texto do OSF (T-072), parecer (T-073), selar e publicar (T-074).
+   - Pronto: pré-registro selado pelo `/selar` e publicado no OSF. A T-071 depende da T-017 (S8) e a T-072 da T-055. **Depende do dono:** T-035, T-040, T-043.
+8. **S8 Restos da onda 0:** T-015 bibliotecário, T-017 casos do `/time-saberes`, T-010 fechar `fontes/` (conferir contagem por área), T-027 hooks H4/H6, T-028 `.claude/rules/`, T-018 doc do Claude Code.
+   - Pronto: cada tarefa com o entregável da sua linha no backlog. Fazer a T-017 antes da S7 (a T-071 depende dela).
+
+## Só o dono faz (fora das sessões)
+
+- **T-050 merge do PR `reestruturacao` → `main` (URGENTE):** a `main` pública ainda mostra os contatos de terceiros e 10 PDFs/10 TXTs no topo, não só no histórico. Ainda não há PR aberto.
+- T-049 limpeza do histórico com `git filter-repo` e push forçado na `main`, mais pedido de remoção ao suporte do GitHub.
+- Conferir a proteção da branch `main` nas configurações do GitHub (o token do projeto não consegue ler).
+- T-051 decidir se tira o repositório do Google Drive.
+- Instalar numpy/scipy/pandas (`pip install -r requirements.txt`) quando quiser rodar `validar_aleatoriedade.py`.
+- Hooks locais do git: `.git/hooks/` não têm H1/H2, então um commit ou push manual no terminal não é barrado.
 
 ## Decisões que só o dono toma
 
-- [ ] T-034 Aprovar o Plano Mestre e o backlog
-- [ ] T-035 Aceitar o critério de fracasso antes de começar (nulo se publica)
-- [ ] T-036 Começar com o microfone do Mac (R$ 0)
-- [ ] T-037 Encomendar 1 TrueRNG v3 agora ou depois da F1 (entrega é o gargalo da F2)
-- [ ] T-038 Congelar o REG-Schumann e a compra dos 31 itens
-- [ ] T-039 Mac 24/7 por ~4 semanas ou Raspberry Pi
-- [ ] T-040 Conta no OSF; pré-registro público ou com embargo; nome do dono público ou não
-- [ ] T-041 Chave da API no `.env` (o dono cola o valor) e teto de gasto. A F1 não depende dela (o banco sai do `/time-saberes`)
-- [ ] T-042 Confirmar a trava de tempo do drand no lugar do guardião de chave (decisão do lead em 11/dez; ninguém tem a chave durante a coleta)
-- [ ] T-043 Banco de chamadas: evocação nominal de mortos sim ou não; Umbanda só com praticantes
-- [ ] T-044 Fazer a Trilha M (8 semanas); usar wearable ou não
-- [ ] T-045 Separar publicamente o REG da TCI e reposicionar o README (executa na onda 2)
-- [ ] T-046 Divulgação e campanha de e-mail só depois da F1 publicada; decidir se o recrutamento do Oráculo do Livro é exceção
-- [ ] T-047 `/time-saberes` com 6 ou 8 áreas
-- [ ] T-048 **Licença**: sugestão de CC BY 4.0 (docs) e MIT (código). Sem `LICENSE`, ninguém reutiliza legalmente
-- [ ] T-049 **Limpeza do histórico público**: contatos e PDFs seguem nos commits antigos; exige `git filter-repo` e push forçado na `main`, só o dono executa
-- [ ] T-050 Revisar e fazer o merge da `reestruturacao` no GitHub
-- [ ] T-051 Mover o repositório para fora do Google Drive · T-052 `_privado/`: negar também a leitura?
-- [ ] T-053 **Toolchain do firmware** (`arduino-cli` ou PlatformIO): congelada com o REG, só volta na F5
-- [ ] T-158 Instalar o cliente `ots` (OpenTimestamps): sem ele o `/selar` deixa o recibo pendente
+- Na S1: T-034, T-035, T-036, T-037, T-039, T-040, T-042, T-043, T-045, T-047 (o T-016 já montou 8 áreas: falta confirmar), T-048, T-052, T-158.
+- T-038 congelar o REG-Schumann e a compra dos 31 itens · T-053 toolchain do firmware (congelada com o REG)
+- T-041 chave da API no `.env` e teto de gasto (a F1 não depende dela)
+- T-044 fazer a Trilha M (8 semanas) e usar wearable ou não
+- T-046 divulgação e e-mail só depois da F1; recrutamento do Oráculo do Livro é exceção?
+- T-049, T-050, T-051: ver "Só o dono faz".
 
-## Onda 0: alicerce (o que falta)
-
-- T-013 registrar Nostradamus (`fontes/esoterismo/pd/nostradamus/` + `local/nostradamus/`) e corrigir links · T-010 fechar `fontes/` (6 `INDICE.md` existem; tirar aviso obsoleto, conferir contagem)
-- T-015 bibliotecário (`pesquisador-de-pensadores` + `/pesquisar`) · T-016 fechar o `/time-saberes` (6 ou 8; nenhum PDF em `pd/`) · T-148 `GENEALOGIA.md` e `GLOSSARIO.md` · T-017 testar os 6 casos de 1c §6
-- T-019 `metodologo-reg` · T-020 `engenheiro-pipeline` · T-021 `analista-reg` · T-022 `auditor-de-sinal` (criar num turno, spawnar no seguinte)
-- T-023 testar `context: fork` × `Agent(fork)` · T-024 `/selar` · T-025 `/controle-de-qualidade` · T-026 `/atualizar-memoria`
-- T-018 doc do Claude Code atualizada · T-027 hooks H4 e H6 · T-028 `.claude/rules/`
-- T-029 `CLAUDE.md` (tabela de agentes; missão no Porteiro) · T-030 `requirements.txt` · T-031 `LICENSE` (após T-048)
-- T-032 decisões em `decisoes.md` + auto-memory · T-033 commit e push da branch
-
-## Onda 1: primeiro experimento (F0 + F1 com microfone, Trilha M)
-
-- Desenho: T-149 selo antes de R\* (OpenTimestamps não tem precisão de 60 s) · T-054 fonte única de parâmetros · T-055 modelos rivais, árvore e encerramento · T-151 multilimiar no microfone
-- Pipeline: T-056 daemon com `os.urandom` · T-057 drand com assinatura · T-058 selo (carimbo decidido em T-149) e rejeição de ciclo tardio · **T-156 cegamento do log** (condição, direção e chamada não ficam em claro até a abertura)
-- Fonte: T-059 leitor do microfone · T-060 calibração (AGC, autocorrelação; plano B webcam) · T-061 health tests · T-062 injetor cego
-- Análise: T-063 analisador novo · T-064 exame de admissão (100 injeções) · **T-157 exame medido em experimentos nulos** (5.000 dão 94% de chance de pegar falso positivo 2×) · T-065 hook H5 · T-066 aposentar `analise_dados.py` e `reg_server.py` · T-067 `validar_aleatoriedade.py` · T-068 `dados/`
-- Skills: T-069 `/status-cego` (nunca mostra Z) · T-070 `/abrir-lacre` (só o dono dispara) · ~~T-150~~ resolvida: F1 sem olhada
-- Pré-registro: T-071 banco de ~40 chamadas · T-072 texto do OSF · T-073 parecer do auditor · T-074 selar e publicar
-- Coleta: T-075 Mac 24/7, sem som de saída · T-076 10 dias · ~~T-077~~ cancelada · T-078 abertura no dia 15 · T-079 publicar qualquer resultado · T-080 decidir F1 → F2
-- Trilha M: T-081 protocolo · T-152 diário, sorteio e script · T-082 8 semanas (dono)
-
-## Itens técnicos antigos
-
-Foram para o backlog (tabela no fim de `plano/backlog.md`): bug do `analise_dados.py` (T-063/T-064/T-066), viés do limiar 2048 (T-140), `reg_server.py` (T-066), firmware (T-139), compras (T-038/T-143), bobina (T-141), `firmware/`, `dados/`, fonte única e PDFs por citação (T-139, T-068, T-054, T-114).
+Itens técnicos antigos (bug do `analise_dados.py`, limiar 2048, firmware, compras, bobina): tabela no fim de `plano/backlog.md`.

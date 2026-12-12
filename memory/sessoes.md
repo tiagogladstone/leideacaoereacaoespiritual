@@ -2,6 +2,18 @@
 
 > Uma entrada por sessão, com a mais recente no topo: data, o que foi feito e os commits.
 
+## 12/dez/2026 (tarde): retrato real e faxina
+
+- **Retrato:** pastas organizadas e o mapa do `CLAUDE.md` bate com o disco. O projeto está na F0: não há código de coleta (daemon, drand, leitor do microfone). A `main` pública ainda expõe os contatos de terceiros e os PDFs/TXTs do PEAR no topo, e não há PR aberto da `reestruturacao`.
+- **Faxina de textos (sem commit):**
+  - `CLAUDE.md`: `config/` e `.claude/bin/` no mapa de pastas; comandos com `pip install -r requirements.txt`, os 4 `teste_*.py` das skills e `config/validar_parametros.py`.
+  - `requirements.txt` novo (numpy, scipy, pandas, sem versão; `opentimestamps-client` só comentado). Nada instalado.
+  - Caminhos antigos de `_analise/` corrigidos em `plano/plano-mestre.md`, `plano/backlog.md`, `fontes/esoterismo/pd/nostradamus/FONTES.md` e no prompt de esoterismo do `/time-saberes`; `metodologo-reg` aponta para `analises/poder/regra_decisao_f1.py` no lugar do inexistente `zonas.py`.
+  - T-066: aviso "APOSENTADO" no topo de `analise_dados.py` e `reg_server.py`, sem mexer no código.
+  - Validador de parâmetros: "CONSISTENTE: 0 erros". Os 4 testes das skills não foram rodados.
+- **Backlog sincronizado com o disco e o `git log` (sem commit):** feitas T-013, T-016, T-019 a T-026, T-029, T-030, T-033, T-148; em andamento T-010, T-011, T-054, T-064, T-066, T-069, T-070, T-149, T-157. Total: 159 tarefas, 25 feitas, 9 em andamento, 26 só do dono, 97 não começadas, 2 canceladas ou resolvidas.
+- **Nova forma de trabalho:** `memory/pendentes.md` virou fila de sessões (S1 a S8). Uma frente por sessão nova: o dono diz "pega o próximo da fila", o lead faz só aquele item, atualiza as memórias e para.
+
 ## 12/dez/2026: T-054, fonte única de parâmetros (rodadas 1 a 7)
 
 - **`cfd8cc1`:** `config/parametros-porteiro.json`, `config/validar_parametros.py`, `analises/poder/criterios_calibracao.py`. Rodada 1 "com ressalvas"; drand quicknet conferido em 4 relays.

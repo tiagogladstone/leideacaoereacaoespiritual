@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# APOSENTADO (T-066): fabrica significancia (bug df_cond.index // TRIAL_SIZE). NAO USAR.
+# Substituido pelo analisador novo (T-063). Mantido so como registro historico; o codigo abaixo nao foi alterado.
 """
 ═══════════════════════════════════════════════════════════════════════════════
 ANALISADOR DE DADOS T.R.I. v2.0

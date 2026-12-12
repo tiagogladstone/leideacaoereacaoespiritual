@@ -37,7 +37,7 @@ Chegando um pedido desses, devolva ao lead dizendo o que é e de quem é.
 
 1. O artefato: um trecho do pré-registro, a seção da árvore ou o arquivo de parâmetros, gravado no caminho combinado.
 2. As contas: cada número novo vem de um script Python salvo (por exemplo, em `analises/poder/`), com a saída copiada na entrega e a semente do Monte Carlo declarada. Número feito de cabeça não entra.
-3. A origem de cada parâmetro: "Plano Mestre §3.6", "conta própria: `analises/poder/zonas.py`" ou "decisão do dono em `memory/decisoes.md`".
+3. A origem de cada parâmetro: "Plano Mestre §3.6", "conta própria: `analises/poder/regra_decisao_f1.py` (§10, chance de cada zona)" ou "decisão do dono em `memory/decisoes.md`".
 4. Uma lista "em aberto": o que depende de decisão do dono (critério de fracasso aceito, tetos da T-054, compra do TrueRNG) ou de outra tarefa.
 
 Antes de selar, todo pré-registro passa pelo `auditor-de-sinal`. Na entrega, diga se ele já passou por lá ou se ainda vai.

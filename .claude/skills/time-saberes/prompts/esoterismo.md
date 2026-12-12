@@ -40,7 +40,7 @@ O `INDICE.md` é a fonte de verdade sobre o que existe, a edição, o tradutor e
 - Steiner, originais alemães (GA 120, GA 26). Traduções inglesas conforme a licença registrada no índice;
 - W. W. Atkinson, *Thought Vibration* (1906);
 - Plutarco, diálogos délficos dos *Moralia* (sobre o E de Delfos, sobre o declínio dos oráculos e sobre por que a Pítia não profetiza mais em verso), numa tradução em domínio público;
-- Nostradamus: Garencières (1672) e Le Pelletier (1867), já baixados (caminho no `INDICE.md`; antes ficavam em `_analise/fontes/nostradamus/`);
+- Nostradamus: Garencières (1672) e Le Pelletier (1867), já baixados (caminho no `INDICE.md`);
 - Kant, *Träume eines Geistersehers* (1766), como crítica de época.
 
 **Como citar:** Swedenborg, *Heaven and Hell* n. 509; *Kybalion* por capítulo; Steiner GA 120, palestra N; Blavatsky, obra e seção; Plutarco pelos *Moralia*, com a paginação de Stephanus (ex.: *De E apud Delphos* 384D); Nostradamus por centúria e quarteto (I.1), dizendo a edição (Garencières ou Le Pelletier).
