@@ -28,7 +28,7 @@
 
 ## Só o dono faz (fora das sessões)
 
-- **T-050 merge do PR `reestruturacao` → `main` (URGENTE):** a `main` pública ainda mostra os contatos de terceiros e 10 PDFs/10 TXTs no topo, não só no histórico. Ainda não há PR aberto.
+- ~~T-050~~ feita em 12/dez (PR #1 mesclado): a `main` não mostra mais contatos nem PDFs no topo. Novos merges da `reestruturacao` seguem pelo mesmo caminho, com autorização do dono.
 - T-049 limpeza do histórico com `git filter-repo` e push forçado na `main`, mais pedido de remoção ao suporte do GitHub.
 - Conferir a proteção da branch `main` nas configurações do GitHub (o token do projeto não consegue ler).
 - T-051 decidir se tira o repositório do Google Drive.
@@ -42,6 +42,6 @@
 - T-041 chave da API no `.env` e teto de gasto (a F1 não depende dela)
 - T-044 fazer a Trilha M (8 semanas) e usar wearable ou não
 - T-046 divulgação e e-mail só depois da F1; recrutamento do Oráculo do Livro é exceção?
-- T-049, T-050, T-051: ver "Só o dono faz".
+- T-049, T-051: ver "Só o dono faz".
 
 Itens técnicos antigos (bug do `analise_dados.py`, limiar 2048, firmware, compras, bobina): tabela no fim de `plano/backlog.md`.

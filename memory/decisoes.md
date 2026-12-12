@@ -3,6 +3,13 @@
 > Registro datado, com a mais recente no topo. Cada decisão diz o que foi decidido e por quê.
 > Toda decisão nova registrada aqui também precisa ir para o auto-memory do Claude Code (ver `CLAUDE.md`, seção Memória).
 
+## 12/dez/2026: merge da `reestruturacao` na `main` (T-050)
+
+- **Decidido pelo dono:** atualizar a `main` com o estado atual, sem revisão linha a linha ("não tem como eu revisar, pode atualizar o projeto como está agora").
+- O lead abriu o PR #1 e o mesclou pelo GitHub com merge commit (9587083), preservando os 41 commits. Nada de push direto nem forçado na `main`.
+- Por quê: a `main` pública ainda mostrava os contatos de terceiros e os PDFs/TXTs no topo. Depois do merge, conferido com `git ls-tree`: 0 contatos, 0 PDFs.
+- Continua pendente a T-049: esses arquivos seguem no histórico antigo, e só o dono executa a limpeza.
+
 ## 11/dez/2026 (noite): token do GitHub isolado neste repositório
 
 - **Decidido pelo dono, com a recomendação do `claude-code-specialist`.** O token é fine-grained e só alcança este repositório: Contents e Pull requests em Read and write, Metadata em Read-only, validade de 90 dias (até 11/mar/2027).
