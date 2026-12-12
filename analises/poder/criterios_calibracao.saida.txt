@@ -1,0 +1,27 @@
+1. kappa_max: decisões possíveis na F1 conforme kappa (N = 8.4670e+09 bits; aprox. normal)
+   EP(eps) = sqrt(kappa) / (2 sqrt(N)); Fracasso <=> eps_hat + 1.645 EP < 1.5e-05
+   kappa 1: Z_esp(PEAR) =  18.4, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec <  1.115; P(Fracasso | eps = 0) = 0.868; P(Fracasso | eps = 1e-5) = 0.234
+   kappa 2: Z_esp(PEAR) =  13.0, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec <  0.307; P(Fracasso | eps = 0) = 0.621; P(Fracasso | eps = 1e-5) = 0.160
+   kappa 4: Z_esp(PEAR) =   9.2, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.265; P(Fracasso | eps = 0) = 0.396; P(Fracasso | eps = 1e-5) = 0.118
+   kappa 6: Z_esp(PEAR) =   7.5, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.518; P(Fracasso | eps = 0) = 0.302; P(Fracasso | eps = 1e-5) = 0.102
+   kappa 8: Z_esp(PEAR) =   6.5, P(Sucesso | PEAR) = 1.0000; Fracasso <=> Z_dec < -0.669; P(Fracasso | eps = 0) = 0.252; P(Fracasso | eps = 1e-5) = 0.093
+
+2. kappa_min: P(kappa_hat < corte | kappa = 1), kappa_hat = média de d^2 / (n/4) em K ciclos
+   (d gaussiano independente; K * kappa_hat ~ qui-quadrado com K graus; Wilson-Hilferty)
+   corte 0.8: K = 1440 ciclos (1 dia(s) de calibração): P = 4.26e-09
+   corte 0.8: K = 2880 ciclos (2 dia(s) de calibração): P = 1.79e-16
+   corte 0.9: K = 1440 ciclos (1 dia(s) de calibração): P = 2.84e-03
+   corte 0.9: K = 2880 ciclos (2 dia(s) de calibração): P = 4.43e-05
+
+3. lags 2 a 10 e memória longa: critérios propostos para a calibração (T-060)
+   d entre ciclos consecutivos, K ciclos; sob fonte ideal rho_hat(h) ~ N(0, 1/K) (Bartlett)
+   e K * R2_hat ~ qui-quadrado com 10 graus (R2 = 1 - variância de inovação / variância, lags 1 a 10)
+   K = 1440 (1 dia(s)): P(IC sup de um lag > 0.2) = 9.0e-09; 10 lags (união) <= 9.0e-08; P(R2_hat > 0.04) = 2.3e-08
+   K = 2880 (2 dia(s)): P(IC sup de um lag > 0.2) = 0.0e+00; 10 lags (união) <= 0.0e+00; P(R2_hat > 0.04) = 0.0e+00
+   Monte Carlo (fonte ideal, K = 1440, 400 séries, semente 20261212): reprovam pelo lag 0, pelo R2 0; R2_hat mediano 0.0063, quantil 99% 0.0195 (qui-quadrado/K: média 0.0069)
+   R2 verdadeiro de processos de referência (o T do portão só usa o lag 1):
+     AR(1) rho = 0,2: R2 = 0.0400 (correlação do melhor preditor = 0.200); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: False; passa no R2: False
+     AR(1) rho = 0,1: R2 = 0.0100 (correlação do melhor preditor = 0.100); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,07 constante nos lags 1 a 10: R2 = 0.0301 (correlação do melhor preditor = 0.173); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,05 constante nos lags 1 a 10: R2 = 0.0172 (correlação do melhor preditor = 0.131); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: True
+     autocorrelação 0,10 constante nos lags 1 a 10: R2 = 0.0526 (correlação do melhor preditor = 0.229); passa no lag 1 com K = 1440 se rho_1 + 0.052 <= 0.2: True; passa no R2: False

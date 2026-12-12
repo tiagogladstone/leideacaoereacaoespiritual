@@ -61,9 +61,12 @@ Só biblioteca padrão. Semente declarada: 20261211.
 Uso: python3 "analises/poder/regra_decisao_f1.py"            (completo, alguns minutos)
      python3 "analises/poder/regra_decisao_f1.py" --rapido   (Monte Carlo reduzido)
 
-Parâmetros: enquanto config/parametros-porteiro.json (T-054) não existe, ficam no
-dicionário PARAM abaixo, cada um com a origem. Quando o arquivo existir, o script
-passa a ler dele e este dicionário sai.
+Parâmetros: a fonte única é config/parametros-porteiro.json (T-054). O dicionário PARAM
+abaixo permanece só para reproduzir a saída gravada em regra_decisao_f1.saida.txt (inclui
+chaves que só servem às contas deste script, como dias_escala_reduzida e o kappa_hat
+fictício do caso S3). O config/validar_parametros.py lê este PARAM pelo ast, sem rodar o
+script, e o confere contra o arquivo de parâmetros a cada execução; um valor divergente
+reprova a validação.
 """
 import math
 import random

@@ -17,7 +17,7 @@ Argumentos recebidos: `$ARGUMENTS`
 
 1. Descubra o caminho do log:
    - se vier nos argumentos, use esse caminho;
-   - senão, procure a chave do log no arquivo de parâmetros do Porteiro (T-054 do backlog);
+   - senão, leia a chave `persistencia.caminho_log` do arquivo de parâmetros do Porteiro (`config/parametros-porteiro.json`, T-054 do backlog); se ela estiver `null`, trate como ausente;
    - se nenhum dos dois existir, responda "pré-requisito ausente: log do Porteiro (T-056) ou arquivo de parâmetros (T-054)" e pare.
 2. Rode, a partir da raiz do projeto:
    `python3 "${CLAUDE_SKILL_DIR}/status_cego.py" "<caminho do log>"`
