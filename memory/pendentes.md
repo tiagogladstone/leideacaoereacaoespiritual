@@ -5,8 +5,6 @@
 
 ## Fila de sessões
 
-Sem commit ainda (12/dez): faxina de textos e caminhos, `requirements.txt` (T-030) e avisos de aposentadoria nos `.py` (T-066). Commitar no começo da S1.
-
 1. **S1 Decisões do dono**, conduzidas pelo lead uma a uma, com recomendação: T-034/T-035, T-042, T-036, T-039, T-043, T-037, T-048, T-158, T-040, T-047, T-052 e T-045 (a S2 executa a T-045).
    - Partida: `memory/decisoes.md` (11/dez, noite: 3 recomendações), linhas T-034 a T-053 e T-158 de `plano/backlog.md`.
    - Pronto: cada resposta registrada em `decisoes.md` (T-032) e no auto-memory. **É a própria sessão de decisão do dono.**
